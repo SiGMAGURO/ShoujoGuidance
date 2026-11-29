@@ -11,8 +11,15 @@
   <!-- 手機直式主容器 (Mobile Portrait Frame) -->
   <div id="app-shell" class="portrait-frame">
 
+    <!-- 遊戲資料載入遮罩 (Loading Overlay) -->
+    <div id="app-loading-overlay" class="app-loading-overlay" aria-live="polite">
+      <div class="app-loading-box pixel-panel">
+        <div class="app-loading-text">Loading...</div>
+      </div>
+    </div>
+
     <!-- R-18 年齡確認遮罩 (Age Gate Overlay) -->
-    <div id="age-gate-overlay" class="age-gate-overlay" data-modal-type="age_gate" data-modal-tags="compact locked">
+    <div id="age-gate-overlay" class="age-gate-overlay hidden" data-modal-type="age_gate" data-modal-tags="compact locked">
       <div class="age-gate-box pixel-panel" data-modal-type="age_gate" data-modal-tags="compact locked">
         <div id="age-gate-badge" class="r18-badge">R-18 成人向內容警告</div>
         <h2 id="age-gate-title" class="age-gate-title">年齡與內容確認</h2>

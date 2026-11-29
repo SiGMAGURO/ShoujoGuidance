@@ -133,11 +133,15 @@ class DioramaApp {
     soundFX.somaticEnabled = somaticVol > 0;
     this.applyFontFamily();
 
-    await i18n.loadLanguage(this.meta.language);
-    await gameData.initialize();
+    try {
+      await i18n.loadLanguage(this.meta.language);
+      await gameData.initialize();
 
-    this.bindGlobalEvents();
-    this.renderAll();
+      this.bindGlobalEvents();
+      this.renderAll();
+    } finally {
+      document.getElementById('app-loading-overlay')?.classList.add('hidden');
+    }
   }
 
   applyFontFamily() {

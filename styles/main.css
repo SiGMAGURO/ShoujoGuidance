@@ -207,6 +207,38 @@ body {
 }
 
 /* ==========================================================================
+   遊戲載入遮罩 (Loading Overlay)
+   ========================================================================== */
+.app-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 95;
+  background-color: rgba(24, 14, 8, 0.94);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+.app-loading-box {
+  padding: 16px 26px;
+  text-align: center;
+}
+
+.app-loading-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--border-ink);
+  animation: loadingPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* ==========================================================================
    R-18 年齡確認遮罩 (Age Gate)
    ========================================================================== */
 .age-gate-overlay {
