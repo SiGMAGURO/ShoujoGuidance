@@ -29,10 +29,9 @@
   "new_game_modal": {
     "title": "開啟新箱庭 — 選擇載入內容",
     "desc": "請勾選本次箱庭要啟用的場景與角色資料包。跨周目已解鎖的「行動、道具、圖鑑與成就」將自動繼承。",
-    "scenes_header": "啟用場景檔 (Scenes)",
-    "chars_header": "啟用角色檔 (Characters)",
-    "import_local": "+ 載入本地 JSON 擴充檔",
-    "start_btn": "確認並進入第 1 天 (清晨)"
+    "scenes_header": "啟用場景檔",
+    "chars_header": "啟用角色檔",
+    "start_btn": "開始進入第 1 天 (清晨)"
   },
   "save_modal": {
     "title": "箱庭紀錄",

@@ -31,7 +31,6 @@
     "desc": "Select the scenes and characters to enable for this sandbox run. Unlocked actions, items, codex, and achievements carry over across runs.",
     "scenes_header": "Enabled Scenes",
     "chars_header": "Enabled Characters",
-    "import_local": "+ Load Local JSON Pack",
     "start_btn": "Confirm & Enter Day 1 (Dawn)"
   },
   "save_modal": {

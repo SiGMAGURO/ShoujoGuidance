@@ -234,8 +234,6 @@ class DioramaApp {
           const modalBody = document.getElementById('modal-body');
           if (modalBody?.dataset.activeModal === 'collection') {
             this.visualEditor.render();
-          } else if (modalBody?.dataset.activeModal === 'new_game') {
-            this.openNewGameModal();
           }
         } catch {
           soundFX.playCancel();
@@ -556,7 +554,6 @@ class DioramaApp {
         </div>
       </details>
       <div class="modal-action-row">
-        <button id="btn-newgame-import-mod" class="pixel-btn secondary">${i18n.t('new_game_modal.import_local')}</button>
         <button id="btn-newgame-confirm" class="pixel-btn primary">${i18n.t('new_game_modal.start_btn')}</button>
       </div>
     `;
@@ -573,11 +570,6 @@ class DioramaApp {
     };
     body.querySelectorAll('.new-game-scene-chk, .new-game-char-chk').forEach((chk) => {
       chk.addEventListener('change', updateCounts);
-    });
-
-    body.querySelector('#btn-newgame-import-mod')?.addEventListener('click', () => {
-      soundFX.playClick();
-      document.getElementById('file-input-mod')?.click();
     });
 
     body.querySelector('#btn-newgame-confirm')?.addEventListener('click', () => {

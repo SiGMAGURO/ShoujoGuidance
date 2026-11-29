@@ -129,6 +129,10 @@ export class CodexVisualEditor {
     this.isDevOptionsEnabled = isDevOptionsEnabled;
   }
 
+  isDevMode() {
+    return Boolean(this.isDevOptionsEnabled?.());
+  }
+
   deriveStatsFromQuadrants(st) {
     const actionsMap = this.getMergedMap(gameData.actionCards, this.drafts.actionCards);
     const derived = deriveCharacterStatsFromQuadrants(st, actionsMap);
@@ -222,6 +226,7 @@ export class CodexVisualEditor {
 
     toolbar.classList.remove('hidden');
     const pendingCount = this.getPendingCount();
+    const devMode = this.isDevMode();
 
     toolbar.innerHTML = `
       <div class="toolbar-btn-group">
@@ -231,9 +236,7 @@ export class CodexVisualEditor {
         <button id="btn-editor-discard-all" class="pixel-btn small danger" ${pendingCount === 0 ? 'disabled' : ''}>
           取消全部
         </button>
-        <button id="btn-editor-import-json" class="pixel-btn small secondary">
-          ${i18n.t('collection_modal.btn_import_json')}
-        </button>
+        ${devMode ? `<button id="btn-editor-import-json" class="pixel-btn small secondary">${i18n.t('collection_modal.btn_import_json')}</button>` : ''}
       </div>
       ${this.renderTabBar()}
     `;
@@ -303,6 +306,11 @@ export class CodexVisualEditor {
   }
 
   render() {
+    const devMode = this.isDevMode();
+    if (!devMode && (this.activeTab === 'actions' || this.activeTab === 'vocab' || this.activeTab === 'templates')) {
+      this.activeTab = 'chars';
+      this.editingId = null;
+    }
     this.renderStickyToolbar();
     const body = document.getElementById('modal-body');
     if (!body) return;
@@ -369,14 +377,15 @@ export class CodexVisualEditor {
   }
 
   renderTabBar() {
+    const devMode = this.isDevMode();
     return `
       <div class="tab-bar">
         <button class="pixel-tab ${this.activeTab === 'chars' ? 'active' : ''}" data-tab="chars">角色</button>
         <button class="pixel-tab ${this.activeTab === 'scenes' ? 'active' : ''}" data-tab="scenes">場景</button>
-        <button class="pixel-tab ${this.activeTab === 'actions' ? 'active' : ''}" data-tab="actions">行動</button>
+        ${devMode ? `<button class="pixel-tab ${this.activeTab === 'actions' ? 'active' : ''}" data-tab="actions">行動</button>` : ''}
         <button class="pixel-tab ${this.activeTab === 'items' ? 'active' : ''}" data-tab="items">道具</button>
-        <button class="pixel-tab ${this.activeTab === 'vocab' ? 'active' : ''}" data-tab="vocab">詞彙</button>
-        <button class="pixel-tab ${this.activeTab === 'templates' ? 'active' : ''}" data-tab="templates">定型文</button>
+        ${devMode ? `<button class="pixel-tab ${this.activeTab === 'vocab' ? 'active' : ''}" data-tab="vocab">詞彙</button>` : ''}
+        ${devMode ? `<button class="pixel-tab ${this.activeTab === 'templates' ? 'active' : ''}" data-tab="templates">定型文</button>` : ''}
       </div>
     `;
   }
@@ -425,6 +434,18 @@ export class CodexVisualEditor {
       items: { dataKey: 'itemCards', label: '道具', map: itemsMap }
     }[this.activeTab];
 
+    const devMode = this.isDevMode();
+    const renderEntryActions = (entry) => {
+      if (!devMode && entry?._source !== 'local') return '';
+      return `
+        <div class="save-slot-actions">
+          <button class="pixel-btn small secondary btn-edit-entry" data-id="${entry.id}">
+            ${i18n.t('collection_modal.btn_edit_entry')}
+          </button>
+          <button class="pixel-btn small danger btn-delete-entry" data-id="${entry.id}">-</button>
+        </div>`;
+    };
+
     const wrapCard = (id, cardHtml) => `
       <div class="vocab-item-block" style="margin-bottom:3px;">
         ${cardHtml}
@@ -453,12 +474,7 @@ export class CodexVisualEditor {
               <div class="codex-card-meta">
                 <span>${StorageManager.formatDisplayAge(st.age)}歲 / ${st.heightCm}cm / ${st.weightKg}kg</span>
               </div>
-              <div class="save-slot-actions">
-                <button class="pixel-btn small secondary btn-edit-entry" data-id="${c.id}">
-                  ${i18n.t('collection_modal.btn_edit_entry')}
-                </button>
-                <button class="pixel-btn small danger btn-delete-entry" data-id="${c.id}">-</button>
-              </div>
+              ${renderEntryActions(c)}
             </div>`
           );
         })
@@ -481,12 +497,7 @@ export class CodexVisualEditor {
                 <span>相連: ${(s.connectedScenes || []).join(', ') || '無'}</span>
                 <span>熱點: ${(s.hotspots || []).length} 個</span>
               </div>
-              <div class="save-slot-actions">
-                <button class="pixel-btn small secondary btn-edit-entry" data-id="${s.id}">
-                  ${i18n.t('collection_modal.btn_edit_entry')}
-                </button>
-                <button class="pixel-btn small danger btn-delete-entry" data-id="${s.id}">-</button>
-              </div>
+              ${renderEntryActions(s)}
             </div>`
           );
         })
@@ -532,12 +543,7 @@ export class CodexVisualEditor {
                       <span>性質: ${g.label} / Lv.${a.level}</span>
                       <span>目標部位: ${escapeHtml(formatBpLevels(a.bodyParts))}</span>
                     </div>
-                    <div class="save-slot-actions">
-                      <button class="pixel-btn small secondary btn-edit-entry" data-id="${a.id}">
-                        ${i18n.t('collection_modal.btn_edit_entry')}
-                      </button>
-                      <button class="pixel-btn small danger btn-delete-entry" data-id="${a.id}">-</button>
-                    </div>
+                    ${renderEntryActions(a)}
                   </div>
                   <div style="display:flex; justify-content:center; margin-top:2px;">
                     <button type="button" class="pixel-btn small secondary btn-insert-entry" data-after="${a.id}" data-actcat="${g.id}" style="padding:0 14px; min-height:14px; height:15px; font-size:0.68rem; line-height:13px; border-width:1px;">+</button>
@@ -561,11 +567,13 @@ export class CodexVisualEditor {
         })
         .join('');
     } else {
-      const itemTypeDefs = [
-        { id: 'costume', label: '服飾 (Costume)' },
-        { id: 'decor', label: '擺設 (Decor)' },
-        { id: 'toy', label: '玩具 (Toy)' }
-      ];
+      const itemTypeDefs = devMode
+        ? [
+            { id: 'costume', label: '服飾 (Costume)' },
+            { id: 'decor', label: '擺設 (Decor)' },
+            { id: 'toy', label: '玩具 (Toy)' }
+          ]
+        : [{ id: 'costume', label: '服飾 (Costume)' }];
       const allItems = Array.from(itemsMap.values());
       listHtml = itemTypeDefs
         .map((g) => {
@@ -588,12 +596,7 @@ export class CodexVisualEditor {
                     <div class="codex-card-meta">
                       <span>類型: ${g.label}${it.itemType === 'costume' && it.equipSlot ? ` (${it.equipSlot})` : ''}</span>
                     </div>
-                    <div class="save-slot-actions">
-                      <button class="pixel-btn small secondary btn-edit-entry" data-id="${it.id}">
-                        ${i18n.t('collection_modal.btn_edit_entry')}
-                      </button>
-                      <button class="pixel-btn small danger btn-delete-entry" data-id="${it.id}">-</button>
-                    </div>
+                    ${renderEntryActions(it)}
                   </div>
                   <div style="display:flex; justify-content:center; margin-top:2px;">
                     <button type="button" class="pixel-btn small secondary btn-insert-entry" data-after="${it.id}" data-itemtype="${g.id}" style="padding:0 14px; min-height:14px; height:15px; font-size:0.68rem; line-height:13px; border-width:1px;">+</button>
@@ -633,7 +636,7 @@ export class CodexVisualEditor {
         : '';
 
     const exportListBtnHtml =
-      this.activeTab === 'actions' || this.activeTab === 'items'
+      devMode && (this.activeTab === 'actions' || this.activeTab === 'items')
         ? `<button type="button" id="btn-export-category-all" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>`
         : '';
 
@@ -2178,7 +2181,7 @@ export class CodexVisualEditor {
         <span>詞彙檔 (<code>default_vocab_zh-TW.json</code>) · 條件式四詞性詞庫</span>
         <span style="display:inline-flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="pixel-btn small danger btn-reset-tab-builtin" data-cat="vocab" data-label="詞彙">還原內建預設</button>
-          <button id="btn-export-vocab" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>
+          ${this.isDevMode() ? `<button id="btn-export-vocab" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>` : ''}
           <button type="button" id="btn-vocab-filter-targets" class="pixel-btn small secondary">${vocabFilterLabel}</button>
         </span>
       </div>
@@ -2481,7 +2484,7 @@ export class CodexVisualEditor {
         <span>定型文檔 (<code>default_templates_zh-TW.json</code>)</span>
         <span style="display:inline-flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="pixel-btn small danger btn-reset-tab-builtin" data-cat="templates" data-label="定型文">還原內建預設</button>
-          <button id="btn-export-templates" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>
+          ${this.isDevMode() ? `<button id="btn-export-templates" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>` : ''}
           <button type="button" id="btn-tpl-filter-tags" class="pixel-btn small secondary">${tplFilterLabel}</button>
         </span>
       </div>
@@ -3122,7 +3125,7 @@ export class CodexVisualEditor {
     container.innerHTML = `
       <div class="editor-header-bar">
         <button id="btn-editor-back" class="pixel-btn small secondary">${i18n.t('collection_modal.btn_back_list')}</button>
-        <button id="btn-editor-export" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>
+        ${this.isDevMode() ? `<button id="btn-editor-export" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>` : ''}
       </div>
 
       <div class="editor-form">
@@ -3950,7 +3953,7 @@ export class CodexVisualEditor {
     container.innerHTML = `
       <div class="editor-header-bar">
         <button id="btn-editor-back" class="pixel-btn small secondary">${i18n.t('collection_modal.btn_back_list')}</button>
-        <button id="btn-editor-export" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>
+        ${this.isDevMode() ? `<button id="btn-editor-export" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>` : ''}
       </div>
       <div class="editor-form">
         <div class="editor-section">
@@ -4367,7 +4370,7 @@ export class CodexVisualEditor {
     container.innerHTML = `
       <div class="editor-header-bar">
         <button id="btn-editor-back" class="pixel-btn small secondary">${i18n.t('collection_modal.btn_back_list')}</button>
-        <button id="btn-editor-export" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>
+        ${this.isDevMode() ? `<button id="btn-editor-export" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>` : ''}
       </div>
       <div class="editor-form">
         <div class="editor-section">
@@ -4807,7 +4810,7 @@ export class CodexVisualEditor {
     container.innerHTML = `
       <div class="editor-header-bar">
         <button id="btn-editor-back" class="pixel-btn small secondary">${i18n.t('collection_modal.btn_back_list')}</button>
-        <button id="btn-editor-export" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>
+        ${this.isDevMode() ? `<button id="btn-editor-export" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>` : ''}
       </div>
       <div class="editor-form">
         <div class="editor-section">
@@ -4828,7 +4831,7 @@ export class CodexVisualEditor {
           </div>
           <div class="editor-field">
             <label>道具性質 (itemType)</label>
-            <select id="ed-item-type" class="pixel-select">
+            <select id="ed-item-type" class="pixel-select" ${this.isDevMode() ? '' : 'disabled'}>
               <option value="costume" ${item.itemType === 'costume' ? 'selected' : ''}>costume (服飾)</option>
               <option value="decor" ${item.itemType === 'decor' ? 'selected' : ''}>decor (擺設)</option>
               <option value="toy" ${item.itemType === 'toy' ? 'selected' : ''}>toy (玩具)</option>

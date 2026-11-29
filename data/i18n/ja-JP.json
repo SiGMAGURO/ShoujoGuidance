@@ -31,7 +31,6 @@
     "desc": "今回の箱庭で有効にするシーンとキャラクターを選択してください。解放済みの行動・道具・図鑑・実績は引き継がれます。",
     "scenes_header": "有効シーン (Scenes)",
     "chars_header": "有効キャラクター (Characters)",
-    "import_local": "+ ローカルJSONを追加読込",
     "start_btn": "確定して1日目（早朝）へ"
   },
   "save_modal": {
