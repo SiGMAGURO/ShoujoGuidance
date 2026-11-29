@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWH01 體感美術與動畫視覺回饋沙盒 (Somatic Lab)</title>
+  <link rel="stylesheet" href="../../styles/main.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px;
+      background: #141118;
+      color: #f3eadc;
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .lab-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+    .lab-panel {
+      background: #1f1a24;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .ctrl-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+    .ctrl-row label {
+      display: flex;
+      justify-content: space-between;
+      color: #d6c8b8;
+    }
+    .ctrl-row select, .ctrl-row input[type="range"], .ctrl-row input[type="color"] {
+      width: 100%;
+    }
+    .btn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .lab-btn {
+      background: #362c40;
+      color: #f5ecdf;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .lab-btn.active, .lab-btn:hover {
+      background: #8c3f63;
+      border-color: #f39ebc;
+    }
+    .stage-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .stage-card {
+      background: #251f2b;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .stage-card h3 {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #e8d8c5;
+    }
+    .orb-box {
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.28) 100%);
+      border-radius: 12px;
+      position: relative;
+    }
+    .orb-box .char-vital-orb {
+      width: 120px;
+      height: 120px;
+    }
+    .ref-dropzone {
+      width: 160px;
+      height: 160px;
+      border: 2px dashed rgba(255,255,255,0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #a999a8;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .ref-dropzone img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .batch-strip {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .batch-item {
+      background: #221c28;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .batch-item span {
+      font-size: 0.76rem;
+      color: #cbbcd0;
+    }
+    .batch-item .char-vital-orb {
+      width: 88px;
+      height: 88px;
+    }
+  </style>
+</head>
+<body>
+  <div class="lab-header">
+    <div class="lab-title">SWH01 體感美術與動畫視覺回饋沙盒 (Somatic Lab)</div>
+    <div class="btn-bar">
+      <button class="lab-btn" data-speed="0.1">0.1x 慢放</button>
+      <button class="lab-btn" data-speed="0.25">0.25x</button>
+      <button class="lab-btn" data-speed="0.5">0.5x</button>
+      <button class="lab-btn active" data-speed="1">1x 常速</button>
+      <button class="lab-btn" id="btn-toggle-pause">暫停 / 播放</button>
+    </div>
+  </div>
+
+  <div class="lab-grid">
+    <aside class="lab-panel">
+      <div class="ctrl-row">
+        <label><span>顯示模式</span><span id="val-vital-mode">impact</span></label>
+        <select id="ctrl-vital-mode">
+          <option value="impact" selected>impact (身體體感)</option>
+          <option value="breath">breath (呼吸)</option>
+          <option value="heart">heart (心跳)</option>
+        </select>
+      </div>
+      <div class="ctrl-row">
+        <label><span>體感動作 (somaticMode)</span><span id="val-somatic-mode">insert</span></label>
+        <select id="ctrl-somatic-mode">
+          <option value="insert" selected>insert (插入抽送)</option>
+          <option value="insert_player">insert_player (玩家插入)</option>
+          <option value="masturbation">masturbation (自慰揉按)</option>
+          <option value="orgasm">orgasm (高潮痙攣)</option>
+          <option value="oral">oral (口腔)</option>
+          <option value="breast_knead">breast_knead (揉胸)</option>
+          <option value="nipple_pull">nipple_pull (拉扯乳頭)</option>
+          <option value="idle">idle (待機)</option>
+        </select>
+      </div>
+      <div class="ctrl-row">
+        <label><span>定格進度 (Scrub 0%～100%)</span><span id="val-scrub">未定格</span></label>
+        <input id="ctrl-scrub" type="range" min="0" max="1" step="0.01" value="0" />
+      </div>
+      <div class="ctrl-row">
+        <label><span>興奮度 (arousal)</span><span id="val-arousal">6</span></label>
+        <input id="ctrl-arousal" type="range" min="0" max="10" step="0.5" value="6" />
+      </div>
+      <div class="ctrl-row">
+        <label><span>施力強度 (activeForce)</span><span id="val-force">6</span></label>
+        <input id="ctrl-force" type="range" min="0" max="10" step="0.5" value="6" />
+      </div>
+      <div class="ctrl-row">
+        <label><span>乳房尺寸 (breastSize)</span><span id="val-breast">2</span></label>
+        <input id="ctrl-breast" type="range" min="0" max="4" step="1" value="2" />
+      </div>
+      <div class="ctrl-row">
+        <label><span>乳頭外觀 (nippleAppearance)</span><span id="val-nipple">1</span></label>
+        <input id="ctrl-nipple" type="range" min="0" max="3" step="1" value="1" />
+      </div>
+      <div class="ctrl-row">
+        <label><span>小穴外觀 (labiaAppearance)</span><span id="val-labia">1</span></label>
+        <input id="ctrl-labia" type="range" min="0" max="3" step="1" value="1" />
+      </div>
+      <div class="ctrl-row">
+        <label><span>肉棒尺寸 (rodSize)</span><span id="val-rod">2</span></label>
+        <input id="ctrl-rod" type="range" min="1" max="5" step="1" value="2" />
+      </div>
+      <div class="ctrl-row">
+        <label><span>暫停抽動 / 呼吸待機 (somaticPaused)</span></label>
+        <input id="ctrl-paused-state" type="checkbox" />
+      </div>
+      <div class="ctrl-row">
+        <label><span>膚色 (skinTone)</span><span id="val-skin">#f3c8b2</span></label>
+        <input id="ctrl-skin" type="color" value="#f3c8b2" />
+      </div>
+      <div class="ctrl-row">
+        <label><span>唇色 (lipColor)</span><span id="val-lip">#e07b8a</span></label>
+        <input id="ctrl-lip" type="color" value="#e07b8a" />
+      </div>
+    </aside>
+
+    <main>
+      <div class="stage-row">
+        <div class="stage-card">
+          <h3>即時體感渲染區 (共用正式引擎)</h3>
+          <div id="main-orb-box" class="orb-box"></div>
+          <div id="telemetry-readout" style="font-size:0.75rem;color:#b8a8bc;text-align:center;"></div>
+        </div>
+        <div class="stage-card">
+          <h3>日系風格參考圖 (拖放 PNG 或點擊載入)</h3>
+          <div id="ref-dropzone" class="ref-dropzone" title="點擊選擇本地 PNG 或直接拖放">
+            點擊或拖放參考 PNG<br/>(建議放置於 references/)
+          </div>
+          <input id="ref-file-input" type="file" accept="image/*" style="display:none" />
+        </div>
+      </div>
+
+      <section class="lab-panel" style="margin-top:16px;">
+        <div style="font-size:0.9rem;font-weight:600;margin-bottom:8px;">全模式並排靜態檢視（供單次截圖對比）</div>
+        <div id="batch-strip" class="batch-strip"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { buildVitalOrbHtml, computeVitalTelemetry } from '../../dist/vitalPulse.js';
+    import { SomaticCycleEngine } from '../../dist/somaticEngine.js';
+
+    const engine = new SomaticCycleEngine();
+    const state = {
+      vitalMode: 'impact',
+      somaticMode: 'insert',
+      arousal: 6,
+      activeForce: 6,
+      breastSize: 2,
+      nippleAppearance: 1,
+      labiaAppearance: 1,
+      rodSize: 2,
+      somaticPaused: false,
+      skinTone: '#f3c8b2',
+      lipColor: '#e07b8a'
+    };
+
+    const mainOrbBox = document.getElementById('main-orb-box');
+    const readout = document.getElementById('telemetry-readout');
+    const batchStrip = document.getElementById('batch-strip');
+
+    function buildTel(override = {}) {
+      const s = { ...state, ...override };
+      const isIdle = s.somaticPaused || s.activeForce <= 0;
+      const baseTel = computeVitalTelemetry({
+        charDef: {
+          skinTone: s.skinTone,
+          lipColor: s.lipColor,
+          labiaAppearance: s.labiaAppearance,
+          breastSize: s.breastSize,
+          nippleAppearance: s.nippleAppearance
+        },
+        st: {
+          arousal: s.arousal,
+          physicalForce: s.activeForce,
+          playerForce: s.activeForce
+        },
+        somaticOverride: {
+          mode: s.somaticMode,
+          arousalLevel: s.arousal,
+          charForce: s.activeForce,
+          playerForce: s.activeForce,
+          rodSize: s.rodSize
+        }
+      });
+      return {
+        ...baseTel,
+        somaticMode: s.somaticMode,
+        somaticPaused: isIdle,
+        activeForce: s.activeForce,
+        rodSize: s.rodSize,
+        breastSize: s.breastSize,
+        nippleAppearance: s.nippleAppearance,
+        labiaAppearance: s.labiaAppearance,
+        skinTone: s.skinTone,
+        lipColor: s.lipColor
+      };
+    }
+
+    function renderMain() {
+      engine.stop();
+      const tel = buildTel();
+      mainOrbBox.innerHTML = buildVitalOrbHtml(state.vitalMode, tel);
+      const orb = mainOrbBox.querySelector('#btn-char-vital-orb');
+      if (orb) {
+        orb.style.setProperty('--vital-breath-dur', `${tel.breathSec}s`);
+        orb.style.setProperty('--vital-heart-dur', `${tel.heartSec}s`);
+        orb.style.setProperty('--vital-somatic-dur', `${tel.somaticSec}s`);
+      }
+      readout.textContent = `Hz: ${tel.somaticHz} | Sec: ${tel.somaticSec}s | Paused: ${tel.somaticPaused}`;
+
+      if (state.vitalMode === 'impact' && orb && state.somaticMode !== 'idle') {
+        engine.hooks = {
+          resolveLiveTel: () => buildTel(),
+          isAlive: (core) => document.body.contains(core)
+        };
+        engine.start(orb, tel);
+      }
+    }
+
+    function renderBatch() {
+      const modes = [
+        ['insert', '下體・插入'],
+        ['masturbation', '下體・自慰'],
+        ['orgasm', '下體・高潮'],
+        ['oral', '口腔'],
+        ['breast_knead', '乳房・揉胸'],
+        ['nipple_pull', '乳房・拉扯']
+      ];
+      batchStrip.innerHTML = modes
+        .map(([mode, label]) => {
+          const tel = buildTel({ somaticMode: mode, somaticPaused: false });
+          return `<div class="batch-item"><span>${label}</span>${buildVitalOrbHtml('impact', tel)}</div>`;
+        })
+        .join('');
+    }
+
+    const bind = (id, key, parse = (v) => v, labelId = null) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const val = el.type === 'checkbox' ? el.checked : parse(el.value);
+        state[key] = val;
+        if (labelId) {
+          const lbl = document.getElementById(labelId);
+          if (lbl) lbl.textContent = String(val);
+        }
+        engine.paused = false;
+        document.getElementById('val-scrub').textContent = '未定格';
+        renderMain();
+        renderBatch();
+      });
+    };
+
+    bind('ctrl-vital-mode', 'vitalMode', (v) => v, 'val-vital-mode');
+    bind('ctrl-somatic-mode', 'somaticMode', (v) => v, 'val-somatic-mode');
+    bind('ctrl-arousal', 'arousal', Number, 'val-arousal');
+    bind('ctrl-force', 'activeForce', Number, 'val-force');
+    bind('ctrl-breast', 'breastSize', Number, 'val-breast');
+    bind('ctrl-nipple', 'nippleAppearance', Number, 'val-nipple');
+    bind('ctrl-labia', 'labiaAppearance', Number, 'val-labia');
+    bind('ctrl-rod', 'rodSize', Number, 'val-rod');
+    bind('ctrl-paused-state', 'somaticPaused');
+    bind('ctrl-skin', 'skinTone', (v) => v, 'val-skin');
+    bind('ctrl-lip', 'lipColor', (v) => v, 'val-lip');
+
+    document.querySelectorAll('[data-speed]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-speed]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        engine.setPlaybackRate(Number(btn.dataset.speed));
+      });
+    });
+
+    document.getElementById('btn-toggle-pause')?.addEventListener('click', () => {
+      if (engine.paused) {
+        engine.resume();
+        document.getElementById('val-scrub').textContent = '播放中';
+      } else {
+        engine.pause();
+        document.getElementById('val-scrub').textContent = '已暫停';
+      }
+    });
+
+    document.getElementById('ctrl-scrub')?.addEventListener('input', (e) => {
+      const ratio = Number(e.target.value);
+      engine.scrubToProgress(ratio);
+      document.getElementById('val-scrub').textContent = `${Math.round(ratio * 100)}%`;
+    });
+
+    const dropzone = document.getElementById('ref-dropzone');
+    const fileInput = document.getElementById('ref-file-input');
+    const showRefFile = (file) => {
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      dropzone.innerHTML = `<img src="${url}" alt="Reference PNG" />`;
+    };
+    dropzone?.addEventListener('click', () => fileInput?.click());
+    fileInput?.addEventListener('change', (e) => showRefFile(e.target.files?.[0]));
+    dropzone?.addEventListener('dragover', (e) => e.preventDefault());
+    dropzone?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      showRefFile(e.dataTransfer?.files?.[0]);
+    });
+
+    renderMain();
+    renderBatch();
+  </script>
+</body>
+</html>

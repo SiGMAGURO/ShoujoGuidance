@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SWH01: check:all (型別 + 資料驗證 + 測試)",
+      "type": "shell",
+      "command": "./tools/npmw.sh",
+      "args": ["run", "check:all"],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "SWH01: validate:vocab (詞庫與定型文驗證)",
+      "type": "shell",
+      "command": "./tools/npmw.sh",
+      "args": ["run", "validate:vocab"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "SWH01: audit:vocab (詞庫與標籤交叉審計)",
+      "type": "shell",
+      "command": "./tools/npmw.sh",
+      "args": ["run", "audit:vocab"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "SWH01: index (重建 AI 索引)",
+      "type": "shell",
+      "command": "./tools/npmw.sh",
+      "args": ["run", "index"],
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}
+

@@ -1,0 +1,1315 @@
+{
+  "id": "default_templates",
+  "templates": [
+    {
+      "id": "tpl_obs_hair_1",
+      "type": "observe",
+      "text": "{data:charName}{adj:hair}的{noun:hair}自然{verb:hair}在肩側"
+    },
+    {
+      "id": "tpl_obs_hair_2",
+      "type": "observe",
+      "text": "{noun:observer_gaze}落在{data:charName}{adj:hair}的{noun:hair}上"
+    },
+    {
+      "id": "tpl_obs_hair_3",
+      "type": "observe",
+      "text": "{data:charName}{adj:hair}的{noun:hair}隨動作幅度產生晃動"
+    },
+    {
+      "id": "tpl_obs_hair_4",
+      "type": "observe",
+      "text": "{adj:env_light}的{noun:env_light}{verb:env_light}著{data:charName}{adj:hair}的{noun:hair}"
+    },
+    {
+      "id": "tpl_obs_neck_1",
+      "type": "observe",
+      "text": "{data:charName}露出{adj:neck}的{noun:neck}，{adj:skin}的{noun:skin}隨之顯現"
+    },
+    {
+      "id": "tpl_obs_neck_2",
+      "type": "observe",
+      "text": "隨著呼吸，{data:charName}{adj:neck}的{noun:neck}線條產生起伏"
+    },
+    {
+      "id": "tpl_obs_neck_3",
+      "type": "observe",
+      "text": "當{data:charName}轉動頭部時，{adj:neck}的{noun:neck}輪廓隨之改變"
+    },
+    {
+      "id": "tpl_obs_neck_4",
+      "type": "observe",
+      "text": "{noun:observer_gaze}沿著{data:charName}{adj:neck}的{noun:neck}向下延伸"
+    },
+    {
+      "id": "tpl_obs_mouth_1",
+      "type": "observe",
+      "text": "{data:charName}{adj:mouth}的{noun:mouth}微微張開，傳出呼吸聲"
+    },
+    {
+      "id": "tpl_obs_mouth_2",
+      "type": "observe",
+      "text": "{data:charName}{adv:personality_emotion}地抿著{adj:mouth}的{noun:mouth}"
+    },
+    {
+      "id": "tpl_obs_mouth_3",
+      "type": "observe",
+      "text": "在{noun:observer_gaze}觀察下，{data:charName}{noun:mouth}的{adj:mouth}清晰可見"
+    },
+    {
+      "id": "tpl_obs_mouth_4",
+      "type": "observe",
+      "text": "{adj:env_light}的{noun:env_light}{verb:env_light}著{data:charName}{adj:mouth}的{noun:mouth}，唇瓣水光顯得格外分明"
+    },
+    {
+      "id": "tpl_obs_chest_1",
+      "type": "observe",
+      "text": "{data:charName}{adj:chest}的{noun:chest}隨呼吸節奏上下起伏"
+    },
+    {
+      "id": "tpl_obs_chest_2",
+      "type": "observe",
+      "text": "{adj:skin}的{noun:skin}覆蓋著{data:charName}{adj:chest}的{noun:chest}"
+    },
+    {
+      "id": "tpl_obs_chest_3",
+      "type": "observe",
+      "text": "{data:charName}移動重心時，{adj:chest}的{noun:chest}隨之晃動"
+    },
+    {
+      "id": "tpl_obs_chest_4",
+      "type": "observe",
+      "text": "{noun:observer_gaze}停留在{data:charName}{adj:chest}的{noun:chest}輪廓上"
+    },
+    {
+      "id": "tpl_obs_nipple_1",
+      "type": "observe",
+      "text": "{data:charName}{adj:chest}的{noun:chest}前，{adj:nipple}的{noun:nipple}在{noun:observer_gaze}下清晰可見"
+    },
+    {
+      "id": "tpl_obs_nipple_2",
+      "type": "observe",
+      "text": "{data:charName}{data:age}歲的{noun:nipple}如此{adj:nipple}，就這樣暴露在空氣中"
+    },
+    {
+      "id": "tpl_obs_nipple_3",
+      "type": "observe",
+      "text": "{data:charName}{adj:nipple}的{noun:nipple}輪廓與色澤令人產生出大膽的想法"
+    },
+    {
+      "id": "tpl_obs_nipple_4",
+      "type": "observe",
+      "text": "{data:charName}呼吸時，胸前{adj:nipple}的{noun:nipple}更加靠近"
+    },
+    {
+      "id": "tpl_obs_waist_1",
+      "type": "observe",
+      "text": "{adj:waist}的{noun:waist}襯托著{data:charName}的{adj:body_shape}"
+    },
+    {
+      "id": "tpl_obs_waist_2",
+      "type": "observe",
+      "text": "伴隨呼吸節奏，{data:charName}{adj:waist}的{noun:waist}隨之收縮"
+    },
+    {
+      "id": "tpl_obs_waist_3",
+      "type": "observe",
+      "text": "{data:charName}轉動身體時，{adj:waist}的{noun:waist}曲線隨之變化"
+    },
+    {
+      "id": "tpl_obs_waist_4",
+      "type": "observe",
+      "text": "在{adj:skin}的{noun:skin}下，{data:charName}{adj:waist}的{noun:waist}輪廓清楚可見"
+    },
+    {
+      "id": "tpl_obs_hips_1",
+      "type": "observe",
+      "text": "緊盯著{data:charName}{adj:hips}的{noun:hips}，似乎差點就能看到{adj:vagina}的{noun:labia_appearance}了"
+    },
+    {
+      "id": "tpl_obs_hips_2",
+      "type": "observe",
+      "text": "隨著重心移動，{data:charName}{adj:hips}的{noun:hips}相互摩擦"
+    },
+    {
+      "id": "tpl_obs_hips_3",
+      "type": "observe",
+      "text": "{adj:skin}的{noun:skin}延伸至{data:charName}{adj:hips}的{noun:hips}"
+    },
+    {
+      "id": "tpl_obs_hips_4",
+      "type": "observe",
+      "text": "{data:charName}調整姿勢時，隱約顯露了{adj:hips}的{noun:hips}縫"
+    },
+    {
+      "id": "tpl_obs_vagina_1",
+      "type": "observe",
+      "text": "在{data:charName}雙腿之間，{adj:vagina}的{noun:vagina}呈現出{adj:vagina_state}的狀態，{noun:labia_appearance}的輪廓旁可見{adj:hymen}的{noun:hymen}"
+    },
+    {
+      "id": "tpl_obs_vagina_2",
+      "type": "observe",
+      "text": "{data:charName}{adv:personality_emotion}地微微分開{noun:thigh}，{adj:vagina}且{adj:vagina_state}的{noun:vagina}暴露在空氣之中"
+    },
+    {
+      "id": "tpl_obs_vagina_3",
+      "type": "observe",
+      "text": "近距離觀察下，{data:charName}{adj:vagina}的{noun:vagina}與{noun:labia_appearance}正處於{adj:vagina_state}的狀態"
+    },
+    {
+      "id": "tpl_obs_vagina_4",
+      "type": "observe",
+      "text": "{noun:observer_gaze}聚焦在{data:charName}{adj:vagina}的{noun:vagina}入口處，裡側可見{adj:hymen}的{noun:hymen}"
+    },
+    {
+      "id": "tpl_obs_anus_1",
+      "type": "observe",
+      "text": "在{data:charName}的{noun:hips}之間，{adj:anus}的{noun:anus}隱藏在褶皺之中"
+    },
+    {
+      "id": "tpl_obs_anus_2",
+      "type": "observe",
+      "text": "伴隨呼吸節奏的變化，{data:charName}{adj:anus}的{noun:anus}產生細微收縮"
+    },
+    {
+      "id": "tpl_obs_anus_3",
+      "type": "observe",
+      "text": "{noun:observer_gaze}落向{data:charName}身後，在{adj:env_light}的{noun:env_light}中，能清楚看到{adj:anus}的{noun:anus}"
+    },
+    {
+      "id": "tpl_obs_anus_4",
+      "type": "observe",
+      "text": "{data:charName}{adv:personality_emotion}地緊繃身體，使{adj:anus}的{noun:anus}也隨之收緊"
+    },
+    {
+      "id": "tpl_obs_thigh_1",
+      "type": "observe",
+      "text": "{data:charName}{adj:thigh}的{noun:thigh}正微微併攏，呈現出{adj:skin}的色澤"
+    },
+    {
+      "id": "tpl_obs_thigh_2",
+      "type": "observe",
+      "text": "{adj:env_light}的{noun:env_light}順著{data:charName}{noun:thigh}的內側延伸至股間"
+    },
+    {
+      "id": "tpl_obs_thigh_3",
+      "type": "observe",
+      "text": "{data:charName}雙腿微動時，{adj:thigh}的{noun:thigh}相互貼近"
+    },
+    {
+      "id": "tpl_obs_thigh_4",
+      "type": "observe",
+      "text": "{noun:observer_gaze}沿著{data:charName}{adj:thigh}的{noun:thigh}向上移動，期望那{adj:vagina}{noun:labia_appearance}能映入眼簾"
+    },
+    {
+      "id": "tpl_obs_foot_1",
+      "type": "observe",
+      "text": "{data:charName}{adj:skin}且{adj:foot}的{noun:foot}微微弓起，令人想將舌尖深入趾縫間"
+    },
+    {
+      "id": "tpl_obs_foot_2",
+      "type": "observe",
+      "text": "{noun:observer_gaze}往下延伸，落在{data:charName}{adj:foot}的{noun:foot}與腳踝上"
+    },
+    {
+      "id": "tpl_obs_foot_3",
+      "type": "observe",
+      "text": "{data:charName}{adv:personality_emotion}地移動著{adj:foot}的{noun:foot}，展現出足弓的弧度"
+    },
+    {
+      "id": "tpl_obs_foot_4",
+      "type": "observe",
+      "text": "{data:charName}那{adj:foot}的{noun:foot}能配一年飯"
+    },
+    {
+      "id": "tpl_obs_vagina_labia_appearance_vagina_state_1",
+      "type": "observe",
+      "text": "{data:charName}的{data:pantiesItem}被{verb:$item_strip}，{data:age}歲、{noun:labia_appearance}的{noun:vagina}看起來{adj:vagina}且{adj:vagina_state}"
+    },
+    {
+      "id": "tpl_act_rest_prepare_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_emotion}地{verb:hotspot_load}在{noun:hotspot_load}，伴著{adj:env_light}的{noun:env_light}準備{verb:sleep}"
+    },
+    {
+      "id": "tpl_act_rest_prepare_2",
+      "type": "behavior",
+      "text": "{data:charName}卸下肩膀力道，{adv:personality_emotion}地準備稍做{verb:sleep}"
+    },
+    {
+      "id": "tpl_act_sleep_prepare_1",
+      "type": "behavior",
+      "text": "{data:charName}{verb:hotspot_flat}在{noun:hotspot_flat}上，在{adj:env_light}的{noun:env_light}中難掩陣陣{noun:sleep}而準備{verb:sleep}"
+    },
+    {
+      "id": "tpl_act_sleep_prepare_2",
+      "type": "behavior",
+      "text": "{verb:hotspot_flat}在{noun:hotspot_flat}上的{data:charName}頂不住{noun:sleep}揉了揉眼角，躺平身體準備{verb:sleep}"
+    },
+    {
+      "id": "tpl_act_sleep_deep_1",
+      "type": "behavior",
+      "text": "{verb:hotspot_flat}在{noun:hotspot_flat}上的{data:charName}呼吸逐漸綿長，{adj:chest}的{noun:chest}隨平穩吐息起伏"
+    },
+    {
+      "id": "tpl_act_sleep_deep_2",
+      "type": "behavior",
+      "text": "{data:charName}毫無防備地陷入深層{noun:sleep}，神態顯得安詳放鬆"
+    },
+    {
+      "id": "tpl_act_sleep_story_1",
+      "type": "behavior",
+      "text": "{data:charName}{verb:hotspot_flat}在{noun:hotspot_flat}上，{adv:personality_emotion}地向身旁的{data:otherChar}輕聲分享床邊{noun:social}"
+    },
+    {
+      "id": "tpl_act_sleep_story_2",
+      "type": "behavior",
+      "text": "在{adj:env_light}的{noun:env_light}下，{data:charName}與{data:otherChar}低聲{verb:social}著故事，{noun:sleep}悄然湧上"
+    },
+    {
+      "id": "tpl_act_sleep_cuddle_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_emotion}地貼近{data:otherChar}身側，兩人隔著{adj:skin}的{noun:skin}依偎著"
+    },
+    {
+      "id": "tpl_act_sleep_cuddle_2",
+      "type": "behavior",
+      "text": "在{adj:env_light}的{noun:env_light}及溫暖的懷抱下，{data:charName}和{data:otherChar}緩緩地閉上雙眼，安穩地開始{verb:sleep}"
+    },
+    {
+      "id": "tpl_act_sleep_street_1",
+      "type": "behavior",
+      "text": "{data:charName}抵擋不住濃重{noun:sleep}，在{adj:env_light}的{noun:env_light}下直接{verb:hotspot_load}著{noun:hotspot_load}睡去了"
+    },
+    {
+      "id": "tpl_act_sleep_street_2",
+      "type": "behavior",
+      "text": "陣陣{noun:outing}拂過臉龐，{data:charName}就在{noun:$hotspot}角落毫無防備地閉眼{verb:sleep}"
+    },
+    {
+      "id": "tpl_act_wash_face_1",
+      "type": "behavior",
+      "text": "{data:charName}{verb:hotspot_upright}在{noun:hotspot_upright}前掬起{noun:wash}，{adv:personality_emotion}地{verb:wash}臉龐與唇齒"
+    },
+    {
+      "id": "tpl_act_wash_face_2",
+      "type": "behavior",
+      "text": "{data:charName}打開水龍頭捧起微涼的{noun:wash}，仔細{verb:wash}臉頰喚醒精神"
+    },
+    {
+      "id": "tpl_act_wash_groom_1",
+      "type": "behavior",
+      "text": "{data:charName}{verb:hotspot_upright}在{noun:hotspot_upright}前，以指尖將{adj:hair}的{noun:hair}細心梳理整齊"
+    },
+    {
+      "id": "tpl_act_wash_groom_2",
+      "type": "behavior",
+      "text": "{data:charName}按乾臉頰上的{noun:wash}水滴，順手整理著{adj:hair}的{noun:hair}與衣領"
+    },
+    {
+      "id": "tpl_act_bath_prepare_1",
+      "type": "behavior",
+      "text": "{data:charName}走進浴室打開熱水，水霧漸起，準備卸下衣物進行{noun:wash}"
+    },
+    {
+      "id": "tpl_act_bath_prepare_2",
+      "type": "behavior",
+      "text": "溫熱的{noun:wash}發出聲響，{data:charName}站在浴室內準備換洗"
+    },
+    {
+      "id": "tpl_act_bath_strip_top_1",
+      "type": "behavior",
+      "text": "{data:charName}伸手{verb:$item_strip}{data:topItem}，卸去外層衣物的束縛"
+    },
+    {
+      "id": "tpl_act_bath_strip_bra_1",
+      "type": "behavior",
+      "text": "{data:charName}{verb:$item_strip}{data:braItem}，露出{adj:chest}的{noun:chest}"
+    },
+    {
+      "id": "tpl_act_bath_strip_bottom_1",
+      "type": "behavior",
+      "text": "{data:charName}{verb:$item_strip}{data:bottomItem}，讓{adj:thigh}的{noun:thigh}透出涼意"
+    },
+    {
+      "id": "tpl_act_bath_strip_panties_1",
+      "type": "behavior",
+      "text": "{data:charName}順勢{verb:$item_strip}{data:pantiesItem}，讓{adj:skin}的{noun:skin}與私處徹底暴露在空氣中"
+    },
+    {
+      "id": "tpl_act_bath_wash_hair_1",
+      "type": "behavior",
+      "text": "{data:charName}讓溫熱的{noun:wash}淋過頭頂，指腹輕柔揉洗著{adj:hair}的{noun:hair}"
+    },
+    {
+      "id": "tpl_act_bath_wash_hair_2",
+      "type": "behavior",
+      "text": "泡沫順著{data:charName}{adj:hair}的{noun:hair}滑落，{noun:wash}的水流洗去一身疲憊"
+    },
+    {
+      "id": "tpl_act_bath_wash_upper_1",
+      "type": "behavior",
+      "text": "{data:charName}將泡沫抹上肩頸與{adj:chest}的{noun:chest}，細心{verb:wash}{adj:skin}的{noun:skin}"
+    },
+    {
+      "id": "tpl_act_bath_wash_upper_2",
+      "type": "behavior",
+      "text": "溫熱水流沿著{data:charName}鎖骨滑過{adj:nipple}的{noun:nipple}，在水霧中清洗上半身"
+    },
+    {
+      "id": "tpl_act_bath_wash_lower_1",
+      "type": "behavior",
+      "text": "{data:charName}彎腰細心{verb:wash}{adj:hips}的{noun:hips}與{adj:thigh}的{noun:thigh}內側"
+    },
+    {
+      "id": "tpl_act_bath_wash_lower_2",
+      "type": "behavior",
+      "text": "溫水沖過{data:charName}的腿根，她順手輕拭{noun:labia_appearance}周圍{adj:skin}的{noun:skin}"
+    },
+    {
+      "id": "tpl_act_bath_explore_vagina_1",
+      "type": "behavior",
+      "text": "{data:charName}趁著水聲掩護，指尖順勢滑入{noun:labia_appearance}之間輕觸{adj:vagina}的{noun:vagina}"
+    },
+    {
+      "id": "tpl_act_bath_explore_vagina_2",
+      "type": "behavior",
+      "text": "在溫熱水氣包圍下，{data:charName}{adv:personality_exposed}地用濕潤指腹探索著{adj:vagina_state}的{noun:vagina}入口"
+    },
+    {
+      "id": "tpl_act_bath_dress_1",
+      "type": "behavior",
+      "text": "{data:charName}拭去{adj:skin}的{noun:skin}上的水珠，{verb:$item_wear}{data:topItem}並將衣物穿戴整齊"
+    },
+    {
+      "id": "tpl_act_bath_dress_2",
+      "type": "behavior",
+      "text": "帶著沐浴後的淡淡水氣，{data:charName}慢條斯理地{verb:$item_wear}{data:braItem}與{data:topItem}"
+    },
+    {
+      "id": "tpl_act_daily_dress_upper_1",
+      "type": "behavior",
+      "text": "{data:charName}整理好{data:braItem}後，{verb:$item_wear}{data:topItem}並撫平衣襬"
+    },
+    {
+      "id": "tpl_act_daily_dress_upper_2",
+      "type": "behavior",
+      "text": "帶著略微鬆弛的姿態，{data:charName}將{data:topItem}穿戴整齊遮住{adj:chest}的{noun:chest}"
+    },
+    {
+      "id": "tpl_act_daily_dress_lower_1",
+      "type": "behavior",
+      "text": "{data:charName}提上{data:pantiesItem}後，順勢{verb:$item_wear}{data:bottomItem}將下身整理妥當"
+    },
+    {
+      "id": "tpl_act_daily_dress_lower_2",
+      "type": "behavior",
+      "text": "{data:charName}彎腰將{data:bottomItem}穿回身上，把{adj:hips}的{noun:hips}重新包裹好"
+    },
+    {
+      "id": "tpl_act_meal_prepare_1",
+      "type": "behavior",
+      "text": "{data:charName}{verb:hotspot_load}在{noun:hotspot_load}旁，望著眼前的{noun:meal}準備開始{verb:meal}"
+    },
+    {
+      "id": "tpl_act_meal_prepare_2",
+      "type": "behavior",
+      "text": "撲鼻香氣散開，{data:charName}{adv:personality_emotion}地擺好餐具準備享用{noun:meal}"
+    },
+    {
+      "id": "tpl_act_meal_eat_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_emotion}地{verb:meal}著{noun:meal}，{adj:mouth}的{noun:mouth}沾上一抹微亮水光"
+    },
+    {
+      "id": "tpl_act_meal_eat_2",
+      "type": "behavior",
+      "text": "{data:charName}小口{verb:meal}口中的{noun:meal}，臉龐浮現滿足而放鬆的神情"
+    },
+    {
+      "id": "tpl_act_meal_chat_1",
+      "type": "behavior",
+      "text": "{data:charName}一邊{verb:meal}{noun:meal}，一邊{adv:personality_emotion}地與同席的{data:otherChar}{verb:social}日常{noun:social}"
+    },
+    {
+      "id": "tpl_act_meal_chat_2",
+      "type": "behavior",
+      "text": "{noun:hotspot_load}旁氣氛融洽，{data:charName}笑著和{data:otherChar}分享{noun:meal}並談起{noun:social}"
+    },
+    {
+      "id": "tpl_act_outing_prepare_1",
+      "type": "behavior",
+      "text": "{data:charName}迎著{adj:env_light}的{noun:env_light}走出室內，在{noun:hotspot_upright}旁準備{verb:outing}"
+    },
+    {
+      "id": "tpl_act_outing_prepare_2",
+      "type": "behavior",
+      "text": "{data:charName}調整好步伐來到開闊處，迎著{noun:outing}準備外出{verb:outing}"
+    },
+    {
+      "id": "tpl_act_outing_stroll_1",
+      "type": "behavior",
+      "text": "{data:charName}感受著周遭的{noun:outing}悠閒{verb:outing}，{adj:thigh}的{noun:thigh}隨步伐輕盈擺動"
+    },
+    {
+      "id": "tpl_act_outing_stroll_2",
+      "type": "behavior",
+      "text": "{adj:env_light}的{noun:env_light}{verb:env_light}著步道，{data:charName}踩著輕快{noun:foot}步享受戶外寧靜"
+    },
+    {
+      "id": "tpl_act_outing_together_1",
+      "type": "behavior",
+      "text": "{data:charName}與並肩同行的{data:otherChar}一同{verb:outing}，{adv:personality_emotion}地分享彼此的{noun:social}"
+    },
+    {
+      "id": "tpl_act_outing_together_2",
+      "type": "behavior",
+      "text": "兩人伴著{noun:outing}並肩而行，{data:charName}不時側頭與{data:otherChar}{verb:social}"
+    },
+    {
+      "id": "tpl_act_social_greet_1",
+      "type": "behavior",
+      "text": "{data:charName}走向在場的{data:otherChar}，{adv:personality_emotion}地主動開啟{noun:social}準備{verb:social}"
+    },
+    {
+      "id": "tpl_act_social_greet_2",
+      "type": "behavior",
+      "text": "注意到身旁的{data:otherChar}後，{data:charName}微笑著停下腳步開口{verb:social}"
+    },
+    {
+      "id": "tpl_act_social_chat_1",
+      "type": "behavior",
+      "text": "{data:charName}與{data:otherChar}{adv:personality_emotion}地持續{verb:social}，{adj:mouth}的{noun:mouth}不時揚起淺笑"
+    },
+    {
+      "id": "tpl_act_social_chat_2",
+      "type": "behavior",
+      "text": "談笑之間，{data:charName}專注地傾聽著{data:otherChar}的{noun:social}，距離不知不覺拉近幾分"
+    },
+    {
+      "id": "tpl_act_sleep_expose_bra_1",
+      "type": "behavior",
+      "text": "熟睡中的{data:charName}無意識地翻身蹭開{data:topItem}，{data:braItem}包裹下{adj:chest}的{noun:chest}與{adj:skin}的{noun:skin}毫無防備地顯露出來"
+    },
+    {
+      "id": "tpl_act_sleep_expose_bra_2",
+      "type": "behavior",
+      "text": "{data:charName}在夢中覺得悶熱而扯鬆{data:topItem}，{adj:chest}的{noun:chest}隨平穩呼吸在{data:braItem}下輕柔起伏"
+    },
+    {
+      "id": "tpl_act_sleep_expose_panties_1",
+      "type": "behavior",
+      "text": "{data:charName}在睡夢中曲起{adj:thigh}的{noun:thigh}，鬆脫的{data:bottomItem}滑落，使緊貼著{adj:hips}的{noun:hips}的{data:pantiesItem}直接暴露在{noun:observer_gaze}下"
+    },
+    {
+      "id": "tpl_act_sleep_expose_panties_2",
+      "type": "behavior",
+      "text": "隨著睡姿翻動，{data:charName}的{data:bottomItem}滑開至腿根，裹著股間的{data:pantiesItem}與{adj:skin}的{noun:skin}一覽無遺"
+    },
+    {
+      "id": "tpl_act_peek_panties_vagina_1",
+      "type": "observe",
+      "text": "{noun:mystic_force}輕輕撥開{data:age}歲的{data:charName}腿間的{data:pantiesItem}布料，{noun:labia_appearance}包裹著{adj:vagina}且{adj:vagina_state}的{noun:vagina}在{noun:observer_gaze}下一覽無遺"
+    },
+    {
+      "id": "tpl_act_peek_panties_vagina_2",
+      "type": "observe",
+      "text": "{noun:mystic_force}沿著{adj:thigh}的{noun:thigh}根部將{data:pantiesItem}拉開縫隙，{data:charName}藏在布料底下的{adj:vagina}的{noun:vagina}清晰暴露在空氣中"
+    },
+    {
+      "id": "tpl_act_peek_hymen_1",
+      "type": "observe",
+      "text": "{noun:observer_gaze}聚焦在{data:charName}{adj:vagina}且{adj:vagina_state}的{noun:vagina}入口深處，裡側清晰可見那層{adj:hymen}的{noun:hymen}"
+    },
+    {
+      "id": "tpl_act_peek_hymen_2",
+      "type": "observe",
+      "text": "在{noun:labia_appearance}微微張開的縫隙中，可以清楚看見{data:charName}體內那層{adj:hymen}的{noun:hymen}"
+    },
+    {
+      "id": "tpl_act_lewd_rub_chest_clothed_1",
+      "type": "behavior",
+      "text": "{data:charName}{verb:personality_emotion}體內的{noun:lewd}，{adv:personality_exposed}地隔著{data:topItem}{verb:lewd}自己{adj:chest}的{noun:chest}"
+    },
+    {
+      "id": "tpl_act_lewd_rub_chest_clothed_2",
+      "type": "behavior",
+      "text": "{data:charName}臉頰泛紅地低聲輕喘，隔著衣料反覆{verb:masturbation_rub}胸前逐漸發燙的{noun:chest}"
+    },
+    {
+      "id": "tpl_act_lewd_lift_top_rub_chest_1",
+      "type": "behavior",
+      "text": "{data:age}歲的{data:charName}{verb:$item_strip}{data:topItem}，隔著{data:braItem}托起{adj:chest}的{noun:chest}並用指腹{verb:masturbation_rub}布料下挺立的{noun:nipple}"
+    },
+    {
+      "id": "tpl_act_lewd_lift_top_rub_chest_2",
+      "type": "behavior",
+      "text": "{data:topItem}褪開後露出{data:braItem}包覆的{noun:chest}，{data:charName}{adv:personality_exposed}地隔著布料對{adj:nipple}的{noun:nipple}{verb:masturbation_rub}"
+    },
+    {
+      "id": "tpl_act_lewd_unhook_bra_1",
+      "type": "behavior",
+      "text": "{data:charName}{verb:$item_strip}{data:braItem}，讓{adj:chest}的{noun:chest}與{adj:nipple}的{noun:nipple}徹底暴露在空氣中"
+    },
+    {
+      "id": "tpl_act_lewd_unhook_bra_2",
+      "type": "behavior",
+      "text": "隨著{data:braItem}滑落，{data:charName}{adv:personality_exposed}地挺起胸口，任由微涼空氣包圍逐漸充血的{noun:nipple}"
+    },
+    {
+      "id": "tpl_act_bath_caress_chest_1",
+      "type": "behavior",
+      "text": "{data:charName}藉著{noun:wash}的熱氣掩護，{adv:personality_exposed}地在{adj:chest}的{noun:chest}與{adj:nipple}的{noun:nipple}上來回{verb:masturbation_rub}"
+    },
+    {
+      "id": "tpl_act_bath_caress_chest_2",
+      "type": "behavior",
+      "text": "溫水滑過敏感胸口，{data:charName}微閉雙眼{adv:masturbation_rub}地{verb:masturbation_rub}被熱氣蒸得發紅的{noun:nipple}"
+    },
+    {
+      "id": "tpl_act_lewd_pinch_nipple_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_exposed}地用指尖夾住{adj:nipple}的{noun:nipple}，{adv:masturbation_rub}地拉扯並{verb:masturbation_rub}充血的乳尖"
+    },
+    {
+      "id": "tpl_act_lewd_pinch_nipple_2",
+      "type": "behavior",
+      "text": "指腹不斷挑逗胸前硬起的{noun:nipple}，{data:charName}的{adj:chest}的{noun:chest}隨急促喘息不住起伏"
+    },
+    {
+      "id": "tpl_act_lewd_nipple_orgasm_1",
+      "type": "behavior",
+      "text": "對{adj:nipple}的{noun:nipple}的強烈刺激瞬間直衝腦門，{data:charName}{adv:climax_state}地挺起{noun:chest}迎來{noun:climax_state}"
+    },
+    {
+      "id": "tpl_act_lewd_nipple_orgasm_2",
+      "type": "behavior",
+      "text": "{data:charName}死死捏住發燙的{noun:nipple}達到{noun:climax_state}，{adj:skin}的{noun:skin}泛起潮紅並{verb:climax_state}"
+    },
+    {
+      "id": "tpl_act_lewd_strip_bottom_1",
+      "type": "behavior",
+      "text": "{data:charName}順從心底的{noun:lewd}{verb:$item_strip}{data:bottomItem}，{adv:personality_exposed}地{verb:hotspot_flat}在{noun:hotspot_flat}上，僅剩{data:pantiesItem}裹著{adj:hips}的{noun:hips}"
+    },
+    {
+      "id": "tpl_act_lewd_strip_bottom_2",
+      "type": "behavior",
+      "text": "{data:charName}{verb:$item_strip}{data:bottomItem}後躺平身軀，微微分開{adj:thigh}的{noun:thigh}等待宣洩{noun:lewd}"
+    },
+    {
+      "id": "tpl_act_lewd_rub_clit_panties_1",
+      "type": "behavior",
+      "text": "{data:charName}將手指探向{adj:thigh}的{noun:thigh}之間，隔著{data:pantiesItem}{adv:masturbation_rub}地{verb:masturbation_rub}底下發熱的陰蒂與{noun:vagina}"
+    },
+    {
+      "id": "tpl_act_lewd_rub_clit_panties_2",
+      "type": "behavior",
+      "text": "隨著隔著{data:pantiesItem}的持續按壓，{data:charName}的{noun:vagina}漸漸變得{adj:vagina_state}"
+    },
+    {
+      "id": "tpl_act_lewd_thigh_squeeze_rub_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_exposed}地併攏{adj:thigh}的{noun:thigh}相互擠壓磨蹭，藉由腿根力道刺激{adj:vagina}且{adj:vagina_state}的{noun:vagina}"
+    },
+    {
+      "id": "tpl_act_lewd_thigh_squeeze_rub_2",
+      "type": "behavior",
+      "text": "{data:charName}夾緊雙腿前後扭動{adj:hips}的{noun:hips}，讓發熱的私處在摩擦中累積快感"
+    },
+    {
+      "id": "tpl_act_lewd_aside_panties_rub_1",
+      "type": "behavior",
+      "text": "{data:charName}將{data:pantiesItem}底襠撥向一側，指尖直接貼上{noun:labia_appearance}與{adj:vagina_state}的{noun:vagina}{verb:masturbation_rub}"
+    },
+    {
+      "id": "tpl_act_lewd_aside_panties_rub_2",
+      "type": "behavior",
+      "text": "被撥開的{data:pantiesItem}勒在腿根，{data:charName}{adv:masturbation_rub}地以指腹{verb:masturbation_rub}滑膩的{noun:vagina}"
+    },
+    {
+      "id": "tpl_act_lewd_strip_panties_1",
+      "type": "behavior",
+      "text": "{data:age}歲的{data:charName}{adv:personality_exposed}地{verb:$item_strip}{data:pantiesItem}，讓{noun:labia_appearance}與{adj:vagina_state}的{noun:vagina}徹底暴露在空氣中"
+    },
+    {
+      "id": "tpl_act_lewd_strip_panties_2",
+      "type": "behavior",
+      "text": "為了不受布料阻礙，{data:charName}紅著臉{verb:$item_strip}{data:pantiesItem}，敞開{adj:thigh}的{noun:thigh}露出{adj:vagina}的{noun:vagina}"
+    },
+    {
+      "id": "tpl_act_lewd_finger_rub_vagina_1",
+      "type": "behavior",
+      "text": "赤裸下身的{data:charName}分開{adj:thigh}的{noun:thigh}，指腹沿著{noun:labia_appearance}與{adj:vagina_state}的{noun:vagina}入口{adv:masturbation_rub}地{verb:masturbation_rub}"
+    },
+    {
+      "id": "tpl_act_lewd_finger_rub_vagina_2",
+      "type": "behavior",
+      "text": "{data:charName}指尖沾滿透明蜜液，沿著{adj:vagina}的{noun:vagina}外緣反覆{verb:masturbation_rub}挑逗"
+    },
+    {
+      "id": "tpl_act_lewd_clit_focus_rub_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_exposed}地集中指尖力道，對著充血敏感的陰蒂與{adj:vagina_state}的{noun:vagina}前緣連續{verb:masturbation_rub}"
+    },
+    {
+      "id": "tpl_act_lewd_clit_focus_rub_2",
+      "type": "behavior",
+      "text": "強烈的酥麻感從指尖傳開，{data:charName}{adv:masturbation_rub}地{verb:masturbation_rub}挺立陰蒂，小腹隨之陣陣緊繃"
+    },
+    {
+      "id": "tpl_act_lewd_clit_orgasm_1",
+      "type": "behavior",
+      "text": "在外部連續刺激下，{data:charName}繃緊{adj:thigh}的{noun:thigh}迎來陰蒂{noun:climax_state}，{adj:vagina}的{noun:vagina}{verb:climax_state}並湧出滾燙蜜液"
+    },
+    {
+      "id": "tpl_act_lewd_clit_orgasm_2",
+      "type": "behavior",
+      "text": "{data:charName}{adv:climax_state}地到達{noun:climax_state}頂峰，{noun:labia_appearance}不住抽搐並讓{noun:vagina}變得{adj:vagina_state}"
+    },
+    {
+      "id": "tpl_act_lewd_finger_probe_hymen_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_exposed}地將指尖探入{adj:vagina}的{noun:vagina}淺處，小心觸碰並撐開裡側{adj:hymen}的{noun:hymen}邊緣"
+    },
+    {
+      "id": "tpl_act_lewd_finger_probe_hymen_2",
+      "type": "behavior",
+      "text": "指腹貼上體內深處那層{adj:hymen}的{noun:hymen}，{data:charName}屏住呼吸試探性地輕輕按壓"
+    },
+    {
+      "id": "tpl_act_lewd_toy_break_hymen_1",
+      "type": "behavior",
+      "text": "{data:age}歲的{data:charName}咬緊{adj:mouth}的{noun:mouth}，將{data:toyItem}用力頂破{adj:vagina}的{noun:vagina}內那層{adj:hymen}的{noun:hymen}，伴隨刺痛徹底沒入深處"
+    },
+    {
+      "id": "tpl_act_lewd_toy_break_hymen_2",
+      "type": "behavior",
+      "text": "伴隨著{adj:hymen}的{noun:hymen}被撐裂貫通的觸感，{data:charName}將{data:toyItem}緩緩推入{adj:vagina_state}的{noun:vagina}深處"
+    },
+    {
+      "id": "tpl_act_lewd_insert_shallow_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_exposed}地將{data:toyItem}抵在{adj:vagina_state}的{noun:vagina}入口，試探性地緩緩推入淺處"
+    },
+    {
+      "id": "tpl_act_lewd_insert_shallow_2",
+      "type": "behavior",
+      "text": "隨著{data:toyItem}一點點擠開{adj:vagina_state}的{noun:labia_appearance}，{data:charName}的{noun:vagina}因異物侵入而{adv:personality_exposed}地顫抖"
+    },
+    {
+      "id": "tpl_act_lewd_insert_regular_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_exposed}地將{data:toyItem}沒入{adj:vagina}且{adj:vagina_state}的{noun:vagina}，{adv:masturbation_insert}地{verb:masturbation_insert}"
+    },
+    {
+      "id": "tpl_act_lewd_insert_regular_2",
+      "type": "behavior",
+      "text": "敏感肉壁緊緊吸附著抽送中的{data:toyItem}，{data:charName}半瞇著雙眼沉溺在規律刺激中"
+    },
+    {
+      "id": "tpl_act_lewd_insert_fast_1",
+      "type": "behavior",
+      "text": "{data:charName}加快手腕頻率，用{data:toyItem}{adv:masturbation_insert}地連續深插{adj:vagina_state}的{noun:vagina}，連{adj:chest}的{noun:chest}也隨之晃動"
+    },
+    {
+      "id": "tpl_act_lewd_insert_fast_2",
+      "type": "behavior",
+      "text": "{data:toyItem}一次次重重頂向{adj:vagina}的{noun:vagina}深處，{data:charName}喉間溢出難以壓抑的甜膩呻吟"
+    },
+    {
+      "id": "tpl_act_lewd_edge_endure_1",
+      "type": "behavior",
+      "text": "逼近{noun:climax_state}的快感令{data:charName}{adj:thigh}的{noun:thigh}劇烈發顫，{adv:personality_exposed}地試圖忍耐，{adj:vagina_state}的{noun:vagina}卻已失控地陣陣收縮"
+    },
+    {
+      "id": "tpl_act_lewd_edge_endure_2",
+      "type": "behavior",
+      "text": "{data:charName}的腳趾緊緊蜷曲、小腹繃緊到極限，在即將迎來{noun:climax_state}的邊緣急促喘息"
+    },
+    {
+      "id": "tpl_act_lewd_vagina_orgasm_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:climax_state}地挺起{adj:hips}的{noun:hips}迎來{noun:climax_state}，被撐開的{adj:vagina}的{noun:vagina}深處{verb:climax_state}並噴湧大量愛液"
+    },
+    {
+      "id": "tpl_act_lewd_vagina_orgasm_2",
+      "type": "behavior",
+      "text": "滅頂的快感沖垮理智，{data:charName}的{noun:vagina}緊緊絞住並伴隨全身顫抖達到{noun:climax_state}"
+    },
+    {
+      "id": "tpl_act_lewd_orgasm_afterglow_1",
+      "type": "behavior",
+      "text": "{noun:climax_state}過後的{data:charName}癱軟喘息，{adj:skin}的{noun:skin}泛著潮紅，{adj:vagina_state}的{noun:vagina}仍隨餘韻細微抽搐"
+    },
+    {
+      "id": "tpl_act_lewd_orgasm_afterglow_2",
+      "type": "behavior",
+      "text": "{data:charName}眼神迷離地沉浸在酥麻餘韻中，{adj:chest}的{noun:chest}隨急促吐息劇烈起伏"
+    },
+    {
+      "id": "tpl_act_mystic_rub_chest_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}從兩側包覆住{data:charName}{adj:chest}的{noun:chest}肆意揉捏，{data:charName}{adv:intervene_attitude}地{verb:intervene_response}胸前傳來的壓迫感"
+    },
+    {
+      "id": "tpl_act_mystic_rub_chest_2",
+      "type": "behavior",
+      "text": "突如其來的力道貼上{data:charName}胸口反覆抓揉{adj:chest}的{noun:chest}，引得她{adv:personality_exposed}地呼吸一滯"
+    },
+    {
+      "id": "tpl_act_mystic_rub_nipple_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}夾住{data:age}歲的{data:charName}暴露在外、{adj:nipple}的{noun:nipple}反覆捻弄，逼得她{adv:personality_exposed}地輕顫喘息"
+    },
+    {
+      "id": "tpl_act_mystic_rub_nipple_2",
+      "type": "behavior",
+      "text": "針對{data:charName}毫無遮掩的{adj:nipple}的{noun:nipple}不斷揉搓，{data:charName}{adv:intervene_attitude}地{verb:intervene_response}這股酥麻電流"
+    },
+    {
+      "id": "tpl_act_mystic_pull_nipple_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}加重力道拉扯並捻壓{data:charName}{adj:nipple}的{noun:nipple}，{data:charName}{adv:intervene_attitude}地{verb:intervene_response}胸尖傳來的強烈刺激"
+    },
+    {
+      "id": "tpl_act_mystic_pull_nipple_2",
+      "type": "behavior",
+      "text": "被拉扯變形的{noun:nipple}在空氣中充血發燙，{data:charName}{adv:personality_exposed}地發出帶著哭腔的喘息"
+    },
+    {
+      "id": "tpl_act_mystic_nipple_orgasm_1",
+      "type": "behavior",
+      "text": "在{noun:mystic_force}對{adj:nipple}的{noun:nipple}的連續強襲下，{data:charName}{adv:climax_state}地被迫迎來{noun:climax_state}"
+    },
+    {
+      "id": "tpl_act_mystic_nipple_orgasm_2",
+      "type": "behavior",
+      "text": "{data:charName}胸口{adj:chest}的{noun:chest}劇烈彈抖並{verb:climax_state}，連大腦也被強制推上{noun:climax_state}"
+    },
+    {
+      "id": "tpl_act_mystic_paizuri_clip_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}將{adj:penis}的{noun:penis}抵在{data:age}歲{adj:body_shape}的{data:charName}胸前，由兩側{adj:chest}的{noun:chest}{adv:paizuri_action}地{verb:paizuri_action}"
+    },
+    {
+      "id": "tpl_act_mystic_paizuri_clip_2",
+      "type": "behavior",
+      "text": "滾燙的{noun:penis}緊貼著{data:charName}{adj:chest}的{noun:chest}磨蹭，{data:charName}{adv:intervene_attitude}地{verb:intervene_response}胸口傳來的壓迫感"
+    },
+    {
+      "id": "tpl_act_mystic_paizuri_rub_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}壓合{data:charName}{adj:chest}的{noun:chest}，讓{adj:penis}的{noun:penis}在滑膩乳溝間{adv:paizuri_action}地{verb:paizuri_action}"
+    },
+    {
+      "id": "tpl_act_mystic_paizuri_rub_2",
+      "type": "behavior",
+      "text": "每次推擠都讓龜頭擦過{data:charName}{adj:nipple}的{noun:nipple}，{data:charName}{adv:personality_exposed}地隨著節奏輕晃"
+    },
+    {
+      "id": "tpl_act_mystic_paizuri_deep_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}用力壓緊{data:charName}{adj:chest}的{noun:chest}，讓{adj:penis}的{noun:penis}擦過{adj:nipple}的{noun:nipple}{adv:insert_action}地{verb:paizuri_action}"
+    },
+    {
+      "id": "tpl_act_mystic_paizuri_deep_2",
+      "type": "behavior",
+      "text": "粗長柱身在緊實乳肉間快速抽送並頂至{adj:neck}的{noun:neck}下方，逼得{data:charName}喉間溢出悶哼"
+    },
+    {
+      "id": "tpl_act_mystic_paizuri_cum_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}{adj:penis}的{noun:penis}在{data:charName}{adj:chest}的{noun:chest}間脈動，{adj:cum_liquid}的{noun:cum_liquid}直接{verb:cum_liquid}在{adj:skin}的{noun:skin}與{adj:nipple}的{noun:nipple}上"
+    },
+    {
+      "id": "tpl_act_mystic_paizuri_cum_2",
+      "type": "behavior",
+      "text": "炙熱的{noun:cum_liquid}一股接一股噴灑上{data:charName}起伏的胸口與鎖骨，留下狼藉白濁"
+    },
+    {
+      "id": "tpl_act_mystic_paizuri_afterglow_1",
+      "type": "behavior",
+      "text": "{data:charName}胸口{adj:chest}的{noun:chest}掛滿{adj:cum_liquid}的{noun:cum_liquid}，濃白液體順著{adj:skin}的{noun:skin}與乳溝緩緩滑落"
+    },
+    {
+      "id": "tpl_act_mystic_paizuri_afterglow_2",
+      "type": "behavior",
+      "text": "在腥熱氣息包圍下，{data:charName}{adv:personality_exposed}地喘息著任由{noun:cum_liquid}沾滿挺立的{noun:nipple}"
+    },
+    {
+      "id": "tpl_act_mystic_caress_thigh_hips_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}順著{data:charName}{adj:thigh}的{noun:thigh}內側向上游移，{data:charName}{adv:intervene_attitude}地{verb:intervene_response}那股力道揉捏{adj:hips}的{noun:hips}"
+    },
+    {
+      "id": "tpl_act_mystic_caress_thigh_hips_2",
+      "type": "behavior",
+      "text": "無形觸感輕輕劃過{data:charName}{adj:hips}的{noun:hips}與腿根，令她{adv:personality_exposed}地緊繃身軀"
+    },
+    {
+      "id": "tpl_act_mystic_rub_panties_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}貼上{data:charName}股間的{data:pantiesItem}，隔著布料{adv:masturbation_rub}地{verb:masturbation_rub}底下的{noun:labia_appearance}與{noun:vagina}"
+    },
+    {
+      "id": "tpl_act_mystic_rub_panties_2",
+      "type": "behavior",
+      "text": "{data:charName}{adv:intervene_attitude}地{verb:intervene_response}隔著{data:pantiesItem}傳來的摩擦，讓{noun:vagina}逐漸變得{adj:vagina_state}"
+    },
+    {
+      "id": "tpl_act_mystic_spread_vagina_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}強行分開{data:age}歲的{data:charName}{adj:thigh}的{noun:thigh}並撥開{noun:labia_appearance}，讓{adj:vagina}且{adj:vagina_state}的{noun:vagina}攤開在{noun:observer_gaze}下"
+    },
+    {
+      "id": "tpl_act_mystic_spread_vagina_2",
+      "type": "behavior",
+      "text": "在{data:charName}{adv:personality_exposed}的反應下，{noun:labia_appearance}被分成兩瓣固定著，眼前{adj:vagina}的{noun:vagina}入口一覽無遺"
+    },
+    {
+      "id": "tpl_act_mystic_rub_clit_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}精準按住{data:charName}敏感充血的陰蒂{adv:masturbation_rub}地{verb:masturbation_rub}，令她{adj:vagina}的{noun:vagina}不自覺滲出蜜液"
+    },
+    {
+      "id": "tpl_act_mystic_rub_clit_2",
+      "type": "behavior",
+      "text": "{data:charName}{adv:intervene_attitude}地{verb:intervene_response}陰蒂傳來的強烈刺激，腰肢隨之微幅拱起"
+    },
+    {
+      "id": "tpl_act_mystic_tease_labia_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}沿著{data:charName}被撥開的{noun:labia_appearance}與{adj:vagina_state}的{noun:vagina}入口淺淺{verb:masturbation_rub}挑逗，卻故意不深入內部"
+    },
+    {
+      "id": "tpl_act_mystic_tease_labia_2",
+      "type": "behavior",
+      "text": "被反覆撥弄著{noun:labia_appearance}邊緣，{data:charName}{adv:personality_exposed}地扭動腰肢渴求更多接觸"
+    },
+    {
+      "id": "tpl_act_mystic_lick_vagina_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}化作溫熱舌尖貼上{data:charName}{adj:vagina_state}的{noun:vagina}，順著{noun:labia_appearance}一路向上{verb:oral_action}"
+    },
+    {
+      "id": "tpl_act_mystic_lick_vagina_2",
+      "type": "behavior",
+      "text": "濕熱的舌面{adv:oral_action}地來回{verb:oral_action}著{noun:vagina}流出來的蜜汁，逼得{data:charName}雙腿無力發軟"
+    },
+    {
+      "id": "tpl_act_mystic_suck_clit_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}化作柔軟舌尖將{data:charName}充血的陰蒂整顆含住，{adv:oral_action}地連續{verb:oral_action}彈撥"
+    },
+    {
+      "id": "tpl_act_mystic_suck_clit_2",
+      "type": "behavior",
+      "text": "強烈的吸吮感讓{data:charName}{adv:intervene_attitude}地緊抓身下布料，{adj:vagina_state}的{noun:vagina}一陣陣收縮"
+    },
+    {
+      "id": "tpl_act_mystic_lick_orgasm_1",
+      "type": "behavior",
+      "text": "在濕熱舌尖的吸吮下，{data:charName}{adv:climax_state}地夾緊{adj:thigh}的{noun:thigh}迎來{noun:climax_state}，{adj:vagina}的{noun:vagina}{verb:climax_state}"
+    },
+    {
+      "id": "tpl_act_mystic_lick_orgasm_2",
+      "type": "behavior",
+      "text": "失控噴湧的蜜液全數被{noun:mystic_force}捲入口中，{data:charName}全身無力地沉浸在{noun:climax_state}餘韻裡"
+    },
+    {
+      "id": "tpl_act_mystic_oral_press_lips_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}將{adj:penis}的{noun:penis}抵在{data:charName}{adj:mouth}的{noun:mouth}前反覆摩擦，{data:charName}{adv:intervene_attitude}地{verb:intervene_response}唇瓣被頂開"
+    },
+    {
+      "id": "tpl_act_mystic_oral_press_lips_2",
+      "type": "behavior",
+      "text": "溫熱的龜頭緊貼著{data:charName}{adj:mouth}的{noun:mouth}緩緩磨蹭，散發出令人窒息的雄性氣息"
+    },
+    {
+      "id": "tpl_act_mystic_oral_lick_suck_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_exposed}地張開{adj:mouth}的{noun:mouth}含住{adj:penis}的{noun:penis}，{adv:oral_action}地{verb:oral_action}著龜頭與柱身"
+    },
+    {
+      "id": "tpl_act_mystic_oral_lick_suck_2",
+      "type": "behavior",
+      "text": "晶瑩唾液濡濕了{noun:penis}表面，{data:charName}{adv:intervene_attitude}地用舌尖繞著{noun:mystic_force}的前端打轉{verb:oral_action}"
+    },
+    {
+      "id": "tpl_act_mystic_deep_oral_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}將{adj:penis}的{noun:penis}推進{data:age}歲的{data:charName}{adj:mouth}的{noun:mouth}深處，{data:charName}{adv:intervene_attitude}地{verb:intervene_response}柱身{adv:oral_action}地{verb:oral_action}"
+    },
+    {
+      "id": "tpl_act_mystic_deep_oral_2",
+      "type": "behavior",
+      "text": "滾燙肉棒一次次頂開{data:charName}的喉嚨深處，引得她眼角泛淚並發出曖昧的{adv:oral_action}水聲"
+    },
+    {
+      "id": "tpl_act_mystic_oral_cum_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}將{adj:penis}的{noun:penis}頂在{data:charName}{adj:mouth}的{noun:mouth}深處脈動，{adj:cum_liquid}的{noun:cum_liquid}直接{verb:cum_liquid}進口腔"
+    },
+    {
+      "id": "tpl_act_mystic_oral_cum_2",
+      "type": "behavior",
+      "text": "大量腥熱的{noun:cum_liquid}在{data:charName}嘴裡爆發，來不及吞嚥的白濁從{adj:mouth}的{noun:mouth}邊緣溢出"
+    },
+    {
+      "id": "tpl_act_mystic_oral_afterglow_1",
+      "type": "behavior",
+      "text": "{data:charName}微微張開{adj:mouth}的{noun:mouth}喘息，舌面上與唇角仍殘留著{adj:cum_liquid}的{noun:cum_liquid}緩緩滑落"
+    },
+    {
+      "id": "tpl_act_mystic_oral_afterglow_2",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_exposed}地嚥下口中的{noun:cum_liquid}，臉頰因缺氧與腥熱氣味泛起紅暈"
+    },
+    {
+      "id": "tpl_act_mystic_intercrural_clip_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}將{adj:penis}的{noun:penis}夾在{data:age}歲的{data:charName}併攏的{adj:thigh}的{noun:thigh}間，貼著{noun:labia_appearance}外緣準備摩擦"
+    },
+    {
+      "id": "tpl_act_mystic_intercrural_clip_2",
+      "type": "behavior",
+      "text": "滾燙肉棒緊貼著{data:charName}{adj:skin}的{noun:skin}與腿根，令她{adv:intervene_attitude}地夾緊雙腿"
+    },
+    {
+      "id": "tpl_act_mystic_intercrural_rub_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}讓{adj:penis}的{noun:penis}貼著{data:charName}併攏的{adj:thigh}的{noun:thigh}與{adj:vagina_state}的{noun:vagina}外緣{adv:intercrural_action}地{verb:intercrural_action}"
+    },
+    {
+      "id": "tpl_act_mystic_intercrural_rub_2",
+      "type": "behavior",
+      "text": "愛液與前列腺液潤滑著腿根，{noun:penis}每一下滑動都精準擦過{data:charName}敏銳的陰蒂與{noun:labia_appearance}"
+    },
+    {
+      "id": "tpl_act_mystic_intercrural_fast_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}按住{data:charName}{adj:hips}的{noun:hips}加速挺腰，將{adj:penis}的{noun:penis}夾在{adj:thigh}的{noun:thigh}間{adv:intercrural_action}地{verb:intercrural_action}"
+    },
+    {
+      "id": "tpl_act_mystic_intercrural_fast_2",
+      "type": "behavior",
+      "text": "滑膩的腿根間發出淫靡摩擦水聲，{data:charName}{adv:personality_exposed}地在強烈擠壓感中急促嬌喘"
+    },
+    {
+      "id": "tpl_act_mystic_cum_outside_1",
+      "type": "behavior",
+      "text": "在達至頂峰的瞬間，{noun:mystic_force}的{noun:penis}猛然噴發，{adj:cum_liquid}的{noun:cum_liquid}大量{verb:cum_liquid}在{data:charName}平坦小腹與{adj:skin}的{noun:skin}上"
+    },
+    {
+      "id": "tpl_act_mystic_cum_outside_2",
+      "type": "behavior",
+      "text": "炙熱白濁一股股射滿{data:charName}的腿根與{adj:vagina_state}的{noun:vagina}外緣，留下濃烈痕跡"
+    },
+    {
+      "id": "tpl_act_mystic_intercrural_afterglow_1",
+      "type": "behavior",
+      "text": "{data:charName}{adj:thigh}的{noun:thigh}內側與小腹掛滿{adj:cum_liquid}的{noun:cum_liquid}，順著{adj:skin}的{noun:skin}緩緩滴落"
+    },
+    {
+      "id": "tpl_act_mystic_intercrural_afterglow_2",
+      "type": "behavior",
+      "text": "被濃稠白濁弄髒的腿根微微發顫，{data:charName}{adv:personality_exposed}地任由熱精糊在{noun:labia_appearance}邊緣"
+    },
+    {
+      "id": "tpl_act_mystic_finger_insert_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}化作指尖探入{data:charName}{adj:vagina}且{adj:vagina_state}的{noun:vagina}內部，在{adj:vagina}的肉壁間緩緩扣弄"
+    },
+    {
+      "id": "tpl_act_mystic_finger_insert_2",
+      "type": "behavior",
+      "text": "異物侵入的觸感傳來，{data:charName}{adv:intervene_attitude}地{verb:intervene_response}指尖在體內曲起按壓敏感點"
+    },
+    {
+      "id": "tpl_act_mystic_finger_break_hymen_1",
+      "type": "behavior",
+      "text": "侵入{data:age}歲的{data:charName}{adj:vagina}的{noun:vagina}的{noun:mystic_force}指尖惡意勾住那層{adj:hymen}的{noun:hymen}，在她的顫抖中強行將其撐裂貫穿"
+    },
+    {
+      "id": "tpl_act_mystic_finger_break_hymen_2",
+      "type": "behavior",
+      "text": "指腹粗暴地撕開體內那層{adj:hymen}的{noun:hymen}，{data:charName}{adv:intervene_attitude}地因一陣刺痛與破處感緊繃身軀"
+    },
+    {
+      "id": "tpl_act_mystic_two_finger_thrust_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}併攏雙指撐開{data:charName}{adj:vagina_state}的{noun:vagina}，{adv:insert_action}地在敏感內壁間進出攪動"
+    },
+    {
+      "id": "tpl_act_mystic_two_finger_thrust_2",
+      "type": "behavior",
+      "text": "雙指在濕滑緊窄的{noun:vagina}內大開大闔地{verb:insert_action}，響起淫靡的水聲"
+    },
+    {
+      "id": "tpl_act_mystic_finger_deep_hook_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}曲起指節高頻扣弄{data:charName}{adj:vagina}的{noun:vagina}前壁敏感處，{adv:insert_action}地激起陣陣水花"
+    },
+    {
+      "id": "tpl_act_mystic_finger_deep_hook_2",
+      "type": "behavior",
+      "text": "{data:charName}的{noun:vagina}因深處G點遭連續猛扣而劇烈收縮，{adv:personality_exposed}地喘息失控"
+    },
+    {
+      "id": "tpl_act_mystic_squirting_orgasm_1",
+      "type": "behavior",
+      "text": "在指尖最猛烈的扣弄下，{data:charName}{adv:climax_state}地迎來{noun:climax_state}，{adj:vagina}的{noun:vagina}{verb:climax_state}並噴濺出大片潮吹愛液"
+    },
+    {
+      "id": "tpl_act_mystic_squirting_orgasm_2",
+      "type": "behavior",
+      "text": "透明潮水伴隨痙攣從{data:charName}的{noun:vagina}噴湧而出，整個人徹底癱軟在{noun:climax_state}中"
+    },
+    {
+      "id": "tpl_act_mystic_slow_insert_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}凝聚出{adj:penis}的{noun:penis}抵住{data:charName}{adj:vagina}且{adj:vagina_state}的{noun:vagina}入口，一寸寸撐開{noun:labia_appearance}緩慢沒入"
+    },
+    {
+      "id": "tpl_act_mystic_slow_insert_2",
+      "type": "behavior",
+      "text": "滾燙粗壯的{noun:penis}強勢擠開濕滑穴口，{data:charName}{adv:intervene_attitude}地{verb:intervene_response}內壁被撐滿的貫穿感"
+    },
+    {
+      "id": "tpl_act_mystic_break_hymen_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}{adj:penis}的{noun:penis}抵在{data:age}歲的{data:charName}深處{adj:hymen}的{noun:hymen}上，一舉頂破貫穿並整根沒入{adj:vagina}的{noun:vagina}最深處"
+    },
+    {
+      "id": "tpl_act_mystic_break_hymen_2",
+      "type": "behavior",
+      "text": "伴隨著{adj:hymen}的{noun:hymen}徹底撕裂與點點破處血絲，{data:charName}{adv:intervene_attitude}地仰頭發出破碎的嬌喘"
+    },
+    {
+      "id": "tpl_act_mystic_deep_thrust_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}以{adj:penis}的{noun:penis}在{data:charName}{adj:vagina}且{adj:vagina_state}的{noun:vagina}內{adv:insert_action}地深處{verb:insert_action}，每一下都頂在最深處"
+    },
+    {
+      "id": "tpl_act_mystic_deep_thrust_2",
+      "type": "behavior",
+      "text": "沉重規律的{verb:insert_action}撞擊著體內最敏感處，{data:charName}在交合處溢出白沫並失神喘息"
+    },
+    {
+      "id": "tpl_act_mystic_fierce_pound_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}掐住{data:charName}{adj:hips}的{noun:hips}，將{adj:penis}的{noun:penis}對著{adj:vagina_state}的{noun:vagina}連續{verb:insert_action}，撞得{adj:chest}的{noun:chest}劇烈晃動"
+    },
+    {
+      "id": "tpl_act_mystic_fierce_pound_2",
+      "type": "behavior",
+      "text": "狂暴的{verb:insert_action}直擊子宮口邊緣，{data:charName}{adv:climax_state}地隨著每一次貫穿而搖晃失控"
+    },
+    {
+      "id": "tpl_act_mystic_creampie_vagina_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}將{adj:penis}的{noun:penis}整根釘入{data:charName}{adj:vagina}的{noun:vagina}最深處，將{adj:cum_liquid}的{noun:cum_liquid}直接{verb:cum_liquid}進體內迎來{noun:climax_state}"
+    },
+    {
+      "id": "tpl_act_mystic_creampie_vagina_2",
+      "type": "behavior",
+      "text": "滾燙大量的{noun:cum_liquid}強勢內射灌滿痙攣深處，{data:charName}{adv:climax_state}地弓起腰肢被徹底射滿"
+    },
+    {
+      "id": "tpl_act_mystic_creampie_afterglow_1",
+      "type": "behavior",
+      "text": "當{noun:mystic_force}抽離後，{data:charName}被撐開的{noun:vagina}仍陣陣收縮，灌滿內部的{adj:cum_liquid}的{noun:cum_liquid}順著{adj:thigh}的{noun:thigh}根部汩汩溢出"
+    },
+    {
+      "id": "tpl_act_mystic_creampie_afterglow_2",
+      "type": "behavior",
+      "text": "癱軟喘息的{data:charName}雙腿之間一片狼藉，紅腫穴口仍不斷吐出溫熱的{noun:cum_liquid}"
+    },
+    {
+      "id": "tpl_act_lewd_giveup_confused_1",
+      "type": "behavior",
+      "text": "{data:charName}感受著身體湧上的陌生熱意卻不知該如何繼續，{adv:personality_exposed}地停下動作整理呼吸"
+    },
+    {
+      "id": "tpl_act_lewd_giveup_confused_2",
+      "type": "behavior",
+      "text": "摸索了半天仍摸不著頭緒，{data:charName}紅著臉有些迷茫地收回了手"
+    },
+    {
+      "id": "tpl_act_lewd_giveup_tired_1",
+      "type": "behavior",
+      "text": "長時間的刺激讓{data:charName}手腕發酸、氣息紊亂，最終無力地停下來靠著喘息"
+    },
+    {
+      "id": "tpl_act_lewd_giveup_tired_2",
+      "type": "behavior",
+      "text": "{data:charName}耗盡了體力般癱軟下來，{adj:skin}的{noun:skin}沁出薄汗，決定先暫時停手歇息"
+    },
+    {
+      "id": "tpl_act_lewd_giveup_fear_pain_1",
+      "type": "behavior",
+      "text": "觸及{adj:vagina}的{noun:vagina}裡側那層{adj:hymen}的{noun:hymen}時感到一陣緊窄刺痛，{data:charName}{adv:personality_exposed}地退縮收回了手"
+    },
+    {
+      "id": "tpl_act_lewd_giveup_fear_pain_2",
+      "type": "behavior",
+      "text": "害怕再深入會弄傷自己，{data:charName}猶豫地抽離指尖並夾緊{adj:thigh}的{noun:thigh}"
+    },
+    {
+      "id": "tpl_act_outdoor_expose_1",
+      "type": "behavior",
+      "text": "{data:charName}站在戶外敞開的空間裡，{adv:personality_exposed}地讓{adj:skin}的{noun:skin}暴露在微涼的{noun:outing}空氣中"
+    },
+    {
+      "id": "tpl_act_outdoor_expose_2",
+      "type": "behavior",
+      "text": "伴隨著隨時可能被撞見的緊張感，{data:charName}挺起{adj:body_shape}的身軀大膽展露褪衣後的春光"
+    },
+    {
+      "id": "tpl_act_outdoor_notice_gaze_1",
+      "type": "observe",
+      "text": "一道炙熱的{noun:observer_gaze}悄悄落在{data:charName}身上，讓她{adv:personality_exposed}地微顫起來"
+    },
+    {
+      "id": "tpl_act_outdoor_notice_gaze_2",
+      "type": "observe",
+      "text": "{data:charName}隱約察覺來自{data:otherChar}方向的{noun:observer_gaze}，{adj:skin}的{noun:skin}頓時泛起緊張而興奮的紅暈"
+    },
+    {
+      "id": "tpl_act_outing_no_restroom_1",
+      "type": "behavior",
+      "text": "{data:charName}外出途中突然感到一陣急切尿意，{adv:personality_emotion}地四處張望卻找不到洗手間，只好往僻靜角落走去"
+    },
+    {
+      "id": "tpl_act_outing_no_restroom_2",
+      "type": "behavior",
+      "text": "眼看附近沒有廁所可用，{data:charName}微微夾緊{adj:thigh}的{noun:thigh}，匆忙尋了一處視線死角躲了進去"
+    },
+    {
+      "id": "tpl_act_daily_urinate_1",
+      "type": "behavior",
+      "text": "{data:charName}分開{adj:thigh}的{noun:thigh}蹲低身子，細小水柱從{noun:labia_appearance}之間傾瀉而出，在周圍響起清晰的水聲"
+    },
+    {
+      "id": "tpl_act_daily_urinate_2",
+      "type": "behavior",
+      "text": "隨著身體放鬆解放，溫熱水流濡濕了{adj:vagina}的{noun:vagina}外緣，{data:charName}{adv:personality_emotion}地輕呼一口氣"
+    },
+    {
+      "id": "tpl_act_lewd_show_chest_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_exposed}地對著{data:otherChar}挺起胸口，將赤裸且{adj:chest}的{noun:chest}與{adj:nipple}的{noun:nipple}毫無保留地展示在對方眼前"
+    },
+    {
+      "id": "tpl_act_lewd_show_chest_2",
+      "type": "behavior",
+      "text": "面對{data:otherChar}的{noun:observer_gaze}，{data:charName}雙手輕托著{adj:chest}的{noun:chest}，刻意把挺立的{noun:nipple}送進對方視野裡"
+    },
+    {
+      "id": "tpl_act_lewd_show_vagina_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_exposed}地向{data:otherChar}分開{adj:thigh}的{noun:thigh}，被{noun:labia_appearance}包覆著的{noun:vagina}以{adj:vagina_state}的狀態清晰展現在對方視線中"
+    },
+    {
+      "id": "tpl_act_lewd_show_vagina_2",
+      "type": "behavior",
+      "text": "在{data:otherChar}的注視下，{data:charName}{adv:personality_exposed}地敞開股間，由於{adj:vagina}的{noun:labia_appearance}被撥開，{adj:vagina_state}的{noun:vagina}完整呈現"
+    },
+    {
+      "id": "tpl_act_lewd_show_anus_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_exposed}地背對{data:otherChar}微彎下腰，雙手輕輕掰開{adj:hips}的{noun:hips}，將{adj:anus}的{noun:anus}清晰展示在對方眼前"
+    },
+    {
+      "id": "tpl_act_lewd_show_anus_2",
+      "type": "behavior",
+      "text": "面對{data:otherChar}的{noun:observer_gaze}，{data:charName}{adv:personality_exposed}地抬起{adj:hips}的{noun:hips}，讓暴露在空氣中的{noun:anus}微微收縮顫動"
+    },
+    {
+      "id": "tpl_act_daily_toilet_1",
+      "type": "behavior",
+      "text": "{data:charName}感到一陣便意與尿意，{adv:personality_emotion}地走進洗手間準備如廁"
+    },
+    {
+      "id": "tpl_act_daily_toilet_2",
+      "type": "behavior",
+      "text": "{data:charName}走進洗手間關上門，準備褪去衣物解決生理需求"
+    },
+    {
+      "id": "tpl_act_daily_toilet_pee_1",
+      "type": "behavior",
+      "text": "{data:charName}褪去遮蔽後在馬桶上穩穩{verb:hotspot_load}下，分開{adj:thigh}的{noun:thigh}放鬆排尿，清脆水聲在安靜的空間裡響起"
+    },
+    {
+      "id": "tpl_act_daily_toilet_pee_2",
+      "type": "behavior",
+      "text": "{data:charName}{verb:hotspot_load}在冰涼的馬桶座墊上輕輕吐氣，細小水流從{noun:labia_appearance}間流出，濡濕了{adj:vagina}的{noun:vagina}外緣"
+    },
+    {
+      "id": "tpl_act_daily_toilet_poop_1",
+      "type": "behavior",
+      "text": "{data:charName}在馬桶上{verb:hotspot_load}穩身子，露出{adj:hips}的{noun:hips}與{adj:anus}的{noun:anus}，{adv:personality_emotion}地微微出力將體內排遺排出"
+    },
+    {
+      "id": "tpl_act_daily_toilet_poop_2",
+      "type": "behavior",
+      "text": "{data:charName}{verb:hotspot_load}在馬桶上微傾身軀，緊繃的{noun:anus}緩緩張開完成排遺，隨後{adv:personality_emotion}地吐出一口長氣"
+    },
+    {
+      "id": "tpl_act_daily_urinate_3",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_emotion}地抬起右{noun:thigh}，{adj:vagina}的{noun:labia_appearance}隨之翻開，對著{noun:hotspot_upright}撒出細小水柱"
+    },
+    {
+      "id": "tpl_act_mystic_giveup_stop_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}緩緩收手退去，不再繼續刺激，讓{data:charName}{adv:personality_emotion}地喘息平復"
+    },
+    {
+      "id": "tpl_act_mystic_giveup_stop_2",
+      "type": "behavior",
+      "text": "正當快感持續累積時，{noun:mystic_force}忽然停下動作撤回，只留下{data:charName}獨自回神"
+    },
+    {
+      "id": "tpl_act_mystic_giveup_pullout_1",
+      "type": "behavior",
+      "text": "{noun:mystic_force}將{noun:penis}從{data:charName}{adj:vagina}的{noun:vagina}中緩緩拔出，決定暫時放過她"
+    },
+    {
+      "id": "tpl_act_mystic_giveup_pullout_2",
+      "type": "behavior",
+      "text": "在即將失控前，{noun:mystic_force}抽離了在{data:charName}體內的{noun:penis}，讓{adj:vagina_state}的{noun:vagina}空虛地微微收縮"
+    },
+    {
+      "id": "tpl_act_decor_inspect_secret_1",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_emotion}地拿起{data:hotspotName}旁的{data:decorItem}仔細端詳，呼吸微微有些急促"
+    },
+    {
+      "id": "tpl_act_decor_inspect_secret_2",
+      "type": "behavior",
+      "text": "{data:charName}注意到了放在{data:hotspotName}處的{data:decorItem}，忍不住湊近確認上頭的細節"
+    },
+    {
+      "id": "tpl_act_decor_inhale_scent_1",
+      "type": "behavior",
+      "text": "{data:charName}不自覺地深吸了一口{data:decorItem}散發出的氣息，神情逐漸出現微妙變化"
+    },
+    {
+      "id": "tpl_act_decor_inhale_scent_2",
+      "type": "behavior",
+      "text": "空氣中飄散著{data:decorItem}的味道，{data:charName}{adv:personality_emotion}地閉上雙眼細細感受這股氣息"
+    },
+    {
+      "id": "tpl_act_decor_focus_ornament_1",
+      "type": "behavior",
+      "text": "{data:charName}的目光被{data:hotspotName}處的{data:decorItem}吸引，靜靜佇立在原地凝視著它"
+    },
+    {
+      "id": "tpl_act_decor_focus_ornament_2",
+      "type": "behavior",
+      "text": "{data:charName}{adv:personality_emotion}地望著{data:decorItem}，心情似乎不知不覺受到它的氛圍牽引"
+    }
+  ]
+}

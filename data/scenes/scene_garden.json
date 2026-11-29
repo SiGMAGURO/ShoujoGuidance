@@ -1,0 +1,112 @@
+{
+  "id": "scene_garden",
+  "name": {
+    "zh-TW": "莊園・玫瑰中庭花園",
+    "ja-JP": "庭園・薔薇の中庭",
+    "en-US": "Manor - Rose Garden"
+  },
+  "description": {
+    "zh-TW": "被紅白玫瑰圍繞的歐式庭園，微風拂過噴泉水霧與鑄鐵涼亭，適合散步與午後茶聚。",
+    "ja-JP": "紅白の薔薇が咲き誇る中庭。噴水とガゼボが並ぶ。",
+    "en-US": "A European courtyard surrounded by roses, featuring a stone fountain and iron gazebo."
+  },
+  "ambientColor": "#9dbf8a",
+  "maxCharacters": 3,
+  "connectedScenes": [
+    "scene_hall",
+    "scene_dining",
+    "scene_park"
+  ],
+  "hotspots": [
+    {
+      "id": "hs_garden_gazebo",
+      "name": {
+        "zh-TW": "白色鑄鐵涼亭",
+        "ja-JP": "白いガゼボ",
+        "en-US": "White Iron Gazebo"
+      },
+      "x": 72,
+      "y": 48,
+      "observeText": {
+        "zh-TW": "攀附著藤蔓的白色涼亭，擺著圓桌供人飲茶與靜讀。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "drink",
+        "aroma"
+      ],
+      "targetTypes": [
+        "hotspot_load",
+        "outing",
+        "meal",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "outing": 2,
+        "meal": 3,
+        "social": 3,
+        "lewd": 2
+      }
+    },
+    {
+      "id": "hs_garden_fountain",
+      "name": {
+        "zh-TW": "天使石雕噴泉",
+        "ja-JP": "天使の噴水",
+        "en-US": "Angel Fountain"
+      },
+      "x": 42,
+      "y": 46,
+      "observeText": {
+        "zh-TW": "雕刻精巧的大理石噴泉，水流潺潺伴隨著陽光閃耀。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "lens"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "outing",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "outing": 3,
+        "social": 3,
+        "lewd": 1
+      }
+    },
+    {
+      "id": "hs_garden_lawn",
+      "name": {
+        "zh-TW": "修剪整齊的草坪步道",
+        "ja-JP": "芝生の小道",
+        "en-US": "Garden Lawn Path"
+      },
+      "x": 26,
+      "y": 72,
+      "observeText": {
+        "zh-TW": "柔軟平整的綠茵步道，清晨很適合做伸展體操。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "intimate"
+      ],
+      "targetTypes": [
+        "hotspot_flat",
+        "outing",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "outing": 3,
+        "social": 2,
+        "lewd": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;">
+  <defs id="cel-shader-defs">
+    <!-- 日系寫實動漫體積柔邊濾鏡 (stdDeviation 5.5，取代硬邊色塊) -->
+    <filter id="cel-shade-feather" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5.5" />
+    </filter>
+
+    <!-- 凹陷閉塞陰影微柔化 (AO Soft Crease) -->
+    <filter id="soft-ao-blur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" />
+    </filter>
+
+    <!-- 動態充血紅暈柔邊濾鏡 -->
+    <filter id="sss-glow-blur" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8.5" />
+    </filter>
+
+    <!-- 雙層濕潤高光底層柔光暈 (Soft Specular Bloom) -->
+    <filter id="specular-bloom" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" />
+    </filter>
+
+    <!-- 基底膚色體積漸層 (含明暗交界高飽和 SSS 血色過渡帶) -->
+    <linearGradient id="skin-base-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" data-role="skin-highlight" stop-color="#FFF4EF" />
+      <stop offset="48%" data-role="skin-base" stop-color="#FFE8DF" />
+      <stop offset="78%" data-role="skin-terminator" stop-color="#FFC6B6" />
+      <stop offset="100%" data-role="skin-shade-1" stop-color="#F2BFA9" />
+    </linearGradient>
+
+    <!-- 球體體積高光放射漸層 (用於雙峰、恥骨丘、外唇與大腿飽滿隆起) -->
+    <radialGradient id="volume-highlight-grad" cx="46%" cy="38%" r="55%">
+      <stop offset="0%" data-role="skin-highlight" stop-color="#FFF7F3" stop-opacity="0.88" />
+      <stop offset="55%" data-role="skin-base" stop-color="#FFE8DF" stop-opacity="0.32" />
+      <stop offset="100%" data-role="skin-base" stop-color="#FFE8DF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 一階體積陰影漸層 (交界血色峰值 -> 柔邊陰影) -->
+    <linearGradient id="shade-1-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" data-role="skin-terminator" stop-color="#FFB9A8" stop-opacity="0.72" />
+      <stop offset="42%" data-role="skin-shade-1" stop-color="#F0BAA4" stop-opacity="0.88" />
+      <stop offset="100%" data-role="skin-shade-1-deep" stop-color="#DF9F90" stop-opacity="0.96" />
+    </linearGradient>
+
+    <!-- 二階深陰影漸層 (冷紫紅/玫瑰灰偏移，拉開冷暖層次) -->
+    <linearGradient id="shade-2-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" data-role="skin-shade-2" stop-color="#C9878D" stop-opacity="0.86" />
+      <stop offset="100%" data-role="skin-shade-2" stop-color="#B3707A" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- 暖色環境反射光 (Bounce Light：防止暗部下緣死黑) -->
+    <linearGradient id="bounce-light-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" data-role="bounce-light" stop-color="#FFDEC9" stop-opacity="0.62" />
+      <stop offset="100%" data-role="bounce-light" stop-color="#FFDEC9" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- 邊緣光 (Rim Light) -->
+    <linearGradient id="rim-light-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" data-role="rim-light" stop-color="#FFF8F4" stop-opacity="0.48" />
+      <stop offset="18%" data-role="rim-light" stop-color="#FFF8F4" stop-opacity="0" />
+      <stop offset="82%" data-role="rim-light" stop-color="#FFF8F4" stop-opacity="0" />
+      <stop offset="100%" data-role="rim-light" stop-color="#FFF8F4" stop-opacity="0.48" />
+    </linearGradient>
+
+    <!-- 弱化融線漸層：受光處完全透明，僅在重力/凹陷交界保留低對比 AO 閉塞線 -->
+    <linearGradient id="lineart-fade-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" data-role="lineart-top" stop-color="#9A5342" stop-opacity="0.02" />
+      <stop offset="52%" data-role="lineart-mid" stop-color="#9A5342" stop-opacity="0.24" />
+      <stop offset="100%" data-role="lineart-bot" stop-color="#9A5342" stop-opacity="0.68" />
+    </linearGradient>
+
+    <!-- 動態充血紅暈放射漸層 (SSS Glow: H=350, S=85%) -->
+    <radialGradient id="sss-flush-grad" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" data-role="sss-core" stop-color="#FA3858" stop-opacity="0.85" />
+      <stop offset="55%" data-role="sss-mid" stop-color="#FC6D85" stop-opacity="0.45" />
+      <stop offset="100%" data-role="sss-edge" stop-color="#FC6D85" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 外唇周邊色素暈染漸層 (隨 labiaAppearance 0~3 加深) -->
+    <radialGradient id="labia-pigment-grad" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" data-role="pigment-core" stop-color="#D98A82" stop-opacity="0.55" />
+      <stop offset="65%" data-role="pigment-mid" stop-color="#E5A298" stop-opacity="0.22" />
+      <stop offset="100%" data-role="pigment-edge" stop-color="#FFE8DF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 乳暈柔邊漸層 -->
+    <radialGradient id="areola-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" data-role="areola-inner" stop-color="#F29AA7" stop-opacity="0.92" />
+      <stop offset="68%" data-role="areola-mid" stop-color="#F7B2BC" stop-opacity="0.55" />
+      <stop offset="100%" data-role="areola-outer" stop-color="#FFE8DF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 前庭粉嫩內壁漸層 (撥開時呈現水潤櫻花粉，與外緣色素形成立體反差) -->
+    <radialGradient id="vestibule-wall-grad" cx="50%" cy="36%" r="62%">
+      <stop offset="0%" data-role="vestibule-light" stop-color="#FFDCE2" />
+      <stop offset="65%" data-role="vestibule-mid" stop-color="#F7AAB8" />
+      <stop offset="100%" data-role="vestibule-deep" stop-color="#E38296" />
+    </radialGradient>
+
+    <!-- 左右小陰唇「外深內粉」漸層：外側波浪緣隨外觀 0~3 加深，內側靠前庭維持粉嫩 -->
+    <linearGradient id="labia-grad-L" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" data-role="mucosa-deep" stop-color="#B8566A" />
+      <stop offset="48%" data-role="mucosa-mid" stop-color="#EA8597" />
+      <stop offset="100%" data-role="vestibule-light" stop-color="#FFD6DD" />
+    </linearGradient>
+    <linearGradient id="labia-grad-R" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" data-role="mucosa-deep" stop-color="#B8566A" />
+      <stop offset="48%" data-role="mucosa-mid" stop-color="#EA8597" />
+      <stop offset="100%" data-role="vestibule-light" stop-color="#FFD6DD" />
+    </linearGradient>
+
+    <!-- 突起與乳頭黏膜漸層 -->
+    <radialGradient id="mucosa-grad" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" data-role="mucosa-light" stop-color="#FFD0D6" stop-opacity="0.96" />
+      <stop offset="68%" data-role="mucosa-mid" stop-color="#EE8A9B" stop-opacity="0.94" />
+      <stop offset="100%" data-role="mucosa-deep" stop-color="#C65C71" stop-opacity="0.88" />
+    </radialGradient>
+
+    <!-- 中心開口內部深紫紅漸層 (#6E2430 基底) -->
+    <radialGradient id="cavity-depth-grad" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#3E1019" />
+      <stop offset="55%" stop-color="#6E2430" />
+      <stop offset="100%" stop-color="#A84255" />
+    </radialGradient>
+
+    <!-- 濕潤黏膜液膜反光漸層 (前庭表面濕潤水膜) -->
+    <radialGradient id="wet-sheen-grad" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#FFE6EE" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 陰道口下緣積液高光漸層 -->
+    <linearGradient id="wet-pool-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82" />
+      <stop offset="50%" stop-color="#FFEAF0" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <!-- 陰蒂包皮實色皮膚漸層 (混入暖桃膚色融入恥骨紅暈，消除淺白三角形塊感) -->
+    <linearGradient id="hood-blend-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" data-role="skin-terminator" stop-color="#F7CFC2" stop-opacity="1" />
+      <stop offset="55%" data-role="skin-base" stop-color="#FFE8DF" stop-opacity="1" />
+      <stop offset="100%" data-role="skin-terminator" stop-color="#F7CFC2" stop-opacity="1" />
+    </linearGradient>
+
+    <!-- 陰道口緣肉瓣與前壁海綿體微凸高光漸層 -->
+    <radialGradient id="caruncle-grad" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" data-role="vestibule-light" stop-color="#FFE3E8" stop-opacity="0.92" />
+      <stop offset="65%" data-role="mucosa-mid" stop-color="#EE8A9B" stop-opacity="0.68" />
+      <stop offset="100%" data-role="mucosa-deep" stop-color="#B8566A" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 愛液牽絲半透明白粉漸層 (兩端透明收尖、中段微光) -->
+    <linearGradient id="fluid-strand-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18" />
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.82" />
+      <stop offset="75%" stop-color="#FFEAF0" stop-opacity="0.56" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08" />
+    </linearGradient>
+  </defs>
+</svg>

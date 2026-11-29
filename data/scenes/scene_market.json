@@ -1,0 +1,140 @@
+{
+  "id": "scene_market",
+  "name": {
+    "zh-TW": "鎮上・拱廊商店街",
+    "ja-JP": "市街・アーケード商店街",
+    "en-US": "Town - Arcade Market"
+  },
+  "description": {
+    "zh-TW": "熱鬧繁華的玻璃拱廊街區，林立著洋裝精品店、甜點咖啡座、電玩影音店與古典舊書店。",
+    "ja-JP": "ブティックやカフェ、書店が軒を連ねる賑やかな商店街。",
+    "en-US": "A bustling glass-roofed arcade lined with boutiques, cafes, arcades, and bookstores."
+  },
+  "ambientColor": "#e0b37e",
+  "maxCharacters": 3,
+  "connectedScenes": [
+    "scene_park"
+  ],
+  "hotspots": [
+    {
+      "id": "hs_market_boutique",
+      "name": {
+        "zh-TW": "洋裝精品櫥窗",
+        "ja-JP": "ブティックのショーウィンドウ",
+        "en-US": "Boutique Window"
+      },
+      "x": 20,
+      "y": 48,
+      "observeText": {
+        "zh-TW": "展示著當季蕾絲洋裝、絲帶與精緻飾品的櫥窗。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "costume"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "outing",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "outing": 4,
+        "social": 3,
+        "lewd": 1
+      }
+    },
+    {
+      "id": "hs_market_cafe",
+      "name": {
+        "zh-TW": "露天甜點咖啡座",
+        "ja-JP": "オープンカフェ",
+        "en-US": "Sidewalk Cafe"
+      },
+      "x": 45,
+      "y": 68,
+      "observeText": {
+        "zh-TW": "飄著現烤可麗露與拿鐵咖啡香氣的小圓桌。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "drink",
+        "aroma"
+      ],
+      "targetTypes": [
+        "hotspot_load",
+        "outing",
+        "meal",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "outing": 3,
+        "meal": 3,
+        "social": 4,
+        "lewd": 1
+      }
+    },
+    {
+      "id": "hs_market_arcade",
+      "name": {
+        "zh-TW": "街角影音電玩店",
+        "ja-JP": "ゲーム＆シアター店",
+        "en-US": "Arcade & Cinema Shop"
+      },
+      "x": 72,
+      "y": 50,
+      "observeText": {
+        "zh-TW": "試玩機台與新片預告螢幕閃爍著霓虹色彩。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "lens",
+        "toy"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "outing",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "outing": 4,
+        "social": 3,
+        "lewd": 1
+      }
+    },
+    {
+      "id": "hs_market_bookstore",
+      "name": {
+        "zh-TW": "古典舊書店與畫廊",
+        "ja-JP": "古書店＆ギャラリー",
+        "en-US": "Bookshop & Gallery"
+      },
+      "x": 86,
+      "y": 42,
+      "observeText": {
+        "zh-TW": "木質書架間夾雜著版畫展覽角，散發寧靜的紙墨香。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "lens"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "outing",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "outing": 3,
+        "social": 2,
+        "lewd": 1
+      }
+    }
+  ]
+}

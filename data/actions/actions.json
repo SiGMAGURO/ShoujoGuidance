@@ -1,0 +1,6712 @@
+[
+  {
+    "id": "act_obs_hair",
+    "name": {
+      "zh-TW": "觀察頭髮",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細觀察角色的髮絲光澤與垂落姿態。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "hair"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "bodyParts": {
+      "hair": [
+        1,
+        0
+      ]
+    },
+    "templates": [
+      [
+        "tpl_obs_hair_1",
+        1
+      ],
+      [
+        "tpl_obs_hair_2",
+        1
+      ],
+      [
+        "tpl_obs_hair_3",
+        1
+      ],
+      [
+        "tpl_obs_hair_4",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_obs_neck",
+    "name": {
+      "zh-TW": "觀察頸部",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細觀察角色頸項的線條與呼吸起伏。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "neck"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "bodyParts": {
+      "neck": [
+        1,
+        0
+      ]
+    },
+    "templates": [
+      [
+        "tpl_obs_neck_1",
+        1
+      ],
+      [
+        "tpl_obs_neck_2",
+        1
+      ],
+      [
+        "tpl_obs_neck_3",
+        1
+      ],
+      [
+        "tpl_obs_neck_4",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_obs_mouth",
+    "name": {
+      "zh-TW": "觀察口腔",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細觀察角色唇瓣與口腔的細微反應。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "mouth"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "bodyParts": {
+      "mouth": [
+        1,
+        0
+      ]
+    },
+    "templates": [
+      [
+        "tpl_obs_mouth_1",
+        1
+      ],
+      [
+        "tpl_obs_mouth_2",
+        1
+      ],
+      [
+        "tpl_obs_mouth_3",
+        1
+      ],
+      [
+        "tpl_obs_mouth_4",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_obs_chest",
+    "name": {
+      "zh-TW": "觀察胸部",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細觀察角色胸部的輪廓與呼吸起伏。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "chest"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "bodyParts": {
+      "chest": [
+        1,
+        0
+      ]
+    },
+    "templates": [
+      [
+        "tpl_obs_chest_1",
+        1
+      ],
+      [
+        "tpl_obs_chest_2",
+        1
+      ],
+      [
+        "tpl_obs_chest_3",
+        1
+      ],
+      [
+        "tpl_obs_chest_4",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_obs_nipple",
+    "name": {
+      "zh-TW": "觀察乳頭",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細觀察赤裸角色乳頭的色澤與挺立程度。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 5,
+    "keywords": [
+      "nipple"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "bodyParts": {
+      "nipple": [
+        1,
+        0
+      ]
+    },
+    "templates": [
+      [
+        "tpl_obs_nipple_1",
+        1
+      ],
+      [
+        "tpl_obs_nipple_2",
+        1
+      ],
+      [
+        "tpl_obs_nipple_3",
+        1
+      ],
+      [
+        "tpl_obs_nipple_4",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      }
+    ]
+  },
+  {
+    "id": "act_obs_waist",
+    "name": {
+      "zh-TW": "觀察腰部",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細觀察角色腰肢的曲線與收縮動作。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "waist"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "bodyParts": {
+      "waist": [
+        1,
+        0
+      ]
+    },
+    "templates": [
+      [
+        "tpl_obs_waist_1",
+        1
+      ],
+      [
+        "tpl_obs_waist_2",
+        1
+      ],
+      [
+        "tpl_obs_waist_3",
+        1
+      ],
+      [
+        "tpl_obs_waist_4",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_obs_hips",
+    "name": {
+      "zh-TW": "觀察臀部",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細觀察角色臀部的弧度與重心變化。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "hips"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "bodyParts": {
+      "hips": [
+        1,
+        0
+      ]
+    },
+    "templates": [
+      [
+        "tpl_obs_hips_1",
+        1
+      ],
+      [
+        "tpl_obs_hips_2",
+        1
+      ],
+      [
+        "tpl_obs_hips_3",
+        1
+      ],
+      [
+        "tpl_obs_hips_4",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_obs_vagina",
+    "name": {
+      "zh-TW": "觀察陰道",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細觀察赤裸角色私處的陰唇外觀、濕潤度與處女膜狀態。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 6,
+    "keywords": [
+      "vagina"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "bodyParts": {
+      "vagina": [
+        1,
+        0
+      ]
+    },
+    "templates": [
+      [
+        "tpl_obs_vagina_1",
+        1
+      ],
+      [
+        "tpl_obs_vagina_2",
+        1
+      ],
+      [
+        "tpl_obs_vagina_3",
+        1
+      ],
+      [
+        "tpl_obs_vagina_4",
+        1
+      ],
+      [
+        "tpl_obs_vagina_labia_appearance_vagina_state_1",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      }
+    ]
+  },
+  {
+    "id": "act_obs_anus",
+    "name": {
+      "zh-TW": "觀察肛門",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細觀察赤裸角色後庭褶皺的緊繃與收縮狀態。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 8,
+    "keywords": [
+      "anus"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "bodyParts": {
+      "anus": [
+        1,
+        0
+      ]
+    },
+    "templates": [
+      [
+        "tpl_obs_anus_1",
+        1
+      ],
+      [
+        "tpl_obs_anus_2",
+        1
+      ],
+      [
+        "tpl_obs_anus_3",
+        1
+      ],
+      [
+        "tpl_obs_anus_4",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      }
+    ]
+  },
+  {
+    "id": "act_obs_thigh",
+    "name": {
+      "zh-TW": "觀察大腿",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細觀察角色大腿內側的線條與膚色光影。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "thigh"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "bodyParts": {
+      "thigh": [
+        1,
+        0
+      ]
+    },
+    "templates": [
+      [
+        "tpl_obs_thigh_1",
+        1
+      ],
+      [
+        "tpl_obs_thigh_2",
+        1
+      ],
+      [
+        "tpl_obs_thigh_3",
+        1
+      ],
+      [
+        "tpl_obs_thigh_4",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_obs_foot",
+    "name": {
+      "zh-TW": "觀察足部",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細觀察角色足弓弧度與腳趾的細微動作。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "foot"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "bodyParts": {
+      "foot": [
+        1,
+        0
+      ]
+    },
+    "templates": [
+      [
+        "tpl_obs_foot_1",
+        1
+      ],
+      [
+        "tpl_obs_foot_2",
+        1
+      ],
+      [
+        "tpl_obs_foot_3",
+        1
+      ],
+      [
+        "tpl_obs_foot_4",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_rest_prepare",
+    "name": {
+      "zh-TW": "休憩",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "白天時段在平面或承重處放鬆歇息的準備行動。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "sleep",
+      "hotspot_flat",
+      "hotspot_load"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_rest_prepare_1",
+        1.2
+      ],
+      [
+        "tpl_act_rest_prepare_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "phase",
+        "op": "<=",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "act_sleep_prepare",
+    "name": {
+      "zh-TW": "睡眠",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "夜晚時段前往床鋪或平面處準備就寢的根行動。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "sleep",
+      "hotspot_flat"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_sleep_prepare_1",
+        1.2
+      ],
+      [
+        "tpl_act_sleep_prepare_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "phase",
+        "op": ">=",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "act_sleep_deep",
+    "name": {
+      "zh-TW": "深入睡眠",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "進入毫無防備的深層熟睡狀態。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "sleep",
+      "hotspot_flat",
+      "chest"
+    ],
+    "parentActions": [
+      "act_rest_prepare",
+      "act_sleep_prepare",
+      "act_sleep_cuddle"
+    ],
+    "templates": [
+      [
+        "tpl_act_sleep_deep_1",
+        1.2
+      ],
+      [
+        "tpl_act_sleep_deep_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_sleep_story",
+    "name": {
+      "zh-TW": "床邊故事",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "雙人在場時於床畔或休息處輕聲講述床邊故事。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "sleep",
+      "social",
+      "hotspot_flat"
+    ],
+    "parentActions": [
+      "act_sleep_prepare",
+      "act_rest_prepare"
+    ],
+    "templates": [
+      [
+        "tpl_act_sleep_story_1",
+        1.2
+      ],
+      [
+        "tpl_act_sleep_story_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sceneCharCount",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "act_sleep_cuddle",
+    "name": {
+      "zh-TW": "依偎入睡",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "雙人在場時貼近彼此身體依偎入眠。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 2,
+    "keywords": [
+      "sleep",
+      "social",
+      "hotspot_flat",
+      "skin"
+    ],
+    "parentActions": [
+      "act_sleep_prepare",
+      "act_sleep_story"
+    ],
+    "templates": [
+      [
+        "tpl_act_sleep_cuddle_1",
+        1.2
+      ],
+      [
+        "tpl_act_sleep_cuddle_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sceneCharCount",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "act_sleep_street",
+    "name": {
+      "zh-TW": "街頭露宿",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在戶外或長椅上抵擋不住睡意直接入眠。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 2,
+    "keywords": [
+      "sleep",
+      "outing",
+      "hotspot_load"
+    ],
+    "parentActions": [
+      "act_rest_prepare",
+      "act_sleep_prepare",
+      "act_outing_stroll"
+    ],
+    "conditions": [
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 2
+      }
+    ],
+    "templates": [
+      [
+        "tpl_act_sleep_street_1",
+        1.2
+      ],
+      [
+        "tpl_act_sleep_street_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_wash_face",
+    "name": {
+      "zh-TW": "刷牙洗臉",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "白天時段在直立洗手台前清潔臉龐與口腔。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "wash",
+      "hotspot_upright"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_wash_face_1",
+        1.2
+      ],
+      [
+        "tpl_act_wash_face_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "phase",
+        "op": "<=",
+        "value": 4
+      },
+      {
+        "field": "hotspotLv:wash",
+        "op": ">=",
+        "value": 1
+      },
+      {
+        "field": "hotspotLv:wash",
+        "op": "<=",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "act_wash_groom",
+    "name": {
+      "zh-TW": "整理儀容",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "洗漱後對著鏡面梳理髮絲並撫平衣著。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "wash",
+      "hair",
+      "hotspot_upright"
+    ],
+    "parentActions": [
+      "act_wash_face"
+    ],
+    "templates": [
+      [
+        "tpl_act_wash_groom_1",
+        1.2
+      ],
+      [
+        "tpl_act_wash_groom_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_bath_prepare",
+    "name": {
+      "zh-TW": "準備沐浴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "走入浴室準備沐浴，逐一卸下身上衣物。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "wash",
+      "skin"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_bath_prepare_1",
+        1.2
+      ],
+      [
+        "tpl_act_bath_prepare_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "hotspotLv:wash",
+        "op": ">=",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "act_bath_strip_top",
+    "name": {
+      "zh-TW": "脫下上衣",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "將上衣脫下，卸去上半身外層衣物。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "wash",
+      "skin",
+      "outing"
+    ],
+    "parentActions": [
+      "act_bath_prepare",
+      "act_bath_strip_bottom",
+      "act_rest_prepare"
+    ],
+    "templates": [
+      [
+        "tpl_act_bath_strip_top_1",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_worn"
+      }
+    ],
+    "costumeChanges": {
+      "top": "strip"
+    },
+    "bodyParts": {
+      "chest": [
+        1,
+        0
+      ],
+      "waist": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "act_bath_strip_bra",
+    "name": {
+      "zh-TW": "脫下內衣",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "解開並脫下貼身內衣，讓胸口不再受束縛。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 2,
+    "keywords": [
+      "wash",
+      "chest",
+      "outing"
+    ],
+    "parentActions": [
+      "act_bath_prepare",
+      "act_bath_strip_top",
+      "act_bath_strip_bottom",
+      "act_rest_prepare"
+    ],
+    "templates": [
+      [
+        "tpl_act_bath_strip_bra_1",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_worn"
+      }
+    ],
+    "costumeChanges": {
+      "bra": "strip"
+    },
+    "bodyParts": {
+      "chest": [
+        1,
+        0
+      ],
+      "nipple": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "act_bath_strip_bottom",
+    "name": {
+      "zh-TW": "脫下下裝",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "將下裝褪去，露出雙腿與貼身衣物。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "wash",
+      "skin",
+      "outing"
+    ],
+    "parentActions": [
+      "act_bath_prepare",
+      "act_bath_strip_top",
+      "act_bath_strip_bra",
+      "act_rest_prepare",
+      "act_outing_no_restroom",
+      "act_daily_toilet"
+    ],
+    "templates": [
+      [
+        "tpl_act_bath_strip_bottom_1",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_worn"
+      }
+    ],
+    "costumeChanges": {
+      "bottom": "strip"
+    },
+    "bodyParts": {
+      "thigh": [
+        1,
+        0
+      ],
+      "hips": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "act_bath_strip_panties",
+    "name": {
+      "zh-TW": "脫下內褲",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "褪去貼身內褲，讓下半身徹底毫無遮蔽。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 3,
+    "keywords": [
+      "wash",
+      "hips",
+      "outing"
+    ],
+    "parentActions": [
+      "act_bath_prepare",
+      "act_bath_strip_top",
+      "act_bath_strip_bra",
+      "act_bath_strip_bottom",
+      "act_rest_prepare",
+      "act_outing_no_restroom",
+      "act_daily_toilet"
+    ],
+    "templates": [
+      [
+        "tpl_act_bath_strip_panties_1",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_worn"
+      }
+    ],
+    "costumeChanges": {
+      "panties": "strip"
+    },
+    "bodyParts": {
+      "hips": [
+        1,
+        0
+      ],
+      "vagina": [
+        1,
+        0
+      ],
+      "anus": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "act_bath_wash_hair",
+    "name": {
+      "zh-TW": "洗頭髮",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "以溫水淋濕並細心搓洗髮絲。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "wash",
+      "hair"
+    ],
+    "parentActions": [
+      "act_bath_prepare",
+      "act_bath_strip_top",
+      "act_bath_strip_bra",
+      "act_bath_strip_bottom",
+      "act_bath_strip_panties"
+    ],
+    "templates": [
+      [
+        "tpl_act_bath_wash_hair_1",
+        1.2
+      ],
+      [
+        "tpl_act_bath_wash_hair_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "hotspotLv:wash",
+        "op": ">=",
+        "value": 3
+      }
+    ],
+    "bodyParts": {
+      "hair": [
+        1,
+        0
+      ],
+      "neck": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "act_bath_wash_upper",
+    "name": {
+      "zh-TW": "洗上半身",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在熱氣中搓洗肩頸、胸口與上半身肌膚。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 3,
+    "keywords": [
+      "wash",
+      "skin",
+      "chest"
+    ],
+    "parentActions": [
+      "act_bath_prepare",
+      "act_bath_strip_top",
+      "act_bath_strip_bra",
+      "act_bath_strip_bottom",
+      "act_bath_strip_panties",
+      "act_bath_wash_hair"
+    ],
+    "templates": [
+      [
+        "tpl_act_bath_wash_upper_1",
+        1.2
+      ],
+      [
+        "tpl_act_bath_wash_upper_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "hotspotLv:wash",
+        "op": ">=",
+        "value": 3
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        2,
+        0
+      ],
+      "nipple": [
+        1,
+        0
+      ],
+      "waist": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "act_bath_wash_lower",
+    "name": {
+      "zh-TW": "洗下半身",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "仔細沖洗腰臀、大腿與私處周圍肌膚。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 4,
+    "keywords": [
+      "wash",
+      "skin",
+      "vagina"
+    ],
+    "parentActions": [
+      "act_bath_prepare",
+      "act_bath_strip_top",
+      "act_bath_strip_bra",
+      "act_bath_strip_bottom",
+      "act_bath_strip_panties",
+      "act_bath_wash_hair",
+      "act_bath_wash_upper"
+    ],
+    "templates": [
+      [
+        "tpl_act_bath_wash_lower_1",
+        1.2
+      ],
+      [
+        "tpl_act_bath_wash_lower_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "hotspotLv:wash",
+        "op": ">=",
+        "value": 3
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        2,
+        0
+      ],
+      "hips": [
+        1,
+        0
+      ],
+      "thigh": [
+        1,
+        0
+      ],
+      "anus": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "act_bath_explore_vagina",
+    "name": {
+      "zh-TW": "沐浴探索小穴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "趁著清洗下半身時，指尖順勢探入花瓣縫隙輕輕撫觸。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 11,
+    "keywords": [
+      "wash",
+      "lewd",
+      "vagina"
+    ],
+    "parentActions": [
+      "act_bath_wash_lower"
+    ],
+    "templates": [
+      [
+        "tpl_act_bath_explore_vagina_1",
+        1.2
+      ],
+      [
+        "tpl_act_bath_explore_vagina_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "hotspotLv:wash",
+        "op": ">=",
+        "value": 3
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_bath_dress",
+    "name": {
+      "zh-TW": "擦乾穿衣",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "沐浴結束後擦乾身體並穿回套裝。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "wash",
+      "skin"
+    ],
+    "parentActions": [
+      "act_bath_wash_hair",
+      "act_bath_wash_upper",
+      "act_bath_wash_lower",
+      "act_bath_caress_chest",
+      "act_bath_explore_vagina"
+    ],
+    "templates": [
+      [
+        "tpl_act_bath_dress_1",
+        1.2
+      ],
+      [
+        "tpl_act_bath_dress_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "costumeChanges": {
+      "top": "wear",
+      "bottom": "wear",
+      "bra": "wear",
+      "panties": "wear"
+    }
+  },
+  {
+    "id": "act_daily_dress_upper",
+    "name": {
+      "zh-TW": "穿好上身衣物",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "察覺上身衣物未穿戴整齊，伸手穿上內衣與上衣。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "wash",
+      "social",
+      "meal",
+      "outing"
+    ],
+    "parentActions": [
+      "root",
+      "act_lewd_show_chest"
+    ],
+    "templates": [
+      [
+        "tpl_act_daily_dress_upper_1",
+        1.2
+      ],
+      [
+        "tpl_act_daily_dress_upper_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      }
+    ],
+    "costumeChanges": {
+      "top": "wear",
+      "bra": "wear"
+    },
+    "spawnWeight": 2.0
+  },
+  {
+    "id": "act_daily_dress_lower",
+    "name": {
+      "zh-TW": "穿好下身衣物",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "察覺下身未穿戴整齊，彎腰穿上內褲與下裝。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "wash",
+      "social",
+      "meal",
+      "outing"
+    ],
+    "parentActions": [
+      "root",
+      "act_daily_dress_upper",
+      "act_daily_urinate",
+      "act_lewd_show_vagina",
+      "act_lewd_show_anus",
+      "act_daily_toilet_pee",
+      "act_daily_toilet_poop"
+    ],
+    "templates": [
+      [
+        "tpl_act_daily_dress_lower_1",
+        1.2
+      ],
+      [
+        "tpl_act_daily_dress_lower_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      }
+    ],
+    "costumeChanges": {
+      "bottom": "wear",
+      "panties": "wear"
+    },
+    "spawnWeight": 2.0
+  },
+  {
+    "id": "act_meal_prepare",
+    "name": {
+      "zh-TW": "準備用餐",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在餐桌或承重處坐下準備享用餐點。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "meal",
+      "hotspot_load"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_meal_prepare_1",
+        1.2
+      ],
+      [
+        "tpl_act_meal_prepare_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_meal_eat",
+    "name": {
+      "zh-TW": "享用佳餚",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "細細品嚐眼前的餐點。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "meal",
+      "mouth",
+      "hotspot_load"
+    ],
+    "parentActions": [
+      "act_meal_prepare"
+    ],
+    "templates": [
+      [
+        "tpl_act_meal_eat_1",
+        1.2
+      ],
+      [
+        "tpl_act_meal_eat_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_meal_chat",
+    "name": {
+      "zh-TW": "聚餐閒聊",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "雙人在場時一邊用餐一邊聊天。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "meal",
+      "social",
+      "hotspot_load"
+    ],
+    "parentActions": [
+      "act_meal_prepare",
+      "act_meal_eat"
+    ],
+    "templates": [
+      [
+        "tpl_act_meal_chat_1",
+        1.2
+      ],
+      [
+        "tpl_act_meal_chat_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sceneCharCount",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "act_outing_prepare",
+    "name": {
+      "zh-TW": "準備外出",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "走向戶外或玄關準備透氣散步。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "outing",
+      "hotspot_upright"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_outing_prepare_1",
+        1.2
+      ],
+      [
+        "tpl_act_outing_prepare_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_outing_stroll",
+    "name": {
+      "zh-TW": "漫步透氣",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "沿著步道悠閒漫步感受微風。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "outing",
+      "thigh",
+      "foot"
+    ],
+    "parentActions": [
+      "act_outing_prepare"
+    ],
+    "conditions": [
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 1
+      }
+    ],
+    "templates": [
+      [
+        "tpl_act_outing_stroll_1",
+        1.2
+      ],
+      [
+        "tpl_act_outing_stroll_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_outing_together",
+    "name": {
+      "zh-TW": "結伴散步",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "雙人在場時並肩散步並分享近況。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "outing",
+      "social"
+    ],
+    "parentActions": [
+      "act_outing_prepare",
+      "act_outing_stroll"
+    ],
+    "templates": [
+      [
+        "tpl_act_outing_together_1",
+        1.2
+      ],
+      [
+        "tpl_act_outing_together_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sceneCharCount",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "act_social_greet",
+    "name": {
+      "zh-TW": "主動搭話",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "雙人在場時主動走向其他角色打招呼。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "social"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_social_greet_1",
+        1.2
+      ],
+      [
+        "tpl_act_social_greet_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sceneCharCount",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "act_social_chat",
+    "name": {
+      "zh-TW": "深入交談",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "雙人在場時熱絡交談拉近距離。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "social",
+      "mouth"
+    ],
+    "parentActions": [
+      "act_social_greet",
+      "act_outing_together",
+      "act_meal_chat"
+    ],
+    "templates": [
+      [
+        "tpl_act_social_chat_1",
+        1.2
+      ],
+      [
+        "tpl_act_social_chat_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sceneCharCount",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "act_sleep_expose_bra",
+    "name": {
+      "zh-TW": "睡到露出內衣",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "熟睡翻身時蹭開上衣，毫無防備地露出內衣。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 4,
+    "keywords": [
+      "sleep",
+      "lewd",
+      "chest"
+    ],
+    "parentActions": [
+      "act_sleep_deep",
+      "act_rest_prepare",
+      "act_sleep_cuddle"
+    ],
+    "templates": [
+      [
+        "tpl_act_sleep_expose_bra_1",
+        1.2
+      ],
+      [
+        "tpl_act_sleep_expose_bra_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_worn"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_worn"
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        2,
+        0
+      ],
+      "waist": [
+        1,
+        0
+      ]
+    },
+    "costumeChanges": {
+      "top": "strip"
+    }
+  },
+  {
+    "id": "act_sleep_expose_panties",
+    "name": {
+      "zh-TW": "睡到露出內褲",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "熟睡時下裝滑落，直接露出貼身內褲。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 5,
+    "keywords": [
+      "sleep",
+      "lewd",
+      "hips",
+      "thigh"
+    ],
+    "parentActions": [
+      "act_sleep_deep",
+      "act_rest_prepare",
+      "act_sleep_cuddle",
+      "act_sleep_street"
+    ],
+    "templates": [
+      [
+        "tpl_act_sleep_expose_panties_1",
+        1.2
+      ],
+      [
+        "tpl_act_sleep_expose_panties_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_worn"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_worn"
+      }
+    ],
+    "bodyParts": {
+      "hips": [
+        2,
+        0
+      ],
+      "thigh": [
+        2,
+        0
+      ]
+    },
+    "costumeChanges": {
+      "bottom": "strip"
+    }
+  },
+  {
+    "id": "act_peek_panties_vagina",
+    "name": {
+      "zh-TW": "撥開內褲欣賞小穴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "趁角色不備輕輕撥開內褲布料，近距離窺視底下的小穴。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 12,
+    "keywords": [
+      "lewd",
+      "observe_action",
+      "vagina",
+      "labia_appearance",
+      "mystic_force"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_peek_panties_vagina_1",
+        1.2
+      ],
+      [
+        "tpl_act_peek_panties_vagina_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_worn"
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "act_peek_hymen",
+    "name": {
+      "zh-TW": "觀察處女膜",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "聚焦在穴口深處，仔細觀察處女膜的完整度或裂痕。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 18,
+    "keywords": [
+      "lewd",
+      "observe_action",
+      "vagina",
+      "hymen"
+    ],
+    "parentActions": [
+      "act_peek_panties_vagina",
+      "act_lewd_aside_panties_rub",
+      "act_lewd_strip_panties",
+      "act_lewd_finger_probe_hymen"
+    ],
+    "templates": [
+      [
+        "tpl_act_peek_hymen_1",
+        1.2
+      ],
+      [
+        "tpl_act_peek_hymen_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "hymenStage",
+        "op": ">=",
+        "value": 1
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_rub_chest_clothed",
+    "name": {
+      "zh-TW": "隔著衣服揉胸",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "壓抑不住胸口燥熱，隔著上衣揉捏自己的雙乳。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 6,
+    "keywords": [
+      "lewd",
+      "masturbation_rub",
+      "chest"
+    ],
+    "parentActions": [
+      "root",
+      "act_rest_prepare",
+      "act_sleep_prepare"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_rub_chest_clothed_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_rub_chest_clothed_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_worn"
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_lift_top_rub_chest",
+    "name": {
+      "zh-TW": "掀起上衣揉胸",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "褪去或掀起上衣，隔著內衣揉捏胸部與搓弄乳頭。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 8,
+    "keywords": [
+      "lewd",
+      "masturbation_rub",
+      "chest"
+    ],
+    "parentActions": [
+      "act_lewd_rub_chest_clothed",
+      "act_sleep_expose_bra"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_lift_top_rub_chest_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_lift_top_rub_chest_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_worn"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        3,
+        2
+      ],
+      "nipple": [
+        3,
+        2
+      ]
+    },
+    "costumeChanges": {
+      "top": "strip"
+    }
+  },
+  {
+    "id": "act_lewd_unhook_bra",
+    "name": {
+      "zh-TW": "解開內衣",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "伸手解開內衣扣環並褪去束縛，讓雙乳徹底暴露在空氣中。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 10,
+    "keywords": [
+      "lewd",
+      "chest",
+      "nipple"
+    ],
+    "parentActions": [
+      "act_lewd_lift_top_rub_chest",
+      "act_sleep_expose_bra"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_unhook_bra_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_unhook_bra_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_worn"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        3,
+        0
+      ],
+      "nipple": [
+        3,
+        0
+      ]
+    },
+    "costumeChanges": {
+      "bra": "strip"
+    }
+  },
+  {
+    "id": "act_bath_caress_chest",
+    "name": {
+      "zh-TW": "沐浴撫弄雙乳",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "沐浴時藉著水霧掩護撫弄自己赤裸的雙乳與乳頭。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 9,
+    "keywords": [
+      "wash",
+      "lewd",
+      "masturbation_rub",
+      "chest",
+      "nipple"
+    ],
+    "parentActions": [
+      "act_bath_wash_upper",
+      "act_bath_wash_hair"
+    ],
+    "templates": [
+      [
+        "tpl_act_bath_caress_chest_1",
+        1.2
+      ],
+      [
+        "tpl_act_bath_caress_chest_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        2,
+        1
+      ],
+      "nipple": [
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_pinch_nipple",
+    "name": {
+      "zh-TW": "拉扯搓弄乳頭",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "用指尖夾住充血挺立的乳頭反覆拉扯搓弄累積快感。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 16,
+    "keywords": [
+      "lewd",
+      "masturbation_rub",
+      "nipple",
+      "chest"
+    ],
+    "parentActions": [
+      "act_lewd_lift_top_rub_chest",
+      "act_bath_caress_chest",
+      "act_lewd_unhook_bra",
+      "act_outdoor_expose",
+      "act_outdoor_notice_gaze",
+      "act_lewd_show_chest"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_pinch_nipple_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_pinch_nipple_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 7
+      }
+    ],
+    "bodyParts": {
+      "nipple": [
+        4,
+        3
+      ],
+      "chest": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_nipple_orgasm",
+    "name": {
+      "zh-TW": "乳頭高潮",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "僅憑對胸口與乳頭的持續刺激便迎來身體高潮。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 20,
+    "keywords": [
+      "lewd",
+      "masturbation_rub",
+      "nipple",
+      "climax_state"
+    ],
+    "parentActions": [
+      "act_lewd_pinch_nipple"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_nipple_orgasm_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_nipple_orgasm_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 10
+      }
+    ],
+    "bodyParts": {
+      "nipple": [
+        0,
+        4
+      ],
+      "chest": [
+        0,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_strip_bottom",
+    "name": {
+      "zh-TW": "脫下褲子躺好",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "褪去下裝並在平面處躺好，準備撫慰下身。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 10,
+    "keywords": [
+      "lewd",
+      "hotspot_flat",
+      "thigh",
+      "hips"
+    ],
+    "parentActions": [
+      "root",
+      "act_rest_prepare",
+      "act_sleep_prepare",
+      "act_lewd_lift_top_rub_chest",
+      "act_lewd_unhook_bra"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_strip_bottom_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_strip_bottom_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_worn"
+      }
+    ],
+    "bodyParts": {
+      "thigh": [
+        2,
+        0
+      ],
+      "hips": [
+        2,
+        0
+      ]
+    },
+    "costumeChanges": {
+      "bottom": "strip"
+    }
+  },
+  {
+    "id": "act_lewd_rub_clit_panties",
+    "name": {
+      "zh-TW": "隔著內褲搓揉陰蒂",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "隔著內褲布料按壓搓揉底下發熱的陰蒂。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 8,
+    "keywords": [
+      "lewd",
+      "masturbation_rub",
+      "vagina"
+    ],
+    "parentActions": [
+      "act_lewd_strip_bottom",
+      "act_sleep_expose_panties"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_rub_clit_panties_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_rub_clit_panties_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_worn"
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        2,
+        1
+      ],
+      "thigh": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_thigh_squeeze_rub",
+    "name": {
+      "zh-TW": "夾緊大腿磨蹭",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "併攏雙腿緊緊夾住磨蹭，藉由腿根摩擦刺激陰部。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 8,
+    "keywords": [
+      "lewd",
+      "masturbation_rub",
+      "thigh",
+      "vagina"
+    ],
+    "parentActions": [
+      "act_lewd_rub_clit_panties",
+      "act_lewd_strip_bottom",
+      "act_rest_prepare"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_thigh_squeeze_rub_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_thigh_squeeze_rub_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "bodyParts": {
+      "thigh": [
+        3,
+        2
+      ],
+      "vagina": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_aside_panties_rub",
+    "name": {
+      "zh-TW": "側撥內褲搓揉小穴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "將內褲底襠撥向一側，指尖直接搓揉微濕的小穴與陰蒂。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 14,
+    "keywords": [
+      "lewd",
+      "masturbation_rub",
+      "vagina",
+      "labia_appearance"
+    ],
+    "parentActions": [
+      "act_lewd_rub_clit_panties",
+      "act_lewd_thigh_squeeze_rub"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_aside_panties_rub_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_aside_panties_rub_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_worn"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        3,
+        2
+      ],
+      "thigh": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_strip_panties",
+    "name": {
+      "zh-TW": "脫下內褲",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "順著大腿褪去最後一件內褲，使私處徹底暴露。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 13,
+    "keywords": [
+      "lewd",
+      "vagina",
+      "hips"
+    ],
+    "parentActions": [
+      "act_lewd_strip_bottom",
+      "act_lewd_rub_clit_panties",
+      "act_sleep_expose_panties"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_strip_panties_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_strip_panties_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_worn"
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        2,
+        0
+      ],
+      "hips": [
+        2,
+        0
+      ],
+      "anus": [
+        1,
+        0
+      ]
+    },
+    "costumeChanges": {
+      "panties": "strip"
+    }
+  },
+  {
+    "id": "act_lewd_finger_rub_vagina",
+    "name": {
+      "zh-TW": "手指撫弄小穴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "赤裸下身以沾滿蜜液的手指在陰唇與穴口外緣反覆撫弄。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 15,
+    "keywords": [
+      "lewd",
+      "masturbation_rub",
+      "vagina"
+    ],
+    "parentActions": [
+      "act_lewd_strip_panties",
+      "act_bath_caress_chest",
+      "act_daily_urinate",
+      "act_outdoor_expose",
+      "act_outdoor_notice_gaze",
+      "act_lewd_show_vagina"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_finger_rub_vagina_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_finger_rub_vagina_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        3,
+        2
+      ],
+      "thigh": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_clit_focus_rub",
+    "name": {
+      "zh-TW": "專注搓揉陰蒂",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "集中力道連續搓揉充血敏感的陰蒂，將快感推向頂峰。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 18,
+    "keywords": [
+      "lewd",
+      "masturbation_rub",
+      "vagina"
+    ],
+    "parentActions": [
+      "act_lewd_aside_panties_rub",
+      "act_lewd_finger_rub_vagina",
+      "act_lewd_thigh_squeeze_rub",
+      "act_daily_urinate",
+      "act_outdoor_expose",
+      "act_outdoor_notice_gaze",
+      "act_lewd_show_vagina"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_clit_focus_rub_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_clit_focus_rub_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 7
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_clit_orgasm",
+    "name": {
+      "zh-TW": "陰蒂高潮",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "藉由純外部的陰蒂刺激迎來不傷及處女膜的高潮。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 22,
+    "keywords": [
+      "lewd",
+      "masturbation_rub",
+      "vagina",
+      "climax_state"
+    ],
+    "parentActions": [
+      "act_lewd_clit_focus_rub",
+      "act_lewd_edge_endure"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_clit_orgasm_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_clit_orgasm_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 10
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        0,
+        4
+      ],
+      "thigh": [
+        0,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_finger_probe_hymen",
+    "name": {
+      "zh-TW": "試探處女膜",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "使用道具或手指輕輕探入淺處觸碰並撐開處女膜邊緣（每次微幅磨損處女膜）。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 22,
+    "keywords": [
+      "lewd",
+      "vagina",
+      "hymen"
+    ],
+    "parentActions": [
+      "act_lewd_aside_panties_rub",
+      "act_lewd_finger_rub_vagina",
+      "act_peek_hymen",
+      "act_bath_explore_vagina"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_finger_probe_hymen_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_finger_probe_hymen_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "hymenStage",
+        "op": ">=",
+        "value": 2
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_toy_break_hymen",
+    "name": {
+      "zh-TW": "道具頂破處女膜",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "忍著刺痛將玩具或手指用力頂破處女膜並沒入深處（處女膜歸零）。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 28,
+    "keywords": [
+      "lewd",
+      "masturbation_insert",
+      "vagina",
+      "hymen"
+    ],
+    "parentActions": [
+      "act_lewd_finger_probe_hymen",
+      "act_lewd_insert_shallow"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_toy_break_hymen_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_toy_break_hymen_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "hymenStage",
+        "op": ">=",
+        "value": 1
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_insert_shallow",
+    "name": {
+      "zh-TW": "淺插試探小穴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "將道具或手指抵在濕潤穴口試探性地推入淺處。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 20,
+    "keywords": [
+      "lewd",
+      "vagina",
+      "hymen"
+    ],
+    "parentActions": [
+      "act_lewd_aside_panties_rub",
+      "act_lewd_finger_rub_vagina",
+      "act_lewd_finger_probe_hymen",
+      "act_bath_explore_vagina"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_insert_shallow_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_insert_shallow_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        3,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_insert_regular",
+    "name": {
+      "zh-TW": "規律抽插小穴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "以道具或手指在陰道內進行規律的前後抽送。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 24,
+    "keywords": [
+      "lewd",
+      "masturbation_insert",
+      "vagina"
+    ],
+    "parentActions": [
+      "act_lewd_insert_shallow",
+      "act_lewd_toy_break_hymen"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_insert_regular_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_insert_regular_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      },
+      {
+        "field": "hymenStage",
+        "op": "<=",
+        "value": 1
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        2
+      ],
+      "waist": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_insert_fast",
+    "name": {
+      "zh-TW": "加速深插小穴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "加快抽插頻率重重頂入陰道最深處累積強烈快感。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 26,
+    "keywords": [
+      "lewd",
+      "masturbation_insert",
+      "vagina",
+      "chest"
+    ],
+    "parentActions": [
+      "act_lewd_insert_regular"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_insert_fast_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_insert_fast_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 7
+      },
+      {
+        "field": "hymenStage",
+        "op": "<=",
+        "value": 1
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ],
+      "chest": [
+        2,
+        1
+      ],
+      "waist": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_edge_endure",
+    "name": {
+      "zh-TW": "快感臨界忍耐",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在即將潰堤的快感頂峰邊緣咬牙忍耐顫抖。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 26,
+    "keywords": [
+      "lewd",
+      "vagina",
+      "thigh"
+    ],
+    "parentActions": [
+      "act_lewd_clit_focus_rub",
+      "act_lewd_pinch_nipple",
+      "act_lewd_insert_regular",
+      "act_lewd_insert_fast"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_edge_endure_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_edge_endure_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 7
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        3,
+        3
+      ],
+      "thigh": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_vagina_orgasm",
+    "name": {
+      "zh-TW": "小穴高潮",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "陰道深處劇烈痙攣並湧出大量愛液的強烈高潮。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 28,
+    "keywords": [
+      "lewd",
+      "vagina",
+      "hips",
+      "climax_state"
+    ],
+    "parentActions": [
+      "act_lewd_insert_fast",
+      "act_lewd_edge_endure"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_vagina_orgasm_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_vagina_orgasm_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 10
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        0,
+        4
+      ],
+      "hips": [
+        0,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_orgasm_afterglow",
+    "name": {
+      "zh-TW": "高潮餘韻喘息",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "高潮過後全身癱軟喘息，敏感部位仍不時隨餘韻抽搐。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 20,
+    "keywords": [
+      "lewd",
+      "vagina",
+      "chest",
+      "skin",
+      "climax_state"
+    ],
+    "parentActions": [
+      "act_lewd_nipple_orgasm",
+      "act_lewd_clit_orgasm",
+      "act_lewd_vagina_orgasm",
+      "act_mystic_nipple_orgasm",
+      "act_mystic_lick_orgasm",
+      "act_mystic_squirting_orgasm"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_orgasm_afterglow_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_orgasm_afterglow_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_mystic_rub_chest",
+    "name": {
+      "zh-TW": "揉胸部",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "神秘力量從兩側包覆並揉捏角色的胸部。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 14,
+    "keywords": [
+      "mystic_force",
+      "chest"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_rub_chest_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_rub_chest_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "bodyParts": {
+      "chest": [
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_rub_nipple",
+    "name": {
+      "zh-TW": "搓乳頭",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "神秘力量直接夾住赤裸乳頭並以指腹搓揉。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 22,
+    "keywords": [
+      "mystic_force",
+      "nipple",
+      "chest"
+    ],
+    "parentActions": [
+      "root",
+      "act_mystic_rub_chest"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_rub_nipple_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_rub_nipple_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      }
+    ],
+    "bodyParts": {
+      "nipple": [
+        4,
+        3
+      ],
+      "chest": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_pull_nipple",
+    "name": {
+      "zh-TW": "拉扯玩弄乳頭",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "加大力道反覆拉扯、彈弄與擠壓充血硬挺的乳尖。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 28,
+    "keywords": [
+      "mystic_force",
+      "nipple",
+      "chest"
+    ],
+    "parentActions": [
+      "act_mystic_rub_nipple"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_pull_nipple_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_pull_nipple_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 7
+      }
+    ],
+    "bodyParts": {
+      "nipple": [
+        4,
+        3
+      ],
+      "chest": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_nipple_orgasm",
+    "name": {
+      "zh-TW": "強制乳頭高潮",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在神秘力量的玩弄下僅靠乳頭刺激便被迫高潮。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 30,
+    "keywords": [
+      "mystic_force",
+      "nipple",
+      "climax_state"
+    ],
+    "parentActions": [
+      "act_mystic_pull_nipple"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_nipple_orgasm_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_nipple_orgasm_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 10
+      }
+    ],
+    "bodyParts": {
+      "nipple": [
+        0,
+        4
+      ],
+      "chest": [
+        0,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_paizuri_clip",
+    "name": {
+      "zh-TW": "雙乳夾住肉棒",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "神秘力量凝聚肉棒抵在胸前，由雙乳從兩側夾住包覆。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 42,
+    "keywords": [
+      "mystic_force",
+      "paizuri_action",
+      "chest",
+      "penis"
+    ],
+    "parentActions": [
+      "root",
+      "act_mystic_rub_chest",
+      "act_mystic_rub_nipple"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_paizuri_clip_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_paizuri_clip_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        4,
+        3
+      ],
+      "nipple": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_paizuri_rub",
+    "name": {
+      "zh-TW": "乳溝規律推擠",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "壓合雙乳在乳溝內以規律節奏上下推擠磨蹭肉棒。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 44,
+    "keywords": [
+      "mystic_force",
+      "paizuri_action",
+      "chest",
+      "penis"
+    ],
+    "parentActions": [
+      "act_mystic_paizuri_clip"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_paizuri_rub_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_paizuri_rub_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        4,
+        3
+      ],
+      "nipple": [
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_paizuri_deep",
+    "name": {
+      "zh-TW": "深壓雙乳抽送",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "強力擠壓雙乳深處加快抽送，龜頭不斷頂向鎖骨與下巴。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 46,
+    "keywords": [
+      "mystic_force",
+      "paizuri_action",
+      "chest",
+      "penis",
+      "neck"
+    ],
+    "parentActions": [
+      "act_mystic_paizuri_rub"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_paizuri_deep_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_paizuri_deep_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 7
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        4,
+        3
+      ],
+      "nipple": [
+        3,
+        3
+      ],
+      "neck": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_paizuri_cum",
+    "name": {
+      "zh-TW": "胸口射精",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "肉棒在乳溝間達到極限，將大量精液直接噴灑在雙乳與胸口。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 48,
+    "keywords": [
+      "mystic_force",
+      "paizuri_action",
+      "chest",
+      "cum_liquid"
+    ],
+    "parentActions": [
+      "act_mystic_paizuri_deep"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_paizuri_cum_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_paizuri_cum_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 10
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        0,
+        4
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_paizuri_afterglow",
+    "name": {
+      "zh-TW": "乳間白濁餘韻",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "射精結束後雙乳與乳溝間沾滿緩緩滑落的濃稠白濁。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 48,
+    "keywords": [
+      "mystic_force",
+      "chest",
+      "cum_liquid"
+    ],
+    "parentActions": [
+      "act_mystic_paizuri_cum"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_paizuri_afterglow_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_paizuri_afterglow_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_mystic_caress_thigh_hips",
+    "name": {
+      "zh-TW": "撫摸大腿與臀部",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "神秘力量沿著大腿內側與臀部游移揉捏進行試探。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 16,
+    "keywords": [
+      "mystic_force",
+      "thigh",
+      "hips"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_caress_thigh_hips_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_caress_thigh_hips_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "bodyParts": {
+      "thigh": [
+        3,
+        2
+      ],
+      "hips": [
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_rub_panties",
+    "name": {
+      "zh-TW": "隔著內褲愛撫私處",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "隔著內褲布料對角色的陰唇與陰蒂進行按壓摩擦。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 18,
+    "keywords": [
+      "mystic_force",
+      "masturbation_rub",
+      "vagina"
+    ],
+    "parentActions": [
+      "root",
+      "act_mystic_caress_thigh_hips"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_rub_panties_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_rub_panties_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_worn"
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        3,
+        2
+      ],
+      "thigh": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_spread_vagina",
+    "name": {
+      "zh-TW": "撥開小穴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "神秘力量強行分開大腿並撥開兩側陰唇暴露出穴口。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 24,
+    "keywords": [
+      "mystic_force",
+      "vagina",
+      "labia_appearance"
+    ],
+    "parentActions": [
+      "root",
+      "act_mystic_caress_thigh_hips"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_spread_vagina_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_spread_vagina_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 0
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        3,
+        2
+      ],
+      "thigh": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_rub_clit",
+    "name": {
+      "zh-TW": "搓揉陰蒂",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "針對赤裸敏感的陰蒂進行強制且精準的搓揉。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 26,
+    "keywords": [
+      "mystic_force",
+      "masturbation_rub",
+      "vagina"
+    ],
+    "parentActions": [
+      "root",
+      "act_mystic_spread_vagina",
+      "act_mystic_rub_panties"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_rub_clit_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_rub_clit_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_tease_labia",
+    "name": {
+      "zh-TW": "玩弄陰唇與穴口",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在撥開的陰唇與陰道入口邊緣打轉挑逗而不深入。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 28,
+    "keywords": [
+      "mystic_force",
+      "masturbation_rub",
+      "vagina",
+      "labia_appearance"
+    ],
+    "parentActions": [
+      "act_mystic_spread_vagina",
+      "act_mystic_rub_clit"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_tease_labia_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_tease_labia_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_lick_vagina",
+    "name": {
+      "zh-TW": "舔舐小穴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "神秘力量化作溫熱舌尖貼上陰唇與穴口進行舔舐吸吮。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 34,
+    "keywords": [
+      "mystic_force",
+      "oral_action",
+      "vagina"
+    ],
+    "parentActions": [
+      "act_mystic_spread_vagina",
+      "act_mystic_tease_labia"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_lick_vagina_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_lick_vagina_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_suck_clit",
+    "name": {
+      "zh-TW": "舌尖吸吮陰蒂",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "用舌尖緊緊含住腫脹陰蒂用力吸吮彈撥。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 36,
+    "keywords": [
+      "mystic_force",
+      "oral_action",
+      "vagina"
+    ],
+    "parentActions": [
+      "act_mystic_lick_vagina",
+      "act_mystic_rub_clit"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_suck_clit_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_suck_clit_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 7
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_lick_orgasm",
+    "name": {
+      "zh-TW": "舔舐高潮",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在舌尖持續舔弄吸吮下迎來猛烈的陰道收縮高潮。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 38,
+    "keywords": [
+      "mystic_force",
+      "oral_action",
+      "vagina",
+      "climax_state"
+    ],
+    "parentActions": [
+      "act_mystic_suck_clit"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_lick_orgasm_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_lick_orgasm_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 10
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        0,
+        4
+      ],
+      "thigh": [
+        0,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_oral_press_lips",
+    "name": {
+      "zh-TW": "肉棒抵住嘴唇",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "神秘力量凝聚肉棒抵在角色粉嫩的雙唇前摩擦。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 44,
+    "keywords": [
+      "mystic_force",
+      "oral_action",
+      "mouth",
+      "penis"
+    ],
+    "parentActions": [
+      "root",
+      "act_mystic_rub_chest"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_oral_press_lips_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_oral_press_lips_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "bodyParts": {
+      "mouth": [
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_oral_lick_suck",
+    "name": {
+      "zh-TW": "含住肉棒舔舐",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "角色張開小嘴含住肉棒前端並以舌面舔舐吸吮。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 54,
+    "keywords": [
+      "mystic_force",
+      "oral_action",
+      "mouth",
+      "penis"
+    ],
+    "parentActions": [
+      "act_mystic_oral_press_lips"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_oral_lick_suck_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_oral_lick_suck_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "mouth": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_deep_oral",
+    "name": {
+      "zh-TW": "深入口交",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "粗長肉棒強勢推進口腔深處進行劇烈吞吐抽送。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 56,
+    "keywords": [
+      "mystic_force",
+      "oral_action",
+      "mouth",
+      "penis"
+    ],
+    "parentActions": [
+      "act_mystic_oral_lick_suck"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_deep_oral_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_deep_oral_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 7
+      }
+    ],
+    "bodyParts": {
+      "mouth": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_oral_cum",
+    "name": {
+      "zh-TW": "口內射精",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "肉棒在口腔深處達到頂峰並射出大量濃稠白濁。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 74,
+    "keywords": [
+      "mystic_force",
+      "oral_action",
+      "mouth",
+      "cum_liquid"
+    ],
+    "parentActions": [
+      "act_mystic_deep_oral"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_oral_cum_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_oral_cum_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 10
+      }
+    ],
+    "bodyParts": {
+      "mouth": [
+        0,
+        4
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_oral_afterglow",
+    "name": {
+      "zh-TW": "吞精溢流餘韻",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "射精後舌尖與嘴角殘留著尚未吞盡的白濁精液。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 74,
+    "keywords": [
+      "mystic_force",
+      "mouth",
+      "cum_liquid"
+    ],
+    "parentActions": [
+      "act_mystic_oral_cum"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_oral_afterglow_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_oral_afterglow_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_mystic_intercrural_clip",
+    "name": {
+      "zh-TW": "併攏大腿夾住肉棒",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "讓角色併攏大腿夾住滾燙肉棒，緊貼著外陰磨蹭。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 50,
+    "keywords": [
+      "mystic_force",
+      "intercrural_action",
+      "thigh",
+      "vagina",
+      "penis"
+    ],
+    "parentActions": [
+      "root",
+      "act_mystic_caress_thigh_hips",
+      "act_mystic_tease_labia"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_intercrural_clip_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_intercrural_clip_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 0
+      }
+    ],
+    "bodyParts": {
+      "thigh": [
+        4,
+        2
+      ],
+      "vagina": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_intercrural_rub",
+    "name": {
+      "zh-TW": "大腿素股磨蹭",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "肉棒在大腿根部與陰唇之間前後抽送磨蹭而不插入。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 52,
+    "keywords": [
+      "mystic_force",
+      "intercrural_action",
+      "thigh",
+      "vagina",
+      "penis"
+    ],
+    "parentActions": [
+      "act_mystic_intercrural_clip"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_intercrural_rub_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_intercrural_rub_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "thigh": [
+        4,
+        3
+      ],
+      "vagina": [
+        3,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_intercrural_fast",
+    "name": {
+      "zh-TW": "加快素股抽送",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在大腿根部加快素股抽送速度，龜頭劇烈磨擦腫脹陰蒂。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 54,
+    "keywords": [
+      "mystic_force",
+      "intercrural_action",
+      "thigh",
+      "vagina",
+      "penis",
+      "hymen"
+    ],
+    "parentActions": [
+      "act_mystic_intercrural_rub"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_intercrural_fast_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_intercrural_fast_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 7
+      }
+    ],
+    "bodyParts": {
+      "thigh": [
+        4,
+        3
+      ],
+      "vagina": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_cum_outside",
+    "name": {
+      "zh-TW": "體外射精",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "肉棒抽出或結束素股，將大量精液噴灑在小腹與大腿上。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 56,
+    "keywords": [
+      "mystic_force",
+      "vagina",
+      "abdomen",
+      "skin",
+      "cum_liquid"
+    ],
+    "parentActions": [
+      "act_mystic_intercrural_fast",
+      "act_mystic_fierce_pound",
+      "act_mystic_deep_oral",
+      "act_mystic_deep_thrust"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_cum_outside_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_cum_outside_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 10
+      }
+    ],
+    "bodyParts": {
+      "thigh": [
+        0,
+        4
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_intercrural_afterglow",
+    "name": {
+      "zh-TW": "腿根白濁餘韻",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "體外射精後大腿內側與私處外緣沾滿濃白精液。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 56,
+    "keywords": [
+      "mystic_force",
+      "thigh",
+      "skin",
+      "cum_liquid"
+    ],
+    "parentActions": [
+      "act_mystic_cum_outside"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_intercrural_afterglow_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_intercrural_afterglow_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_mystic_finger_insert",
+    "name": {
+      "zh-TW": "手指扣弄",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "神秘力量化作指尖在陰唇與陰道入口處反覆扣弄挑逗。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 52,
+    "keywords": [
+      "mystic_force",
+      "vagina"
+    ],
+    "parentActions": [
+      "root",
+      "act_mystic_spread_vagina",
+      "act_mystic_tease_labia",
+      "act_lewd_edge_endure"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_finger_insert_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_finger_insert_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 0
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_finger_break_hymen",
+    "name": {
+      "zh-TW": "手指戳破處女膜",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "探入小穴的手指強行戳破並撕裂處女膜（處女膜歸零）。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 64,
+    "keywords": [
+      "mystic_force",
+      "vagina",
+      "hymen",
+      "insert_action"
+    ],
+    "parentActions": [
+      "act_mystic_finger_insert",
+      "act_mystic_spread_vagina"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_finger_break_hymen_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_finger_break_hymen_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "hymenStage",
+        "op": ">=",
+        "value": 1
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_two_finger_thrust",
+    "name": {
+      "zh-TW": "雙指抽插",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "併攏雙指撐開陰道進行激烈的進出抽插與攪動。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 56,
+    "keywords": [
+      "mystic_force",
+      "vagina",
+      "insert_action"
+    ],
+    "parentActions": [
+      "act_mystic_finger_insert",
+      "act_mystic_finger_break_hymen"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_two_finger_thrust_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_two_finger_thrust_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      },
+      {
+        "field": "hymenStage",
+        "op": "<=",
+        "value": 1
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_finger_deep_hook",
+    "name": {
+      "zh-TW": "指尖扣弄深處",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "將手指彎成鉤狀高頻扣弄陰道前壁G點，逼近潮吹邊緣。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 58,
+    "keywords": [
+      "mystic_force",
+      "vagina",
+      "insert_action"
+    ],
+    "parentActions": [
+      "act_mystic_two_finger_thrust"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_finger_deep_hook_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_finger_deep_hook_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 7
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ],
+      "waist": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_squirting_orgasm",
+    "name": {
+      "zh-TW": "潮吹高潮",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在指侵扣弄的頂峰下失控噴出清澈愛液的激烈高潮。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 60,
+    "keywords": [
+      "mystic_force",
+      "vagina",
+      "climax_state"
+    ],
+    "parentActions": [
+      "act_mystic_finger_deep_hook"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_squirting_orgasm_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_squirting_orgasm_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 10
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        0,
+        4
+      ],
+      "hips": [
+        0,
+        2
+      ],
+      "thigh": [
+        0,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_slow_insert",
+    "name": {
+      "zh-TW": "穴口磨蹭",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "凝聚碩大肉棒抵在濕潤穴口與陰唇間反覆磨蹭試探。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 60,
+    "keywords": [
+      "mystic_force",
+      "vagina",
+      "penis",
+      "hymen"
+    ],
+    "parentActions": [
+      "root",
+      "act_mystic_spread_vagina",
+      "act_mystic_two_finger_thrust",
+      "act_mystic_intercrural_rub",
+      "act_lewd_edge_endure"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_slow_insert_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_slow_insert_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 0
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        2
+      ],
+      "waist": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_break_hymen",
+    "name": {
+      "zh-TW": "貫穿處女膜",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "滾燙肉棒毫無留情地一舉頂破處女膜並整根沒入最深處（處女膜歸零）。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 76,
+    "keywords": [
+      "mystic_force",
+      "insert_action",
+      "vagina",
+      "penis",
+      "hymen"
+    ],
+    "parentActions": [
+      "act_mystic_slow_insert",
+      "act_mystic_spread_vagina"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_break_hymen_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_break_hymen_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "hymenStage",
+        "op": ">=",
+        "value": 1
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ],
+      "hips": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_deep_thrust",
+    "name": {
+      "zh-TW": "深處抽插",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在陰道最深處進行沉重而規律的整根抽出與頂入。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 70,
+    "keywords": [
+      "mystic_force",
+      "insert_action",
+      "vagina",
+      "penis"
+    ],
+    "parentActions": [
+      "act_mystic_slow_insert",
+      "act_mystic_break_hymen"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_deep_thrust_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_deep_thrust_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      },
+      {
+        "field": "hymenStage",
+        "op": "<=",
+        "value": 1
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ],
+      "waist": [
+        2,
+        2
+      ],
+      "hips": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_fierce_pound",
+    "name": {
+      "zh-TW": "激烈衝撞",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "掐住腰臀以狂暴速度與力道連續衝撞子宮口邊緣。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 72,
+    "keywords": [
+      "mystic_force",
+      "insert_action",
+      "vagina",
+      "penis",
+      "hips"
+    ],
+    "parentActions": [
+      "act_mystic_deep_thrust"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_fierce_pound_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_fierce_pound_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 7
+      },
+      {
+        "field": "hymenStage",
+        "op": "<=",
+        "value": 1
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        4,
+        3
+      ],
+      "hips": [
+        3,
+        2
+      ],
+      "chest": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_creampie_vagina",
+    "name": {
+      "zh-TW": "內射小穴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "整根釘入小穴最深處，將大量滾燙濃稠的精液直接灌滿子宮。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 88,
+    "keywords": [
+      "mystic_force",
+      "insert_action",
+      "vagina",
+      "penis",
+      "cum_liquid",
+      "climax_state"
+    ],
+    "parentActions": [
+      "act_mystic_fierce_pound",
+      "act_mystic_deep_thrust"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_creampie_vagina_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_creampie_vagina_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 10
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        0,
+        4
+      ],
+      "hips": [
+        0,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_creampie_afterglow",
+    "name": {
+      "zh-TW": "精液溢流餘韻",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "抽離後被撐開的小穴仍陣陣收縮，灌滿內部的精液混著愛液緩緩流出。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 88,
+    "keywords": [
+      "mystic_force",
+      "lewd",
+      "vagina",
+      "thigh",
+      "cum_liquid"
+    ],
+    "parentActions": [
+      "act_mystic_creampie_vagina"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_creampie_afterglow_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_creampie_afterglow_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "act_lewd_giveup_confused",
+    "name": {
+      "zh-TW": "迷茫停手",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "不知該如何繼續下去，羞怯迷茫地停下自慰動作。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 1,
+    "spawnWeight": 0.5,
+    "keywords": [
+      "lewd"
+    ],
+    "conditions": [
+      {
+        "field": "ageStage",
+        "op": "<=",
+        "value": 1
+      }
+    ],
+    "parentActions": [
+      "act_lewd_rub_chest_clothed",
+      "act_bath_caress_chest",
+      "act_lewd_lift_top_rub_chest",
+      "act_lewd_strip_bottom",
+      "act_lewd_rub_clit_panties",
+      "act_lewd_thigh_squeeze_rub",
+      "act_lewd_aside_panties_rub",
+      "act_lewd_strip_panties",
+      "act_lewd_finger_rub_vagina",
+      "act_lewd_finger_probe_hymen",
+      "act_lewd_unhook_bra",
+      "act_outdoor_expose",
+      "act_outdoor_notice_gaze",
+      "act_lewd_show_chest",
+      "act_lewd_show_vagina",
+      "act_lewd_show_anus"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_giveup_confused_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_giveup_confused_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_lewd_giveup_tired",
+    "name": {
+      "zh-TW": "疲累停歇",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "持續刺激耗盡了力氣，氣喘吁吁地停下來休息。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 1,
+    "spawnWeight": 0.5,
+    "keywords": [
+      "lewd"
+    ],
+    "parentActions": [
+      "act_lewd_lift_top_rub_chest",
+      "act_lewd_pinch_nipple",
+      "act_lewd_aside_panties_rub",
+      "act_lewd_finger_rub_vagina",
+      "act_lewd_clit_focus_rub",
+      "act_lewd_insert_shallow",
+      "act_lewd_insert_regular",
+      "act_lewd_insert_fast",
+      "act_lewd_edge_endure",
+      "act_lewd_unhook_bra",
+      "act_outdoor_expose",
+      "act_outdoor_notice_gaze",
+      "act_lewd_show_chest",
+      "act_lewd_show_vagina",
+      "act_lewd_show_anus"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_giveup_tired_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_giveup_tired_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_lewd_giveup_fear_pain",
+    "name": {
+      "zh-TW": "怕痛退縮",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "擔心受傷或感到刺痛與緊窄抗拒，羞怯地抽回手放棄繼續。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 1,
+    "spawnWeight": 0.5,
+    "keywords": [
+      "lewd",
+      "vagina"
+    ],
+    "conditions": [
+      {
+        "field": "hymenStage",
+        "op": ">=",
+        "value": 1
+      },
+      {
+        "field": "ageStage",
+        "op": "<=",
+        "value": 2
+      }
+    ],
+    "parentActions": [
+      "act_lewd_finger_probe_hymen",
+      "act_lewd_insert_shallow",
+      "act_lewd_strip_panties",
+      "act_lewd_finger_rub_vagina"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_giveup_fear_pain_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_giveup_fear_pain_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "act_outdoor_expose",
+    "name": {
+      "zh-TW": "野外大膽露出",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在戶外場所刻意袒露褪去衣物後的肌膚與私密部位，感受微風拂過。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 24,
+    "keywords": [
+      "outing",
+      "lewd",
+      "skin"
+    ],
+    "parentActions": [
+      "act_lewd_lift_top_rub_chest",
+      "act_lewd_unhook_bra",
+      "act_lewd_strip_bottom",
+      "act_lewd_strip_panties",
+      "act_bath_strip_top",
+      "act_bath_strip_bra",
+      "act_bath_strip_bottom",
+      "act_bath_strip_panties",
+      "act_daily_urinate"
+    ],
+    "templates": [
+      [
+        "tpl_act_outdoor_expose_1",
+        1.2
+      ],
+      [
+        "tpl_act_outdoor_expose_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 4
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        2,
+        1
+      ],
+      "vagina": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_outdoor_notice_gaze",
+    "name": {
+      "zh-TW": "注意到周遭視線",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在戶外露出時隱約察覺周遭投來的視線，反而更加興奮緊繃。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 26,
+    "keywords": [
+      "outing",
+      "lewd"
+    ],
+    "parentActions": [
+      "act_outdoor_expose"
+    ],
+    "templates": [
+      [
+        "tpl_act_outdoor_notice_gaze_1",
+        1.2
+      ],
+      [
+        "tpl_act_outdoor_notice_gaze_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 2
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        1,
+        1
+      ],
+      "vagina": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_outing_no_restroom",
+    "name": {
+      "zh-TW": "找不到廁所",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "外出時突然感到尿意卻找不到洗手間，只好先往僻靜角落移動。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 16,
+    "keywords": [
+      "outing"
+    ],
+    "parentActions": [
+      "act_outing_prepare",
+      "act_outing_stroll"
+    ],
+    "templates": [
+      [
+        "tpl_act_outing_no_restroom_1",
+        1.2
+      ],
+      [
+        "tpl_act_outing_no_restroom_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "act_daily_urinate",
+    "name": {
+      "zh-TW": "野外小便",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在戶外無遮蔽的狀態下排尿解放，水流聲在周圍清晰可聞。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 18,
+    "keywords": [
+      "outing",
+      "vagina",
+      "hotspot_upright"
+    ],
+    "parentActions": [
+      "root",
+      "act_bath_strip_panties",
+      "act_lewd_strip_panties",
+      "act_outing_no_restroom",
+      "act_bath_strip_bottom"
+    ],
+    "templates": [
+      [
+        "tpl_act_daily_urinate_1",
+        1.2
+      ],
+      [
+        "tpl_act_daily_urinate_2",
+        1
+      ],
+      [
+        "tpl_act_daily_urinate_3",
+        0.4
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "hotspotLv:outing",
+        "op": ">=",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "act_lewd_show_chest",
+    "name": {
+      "zh-TW": "展示乳房",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在沒有內衣與上衣遮蔽的狀態下，主動向在場對象挺胸展示赤裸乳房。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 30,
+    "keywords": [
+      "social",
+      "lewd",
+      "chest",
+      "nipple"
+    ],
+    "parentActions": [
+      "root",
+      "act_outdoor_expose",
+      "act_outdoor_notice_gaze",
+      "act_lewd_unhook_bra",
+      "act_bath_strip_bra"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_show_chest_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_show_chest_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sceneCharCount",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      }
+    ],
+    "bodyParts": {
+      "chest": [
+        3,
+        2
+      ],
+      "nipple": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_show_vagina",
+    "name": {
+      "zh-TW": "展示小穴",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在沒有內褲遮掩的狀態下，主動向在場對象分開雙腿展示私處與陰唇外觀。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 33,
+    "keywords": [
+      "social",
+      "lewd",
+      "vagina"
+    ],
+    "parentActions": [
+      "root",
+      "act_outdoor_expose",
+      "act_outdoor_notice_gaze",
+      "act_lewd_strip_panties",
+      "act_bath_strip_panties",
+      "act_daily_urinate"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_show_vagina_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_show_vagina_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sceneCharCount",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "sourceForce",
+        "op": ">=",
+        "value": 0
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "id": "act_lewd_show_anus",
+    "name": {
+      "zh-TW": "展示肛門",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在沒有下裝與內褲遮蔽的狀態下，主動向在場對象掰開臀瓣展示後庭。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 36,
+    "keywords": [
+      "social",
+      "lewd",
+      "anus",
+      "hips"
+    ],
+    "parentActions": [
+      "root",
+      "act_outdoor_expose",
+      "act_outdoor_notice_gaze",
+      "act_lewd_strip_panties",
+      "act_bath_strip_panties",
+      "act_daily_urinate",
+      "act_lewd_show_vagina"
+    ],
+    "templates": [
+      [
+        "tpl_act_lewd_show_anus_1",
+        1.2
+      ],
+      [
+        "tpl_act_lewd_show_anus_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "sceneCharCount",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      }
+    ],
+    "bodyParts": {
+      "anus": [
+        3,
+        2
+      ],
+      "hips": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "act_daily_toilet",
+    "name": {
+      "zh-TW": "上廁所",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "感到尿意或便意，走進洗手間準備如廁。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "wash",
+      "hotspot_load"
+    ],
+    "parentActions": [
+      "root",
+      "act_rest_prepare",
+      "act_meal_eat"
+    ],
+    "templates": [
+      [
+        "tpl_act_daily_toilet_1",
+        1.2
+      ],
+      [
+        "tpl_act_daily_toilet_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "hotspotLv:wash",
+        "op": ">=",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "act_daily_toilet_pee",
+    "name": {
+      "zh-TW": "如廁小便",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "坐在馬桶上放鬆身體排尿。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 3,
+    "keywords": [
+      "wash",
+      "hotspot_load",
+      "vagina"
+    ],
+    "parentActions": [
+      "act_daily_toilet",
+      "act_bath_strip_bottom",
+      "act_bath_strip_panties"
+    ],
+    "templates": [
+      [
+        "tpl_act_daily_toilet_pee_1",
+        1.2
+      ],
+      [
+        "tpl_act_daily_toilet_pee_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "hotspotLv:wash",
+        "op": ">=",
+        "value": 1
+      }
+    ],
+    "bodyParts": {
+      "vagina": [
+        1,
+        0
+      ],
+      "thigh": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "act_daily_toilet_poop",
+    "name": {
+      "zh-TW": "如廁大便",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "坐在馬桶上微微用力，將體內排遺排出體外。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 4,
+    "keywords": [
+      "wash",
+      "hotspot_load",
+      "anus",
+      "hips"
+    ],
+    "parentActions": [
+      "act_daily_toilet",
+      "act_bath_strip_bottom",
+      "act_bath_strip_panties"
+    ],
+    "templates": [
+      [
+        "tpl_act_daily_toilet_poop_1",
+        1.2
+      ],
+      [
+        "tpl_act_daily_toilet_poop_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      },
+      {
+        "field": "hotspotLv:wash",
+        "op": ">=",
+        "value": 1
+      }
+    ],
+    "bodyParts": {
+      "anus": [
+        1,
+        0
+      ],
+      "hips": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "act_mystic_giveup_stop",
+    "name": {
+      "zh-TW": "收手撤回",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "停止進一步的神秘力量接觸與干涉，任由角色恢復平靜。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 1,
+    "spawnWeight": 0.5,
+    "keywords": [
+      "mystic_force"
+    ],
+    "parentActions": [
+      "act_mystic_rub_chest",
+      "act_mystic_rub_nipple",
+      "act_mystic_pull_nipple",
+      "act_mystic_caress_thigh_hips",
+      "act_mystic_rub_panties",
+      "act_mystic_spread_vagina",
+      "act_mystic_rub_clit",
+      "act_mystic_tease_labia",
+      "act_mystic_lick_vagina",
+      "act_mystic_suck_clit",
+      "act_mystic_paizuri_clip",
+      "act_mystic_paizuri_rub",
+      "act_mystic_paizuri_deep",
+      "act_mystic_oral_press_lips",
+      "act_mystic_oral_lick_suck",
+      "act_mystic_deep_oral",
+      "act_mystic_intercrural_clip",
+      "act_mystic_intercrural_rub",
+      "act_mystic_intercrural_fast",
+      "act_mystic_finger_insert",
+      "act_mystic_finger_break_hymen",
+      "act_mystic_two_finger_thrust",
+      "act_mystic_finger_deep_hook",
+      "act_mystic_slow_insert"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_giveup_stop_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_giveup_stop_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": []
+  },
+  {
+    "id": "act_mystic_giveup_pullout",
+    "name": {
+      "zh-TW": "拔出放過",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "在尚未射精前將肉棒從體內緩緩拔出，暫時放過角色。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "mystic",
+    "level": 1,
+    "spawnWeight": 0.5,
+    "keywords": [
+      "mystic_force",
+      "vagina",
+      "penis"
+    ],
+    "parentActions": [
+      "act_mystic_break_hymen",
+      "act_mystic_deep_thrust",
+      "act_mystic_fierce_pound"
+    ],
+    "templates": [
+      [
+        "tpl_act_mystic_giveup_pullout_1",
+        1.2
+      ],
+      [
+        "tpl_act_mystic_giveup_pullout_2",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": []
+  },
+  {
+    "id": "act_decor_inspect_secret",
+    "name": {
+      "zh-TW": "翻看神祕物品",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "被遺留在熱區的神祕擺設吸引，忍不住湊近細看。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "spawnWeight": 0,
+    "keywords": [],
+    "parentActions": [],
+    "templates": [
+      [
+        "tpl_act_decor_inspect_secret_1",
+        1.0
+      ],
+      [
+        "tpl_act_decor_inspect_secret_2",
+        1.0
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": []
+  },
+  {
+    "id": "act_decor_inhale_scent",
+    "name": {
+      "zh-TW": "嗅聞瀰漫氣息",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "不自覺地吸入空氣中飄散的擺設氣息。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "spawnWeight": 0,
+    "keywords": [],
+    "parentActions": [],
+    "templates": [
+      [
+        "tpl_act_decor_inhale_scent_1",
+        1.0
+      ],
+      [
+        "tpl_act_decor_inhale_scent_2",
+        1.0
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": []
+  },
+  {
+    "id": "act_decor_focus_ornament",
+    "name": {
+      "zh-TW": "注視擺設物件",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "被擺設散發的獨特氛圍所吸引，停下腳步凝視。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "spawnWeight": 0,
+    "keywords": [],
+    "parentActions": [],
+    "templates": [
+      [
+        "tpl_act_decor_focus_ornament_1",
+        1.0
+      ],
+      [
+        "tpl_act_decor_focus_ornament_2",
+        1.0
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": []
+  }
+]

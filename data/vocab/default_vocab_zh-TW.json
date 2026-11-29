@@ -1,0 +1,4439 @@
+{
+  "id": "default_vocab",
+  "entries": {
+    "noun": [
+      {
+        "text": "頭髮",
+        "conditions": [],
+        "targets": [
+          "hair"
+        ]
+      },
+      {
+        "text": "髮絲",
+        "conditions": [],
+        "targets": [
+          "hair"
+        ]
+      },
+      {
+        "text": "秀髮",
+        "conditions": [],
+        "targets": [
+          "hair"
+        ]
+      },
+      {
+        "text": "頸部",
+        "conditions": [],
+        "targets": [
+          "neck"
+        ]
+      },
+      {
+        "text": "後頸",
+        "conditions": [],
+        "targets": [
+          "neck"
+        ]
+      },
+      {
+        "text": "鎖骨與脖頸",
+        "conditions": [],
+        "targets": [
+          "neck"
+        ]
+      },
+      {
+        "text": "嘴",
+        "conditions": [],
+        "targets": [
+          "mouth"
+        ]
+      },
+      {
+        "text": "小嘴",
+        "conditions": [],
+        "targets": [
+          "mouth"
+        ]
+      },
+      {
+        "text": "胸部",
+        "conditions": [],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "乳房",
+        "conditions": [],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "雙峰",
+        "conditions": [],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "乳頭",
+        "conditions": [],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "奶頭",
+        "conditions": [],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "腰部",
+        "conditions": [],
+        "targets": [
+          "waist"
+        ]
+      },
+      {
+        "text": "腰",
+        "conditions": [],
+        "targets": [
+          "waist"
+        ]
+      },
+      {
+        "text": "腰側",
+        "conditions": [],
+        "targets": [
+          "waist"
+        ]
+      },
+      {
+        "text": "臀部",
+        "conditions": [],
+        "targets": [
+          "hips"
+        ]
+      },
+      {
+        "text": "屁股",
+        "conditions": [],
+        "targets": [
+          "hips"
+        ]
+      },
+      {
+        "text": "雙臀",
+        "conditions": [],
+        "targets": [
+          "hips"
+        ]
+      },
+      {
+        "text": "嫩穴",
+        "conditions": [
+          {
+            "field": "labiaAppearance",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "vagina"
+        ]
+      },
+      {
+        "text": "肉壺",
+        "conditions": [
+          {
+            "field": "labiaAppearance",
+            "op": ">=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "vagina"
+        ]
+      },
+      {
+        "text": "小穴",
+        "conditions": [],
+        "targets": [
+          "vagina"
+        ]
+      },
+      {
+        "text": "陰莖",
+        "conditions": [],
+        "targets": [
+          "penis"
+        ]
+      },
+      {
+        "text": "肉棒",
+        "conditions": [],
+        "targets": [
+          "penis"
+        ]
+      },
+      {
+        "text": "肛門",
+        "conditions": [],
+        "targets": [
+          "anus"
+        ]
+      },
+      {
+        "text": "後庭",
+        "conditions": [],
+        "targets": [
+          "anus"
+        ]
+      },
+      {
+        "text": "菊穴",
+        "conditions": [],
+        "targets": [
+          "anus"
+        ]
+      },
+      {
+        "text": "尻穴",
+        "conditions": [],
+        "targets": [
+          "anus"
+        ]
+      },
+      {
+        "text": "大腿",
+        "conditions": [],
+        "targets": [
+          "thigh"
+        ]
+      },
+      {
+        "text": "腿",
+        "conditions": [],
+        "targets": [
+          "thigh"
+        ]
+      },
+      {
+        "text": "腿根",
+        "conditions": [],
+        "targets": [
+          "thigh"
+        ]
+      },
+      {
+        "text": "足部",
+        "conditions": [],
+        "targets": [
+          "foot"
+        ]
+      },
+      {
+        "text": "腳",
+        "conditions": [],
+        "targets": [
+          "foot"
+        ]
+      },
+      {
+        "text": "玉足",
+        "conditions": [
+          {
+            "field": "ageStage",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "foot"
+        ]
+      },
+      {
+        "text": "一線天",
+        "conditions": [
+          {
+            "field": "labiaAppearance",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "labia_appearance"
+        ]
+      },
+      {
+        "text": "薄嫩花瓣",
+        "conditions": [
+          {
+            "field": "labiaAppearance",
+            "op": "=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "labia_appearance"
+        ]
+      },
+      {
+        "text": "柔嫩皺摺",
+        "conditions": [
+          {
+            "field": "labiaAppearance",
+            "op": "=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "labia_appearance"
+        ]
+      },
+      {
+        "text": "飽滿肉唇",
+        "conditions": [
+          {
+            "field": "labiaAppearance",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "labia_appearance"
+        ]
+      },
+      {
+        "text": "處女膜",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": ">=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "肌膚",
+        "conditions": [],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "皮膚",
+        "conditions": [],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "神秘力量",
+        "conditions": [],
+        "targets": [
+          "mystic_force"
+        ]
+      },
+      {
+        "text": "無形的力量",
+        "conditions": [],
+        "targets": [
+          "mystic_force"
+        ]
+      },
+      {
+        "text": "晨光",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "晨曦",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "斜陽",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "餘暉",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "月色",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 5
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "夜燈",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 5
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "視線",
+        "conditions": [],
+        "targets": [
+          "observer_gaze"
+        ]
+      },
+      {
+        "text": "目光",
+        "conditions": [],
+        "targets": [
+          "observer_gaze"
+        ]
+      },
+      {
+        "text": "眼神",
+        "conditions": [],
+        "targets": [
+          "observer_gaze"
+        ]
+      },
+      {
+        "text": "手指",
+        "conditions": [],
+        "targets": [
+          "masturbation_insert"
+        ]
+      },
+      {
+        "text": "中指和無名指",
+        "conditions": [],
+        "targets": [
+          "masturbation_insert"
+        ]
+      },
+      {
+        "text": "未知的存在",
+        "conditions": [],
+        "targets": [
+          "mystic_force"
+        ]
+      },
+      {
+        "text": "無形的意識",
+        "conditions": [],
+        "targets": [
+          "mystic_force"
+        ]
+      },
+      {
+        "text": "倦意",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 5
+          }
+        ],
+        "targets": [
+          "sleep"
+        ]
+      },
+      {
+        "text": "睡意",
+        "conditions": [],
+        "targets": [
+          "sleep"
+        ]
+      },
+      {
+        "text": "餐點",
+        "conditions": [],
+        "targets": [
+          "meal"
+        ]
+      },
+      {
+        "text": "佳餚",
+        "conditions": [],
+        "targets": [
+          "meal"
+        ]
+      },
+      {
+        "text": "清水",
+        "conditions": [],
+        "targets": [
+          "wash"
+        ]
+      },
+      {
+        "text": "浴缸",
+        "conditions": [],
+        "targets": [
+          "wash"
+        ]
+      },
+      {
+        "text": "微風",
+        "conditions": [],
+        "targets": [
+          "outing"
+        ]
+      },
+      {
+        "text": "街景",
+        "conditions": [],
+        "targets": [
+          "outing"
+        ]
+      },
+      {
+        "text": "話題",
+        "conditions": [],
+        "targets": [
+          "social"
+        ]
+      },
+      {
+        "text": "近況",
+        "conditions": [],
+        "targets": [
+          "social"
+        ]
+      },
+      {
+        "text": "躁動",
+        "conditions": [],
+        "targets": [
+          "lewd"
+        ]
+      },
+      {
+        "text": "慾望",
+        "conditions": [],
+        "targets": [
+          "lewd"
+        ]
+      },
+      {
+        "text": "高潮",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "絕頂",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "頂峰",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "痙攣",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "白濁精液",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "濃精",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "熱精",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "白濁液體",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "嘴巴",
+        "conditions": [],
+        "targets": [
+          "mouth"
+        ]
+      },
+      {
+        "text": "蜜穴",
+        "conditions": [],
+        "targets": [
+          "vagina"
+        ]
+      },
+      {
+        "text": "陰唇",
+        "conditions": [],
+        "targets": [
+          "labia_appearance"
+        ]
+      },
+      {
+        "text": "幼穴",
+        "conditions": [
+          {
+            "field": "ageStage",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "vagina"
+        ]
+      },
+      {
+        "text": "故事",
+        "conditions": [],
+        "targets": [
+          "social"
+        ]
+      }
+    ],
+    "adjective": [
+      {
+        "text": "微涼",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "柔和",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "暖黃",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "昏黃",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "幽暗",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 5
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "朦朧",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 5
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "纖細",
+        "conditions": [
+          {
+            "field": "ageStage",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "field": "breastSize",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "abdomen",
+          "waist",
+          "thigh",
+          "foot",
+          "neck"
+        ]
+      },
+      {
+        "text": "堅挺",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": ">=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "chest",
+          "nipple"
+        ]
+      },
+      {
+        "text": "粉嫩",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "nipple",
+          "mouth"
+        ]
+      },
+      {
+        "text": "還在發育",
+        "conditions": [
+          {
+            "field": "ageStage",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "chest",
+          "vagina"
+        ]
+      },
+      {
+        "text": "稚嫩",
+        "conditions": [
+          {
+            "field": "ageStage",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "mouth",
+          "nipple",
+          "vagina"
+        ]
+      },
+      {
+        "text": "十分緊緻",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": ">=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "vagina"
+        ]
+      },
+      {
+        "text": "完全乾燥",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "泛著水光",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "濕滑流出蜜液",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "已被貫穿",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "完全消失沒有",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "早已不復存在",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "撕裂",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "出現明顯裂痕",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "殘破不堪",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "撐薄",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "被異物撐開過",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "孔隙擴大",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "薄嫩",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "微微泛白",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "邊緣蹭白",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "尚未開發",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "未經人事般完整",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "完好無損",
+        "conditions": [
+          {
+            "field": "hymenStage",
+            "op": "=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "hymen"
+        ]
+      },
+      {
+        "text": "柔順",
+        "conditions": [],
+        "targets": [
+          "hair"
+        ]
+      },
+      {
+        "text": "略顯凌亂",
+        "conditions": [],
+        "targets": [
+          "hair"
+        ]
+      },
+      {
+        "text": "帶有光澤",
+        "conditions": [],
+        "targets": [
+          "hair"
+        ]
+      },
+      {
+        "text": "蓬鬆柔軟",
+        "conditions": [],
+        "targets": [
+          "hair"
+        ]
+      },
+      {
+        "text": "圓潤飽滿",
+        "conditions": [],
+        "targets": [
+          "hips"
+        ]
+      },
+      {
+        "text": "緊實勻稱",
+        "conditions": [],
+        "targets": [
+          "hips",
+          "thigh",
+          "waist"
+        ]
+      },
+      {
+        "text": "柔嫩微翹",
+        "conditions": [],
+        "targets": [
+          "hips"
+        ]
+      },
+      {
+        "text": "線條柔和",
+        "conditions": [],
+        "targets": [
+          "hips",
+          "waist",
+          "neck",
+          "thigh"
+        ]
+      },
+      {
+        "text": "微微充血",
+        "conditions": [],
+        "targets": [
+          "penis"
+        ]
+      },
+      {
+        "text": "輪廓分明",
+        "conditions": [],
+        "targets": [
+          "penis"
+        ]
+      },
+      {
+        "text": "青筋微現",
+        "conditions": [],
+        "targets": [
+          "penis"
+        ]
+      },
+      {
+        "text": "溫熱緊繃",
+        "conditions": [],
+        "targets": [
+          "penis"
+        ]
+      },
+      {
+        "text": "緊緻微閉",
+        "conditions": [],
+        "targets": [
+          "anus"
+        ]
+      },
+      {
+        "text": "水潤",
+        "conditions": [],
+        "targets": [
+          "mouth",
+          "nipple"
+        ]
+      },
+      {
+        "text": "褶皺細密",
+        "conditions": [
+          {
+            "field": "ageStage",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "anus"
+        ]
+      },
+      {
+        "text": "略顯緊繃",
+        "conditions": [],
+        "targets": [
+          "anus"
+        ]
+      },
+      {
+        "text": "嬌小纖細",
+        "conditions": [
+          {
+            "field": "bodyShapeZone",
+            "op": "=",
+            "value": "short_slim"
+          }
+        ],
+        "targets": [
+          "body_shape"
+        ]
+      },
+      {
+        "text": "嬌小勻稱",
+        "conditions": [
+          {
+            "field": "bodyShapeZone",
+            "op": "=",
+            "value": "short_balanced"
+          }
+        ],
+        "targets": [
+          "body_shape"
+        ]
+      },
+      {
+        "text": "嬌小豐腴",
+        "conditions": [
+          {
+            "field": "bodyShapeZone",
+            "op": "=",
+            "value": "short_plump"
+          }
+        ],
+        "targets": [
+          "body_shape"
+        ]
+      },
+      {
+        "text": "纖細輕盈",
+        "conditions": [
+          {
+            "field": "bodyShapeZone",
+            "op": "=",
+            "value": "medium_slim"
+          }
+        ],
+        "targets": [
+          "body_shape"
+        ]
+      },
+      {
+        "text": "穠纖合度",
+        "conditions": [
+          {
+            "field": "bodyShapeZone",
+            "op": "=",
+            "value": "medium_balanced"
+          }
+        ],
+        "targets": [
+          "body_shape"
+        ]
+      },
+      {
+        "text": "豐潤肉感",
+        "conditions": [
+          {
+            "field": "bodyShapeZone",
+            "op": "=",
+            "value": "medium_plump"
+          }
+        ],
+        "targets": [
+          "body_shape"
+        ]
+      },
+      {
+        "text": "高䠷修長",
+        "conditions": [
+          {
+            "field": "bodyShapeZone",
+            "op": "=",
+            "value": "tall_slim"
+          }
+        ],
+        "targets": [
+          "body_shape"
+        ]
+      },
+      {
+        "text": "高䠷勻稱",
+        "conditions": [
+          {
+            "field": "bodyShapeZone",
+            "op": "=",
+            "value": "tall_balanced"
+          }
+        ],
+        "targets": [
+          "body_shape"
+        ]
+      },
+      {
+        "text": "高䠷豐腴",
+        "conditions": [
+          {
+            "field": "bodyShapeZone",
+            "op": "=",
+            "value": "tall_plump"
+          }
+        ],
+        "targets": [
+          "body_shape"
+        ]
+      },
+      {
+        "text": "白皙",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "雪白",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "透白",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "粉潤",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "粉裡透紅",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "細嫩",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "古銅色",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "小麥色",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "色澤健康",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "黝黑",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "亮黑",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "深邃黝黑",
+        "conditions": [
+          {
+            "field": "skinTone",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "skin"
+        ]
+      },
+      {
+        "text": "滾燙濃稠",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "炙熱大量",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "濃白腥熱",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "黏膩溫熱",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "緊澀乾燥",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "乾澀緊閉",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "尚未濕潤",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "微微濕潤",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "滲出薄液",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "略帶黏滑",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "水液潺潺",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "滑膩濡濕",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "蜜汁氾濫",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "泥濘不堪",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "股間滴水",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "愛液噴濺",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "汁水四溢",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "不斷冒出白沫",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "vagina_state"
+        ]
+      },
+      {
+        "text": "平坦",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "幾乎沒有起伏",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "纖薄平緩",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "小巧微翹",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": "=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "一手可掌握",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": "=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "形狀勻稱",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": "=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "適中挺翹",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": "=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "渾圓柔嫩",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": ">=",
+            "value": 2
+          },
+          {
+            "field": "breastSize",
+            "op": "<=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "沉甸豐滿",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": ">=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "飽滿高聳",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": ">=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "碩大驚人",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": "=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "拔山倒樹而來",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": "=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "驚濤駭浪",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": "=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "凹陷內縮",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": -1
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "微微陷沒",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": -1
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "羞澀內陷",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": -1
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "小巧淡粉",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "嫩紅小巧",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": 0
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "飽滿紅潤",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "嬌豔充血",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "敏感硬挺",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": ">=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "尖翹敏銳",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": ">=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "深色肥大",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "腫脹發黑",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "粗大挺立",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "深藏乳暈內",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": -1
+          },
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "被強行扯出",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": -1
+          },
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "微微探頭充血",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": -1
+          },
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "從凹陷處挺立",
+        "conditions": [
+          {
+            "field": "nippleAppearance",
+            "op": "=",
+            "value": -1
+          },
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "nipple"
+        ]
+      },
+      {
+        "text": "仍顯青澀",
+        "conditions": [
+          {
+            "field": "ageStage",
+            "op": ">=",
+            "value": 2
+          },
+          {
+            "field": "breastSize",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "與年齡產生反差",
+        "conditions": [
+          {
+            "field": "ageStage",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "field": "breastSize",
+            "op": ">=",
+            "value": 3
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "汗濕發燙",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "劇烈彈跳",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "緊實微顫",
+        "conditions": [
+          {
+            "field": "breastSize",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "chest"
+        ]
+      },
+      {
+        "text": "誘人",
+        "conditions": [],
+        "targets": [
+          "neck",
+          "mouth",
+          "chest",
+          "waist",
+          "hips",
+          "vagina",
+          "anus",
+          "thigh",
+          "foot",
+          "hymen"
+        ]
+      },
+      {
+        "text": "粉嫩",
+        "conditions": [
+          {
+            "field": "ageStage",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "vagina"
+        ]
+      },
+      {
+        "text": "肉色包覆",
+        "conditions": [
+          {
+            "field": "ageStage",
+            "op": ">=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "vagina"
+        ]
+      }
+    ],
+    "verb": [
+      {
+        "text": "映照",
+        "conditions": [],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "照耀",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "輕拂",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "斜照",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "烘托",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "暈染",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 5
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "籠罩",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": ">=",
+            "value": 5
+          }
+        ],
+        "targets": [
+          "env_light"
+        ]
+      },
+      {
+        "text": "垂落",
+        "conditions": [],
+        "targets": [
+          "hair"
+        ]
+      },
+      {
+        "text": "畫圈",
+        "conditions": [],
+        "targets": [
+          "observe_action",
+          "masturbation_rub",
+          "oral_action"
+        ]
+      },
+      {
+        "text": "抽送",
+        "conditions": [],
+        "targets": [
+          "masturbation_insert",
+          "insert_action"
+        ]
+      },
+      {
+        "text": "含吮",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "oral_action"
+        ]
+      },
+      {
+        "text": "吞吐",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 5
+          }
+        ],
+        "targets": [
+          "oral_action"
+        ]
+      },
+      {
+        "text": "猛吞",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 6
+          }
+        ],
+        "targets": [
+          "oral_action"
+        ]
+      },
+      {
+        "text": "任由",
+        "conditions": [
+          {
+            "field": "awareness",
+            "op": "<=",
+            "value": 30
+          }
+        ],
+        "targets": [
+          "intervene_response"
+        ]
+      },
+      {
+        "text": "順從任由",
+        "conditions": [
+          {
+            "field": "awareness",
+            "op": ">=",
+            "value": 50
+          },
+          {
+            "field": "acceptance",
+            "op": ">=",
+            "value": 30
+          }
+        ],
+        "targets": [
+          "intervene_response"
+        ]
+      },
+      {
+        "text": "阻止",
+        "conditions": [
+          {
+            "field": "awareness",
+            "op": ">=",
+            "value": 50
+          },
+          {
+            "field": "acceptance",
+            "op": "<=",
+            "value": -30
+          }
+        ],
+        "targets": [
+          "intervene_response"
+        ]
+      },
+      {
+        "text": "無力阻止",
+        "conditions": [
+          {
+            "field": "awareness",
+            "op": ">=",
+            "value": 50
+          },
+          {
+            "field": "acceptance",
+            "op": "<=",
+            "value": -30
+          }
+        ],
+        "targets": [
+          "intervene_response"
+        ]
+      },
+      {
+        "text": "躺",
+        "conditions": [],
+        "targets": [
+          "hotspot_flat"
+        ]
+      },
+      {
+        "text": "趴",
+        "conditions": [],
+        "targets": [
+          "hotspot_flat"
+        ]
+      },
+      {
+        "text": "窩",
+        "conditions": [],
+        "targets": [
+          "hotspot_flat"
+        ]
+      },
+      {
+        "text": "側躺",
+        "conditions": [],
+        "targets": [
+          "hotspot_flat"
+        ]
+      },
+      {
+        "text": "站",
+        "conditions": [],
+        "targets": [
+          "hotspot_upright"
+        ]
+      },
+      {
+        "text": "靠",
+        "conditions": [],
+        "targets": [
+          "hotspot_upright"
+        ]
+      },
+      {
+        "text": "倚",
+        "conditions": [],
+        "targets": [
+          "hotspot_upright"
+        ]
+      },
+      {
+        "text": "駐足",
+        "conditions": [],
+        "targets": [
+          "hotspot_upright"
+        ]
+      },
+      {
+        "text": "坐",
+        "conditions": [],
+        "targets": [
+          "hotspot_load"
+        ]
+      },
+      {
+        "text": "靠",
+        "conditions": [],
+        "targets": [
+          "hotspot_load"
+        ]
+      },
+      {
+        "text": "倚",
+        "conditions": [],
+        "targets": [
+          "hotspot_load"
+        ]
+      },
+      {
+        "text": "撐",
+        "conditions": [],
+        "targets": [
+          "hotspot_load"
+        ]
+      },
+      {
+        "text": "休息",
+        "conditions": [],
+        "targets": [
+          "sleep"
+        ]
+      },
+      {
+        "text": "品嚐",
+        "conditions": [],
+        "targets": [
+          "meal"
+        ]
+      },
+      {
+        "text": "沖洗",
+        "conditions": [],
+        "targets": [
+          "wash"
+        ]
+      },
+      {
+        "text": "漫步",
+        "conditions": [],
+        "targets": [
+          "outing"
+        ]
+      },
+      {
+        "text": "交談",
+        "conditions": [],
+        "targets": [
+          "social"
+        ]
+      },
+      {
+        "text": "愛撫",
+        "conditions": [],
+        "targets": [
+          "lewd"
+        ]
+      },
+      {
+        "text": "沿著前襟逐顆扣上",
+        "conditions": [],
+        "targets": [
+          "style_button_front_wear"
+        ]
+      },
+      {
+        "text": "沿著前襟逐顆解開",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "style_button_front_strip"
+        ]
+      },
+      {
+        "text": "順著排扣接連鬆開",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 6
+          }
+        ],
+        "targets": [
+          "style_button_front_strip"
+        ]
+      },
+      {
+        "text": "抓緊排扣扯開",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "style_button_front_strip"
+        ]
+      },
+      {
+        "text": "交叉綁帶打結繫好",
+        "conditions": [],
+        "targets": [
+          "style_ribbon_tie_wear"
+        ]
+      },
+      {
+        "text": "牽住綁帶尾端抽開",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "style_ribbon_tie_strip"
+        ]
+      },
+      {
+        "text": "順著綁帶兩端拉開",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 6
+          }
+        ],
+        "targets": [
+          "style_ribbon_tie_strip"
+        ]
+      },
+      {
+        "text": "抓著緞帶繩結扯散",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "style_ribbon_tie_strip"
+        ]
+      },
+      {
+        "text": "由領口穿過肩頸套上",
+        "conditions": [],
+        "targets": [
+          "style_pullover_wear"
+        ]
+      },
+      {
+        "text": "捏著下襬邊緣撩起",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "style_pullover_strip"
+        ]
+      },
+      {
+        "text": "捉住衣襬向上掀起",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 6
+          }
+        ],
+        "targets": [
+          "style_pullover_strip"
+        ]
+      },
+      {
+        "text": "抓緊領口與肩緣扯下",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "style_pullover_strip"
+        ]
+      },
+      {
+        "text": "順著腿部提至腰際拉上",
+        "conditions": [],
+        "targets": [
+          "style_elastic_waist_wear"
+        ]
+      },
+      {
+        "text": "沿著鬆緊邊緣推褪",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "style_elastic_waist_strip"
+        ]
+      },
+      {
+        "text": "勾住兩側鬆緊帶褪下",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 6
+          }
+        ],
+        "targets": [
+          "style_elastic_waist_strip"
+        ]
+      },
+      {
+        "text": "雙手揪住腰緣拽落",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "style_elastic_waist_strip"
+        ]
+      },
+      {
+        "text": "捏住拉鍊頭順勢拉上",
+        "conditions": [],
+        "targets": [
+          "style_zipper_wear"
+        ]
+      },
+      {
+        "text": "指尖扣住拉鍊頭撥降",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "style_zipper_strip"
+        ]
+      },
+      {
+        "text": "拉開拉鍊後順勢卸下",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 6
+          }
+        ],
+        "targets": [
+          "style_zipper_strip"
+        ]
+      },
+      {
+        "text": "扯住拉鍊頭拽脫",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "style_zipper_strip"
+        ]
+      },
+      {
+        "text": "伸手至背後對準扣上",
+        "conditions": [],
+        "targets": [
+          "style_back_clasp_wear"
+        ]
+      },
+      {
+        "text": "繞到背後摸索搭扣探解",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "style_back_clasp_strip"
+        ]
+      },
+      {
+        "text": "從背後鬆開搭扣卸下",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 6
+          }
+        ],
+        "targets": [
+          "style_back_clasp_strip"
+        ]
+      },
+      {
+        "text": "扣住背後搭扣掰開",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "style_back_clasp_strip"
+        ]
+      },
+      {
+        "text": "對準胸前搭扣扣好",
+        "conditions": [],
+        "targets": [
+          "style_front_clasp_wear"
+        ]
+      },
+      {
+        "text": "指尖撥弄胸前搭扣挑鬆",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 2
+          }
+        ],
+        "targets": [
+          "style_front_clasp_strip"
+        ]
+      },
+      {
+        "text": "撥開胸前扣環脫開",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 3
+          },
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 6
+          }
+        ],
+        "targets": [
+          "style_front_clasp_strip"
+        ]
+      },
+      {
+        "text": "揪住前扣扳開",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "style_front_clasp_strip"
+        ]
+      },
+      {
+        "text": "夾住",
+        "conditions": [],
+        "targets": [
+          "paizuri_action"
+        ]
+      },
+      {
+        "text": "推擠",
+        "conditions": [],
+        "targets": [
+          "paizuri_action"
+        ]
+      },
+      {
+        "text": "包覆磨蹭",
+        "conditions": [],
+        "targets": [
+          "paizuri_action"
+        ]
+      },
+      {
+        "text": "擠壓抽送",
+        "conditions": [],
+        "targets": [
+          "paizuri_action"
+        ]
+      },
+      {
+        "text": "夾緊磨蹭",
+        "conditions": [],
+        "targets": [
+          "intercrural_action"
+        ]
+      },
+      {
+        "text": "滑動抽送",
+        "conditions": [],
+        "targets": [
+          "intercrural_action"
+        ]
+      },
+      {
+        "text": "貼合摩擦",
+        "conditions": [],
+        "targets": [
+          "intercrural_action"
+        ]
+      },
+      {
+        "text": "前後磨擦",
+        "conditions": [],
+        "targets": [
+          "intercrural_action"
+        ]
+      },
+      {
+        "text": "痙攣",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "絞緊收縮",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "失控潮吹",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "陣陣抽搐",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "噴射灌滿",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "脈動射入",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "噴灑沾染",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "輕撫",
+        "conditions": [],
+        "targets": [
+          "masturbation_rub"
+        ]
+      },
+      {
+        "text": "搓揉",
+        "conditions": [],
+        "targets": [
+          "masturbation_rub"
+        ]
+      },
+      {
+        "text": "揉捏",
+        "conditions": [],
+        "targets": [
+          "masturbation_rub"
+        ]
+      },
+      {
+        "text": "來回愛撫",
+        "conditions": [],
+        "targets": [
+          "masturbation_rub"
+        ]
+      },
+      {
+        "text": "打轉挑逗",
+        "conditions": [],
+        "targets": [
+          "masturbation_rub"
+        ]
+      },
+      {
+        "text": "緩緩推進",
+        "conditions": [],
+        "targets": [
+          "masturbation_insert",
+          "insert_action"
+        ]
+      },
+      {
+        "text": "規律抽插",
+        "conditions": [],
+        "targets": [
+          "masturbation_insert",
+          "insert_action"
+        ]
+      },
+      {
+        "text": "前後頂弄",
+        "conditions": [],
+        "targets": [
+          "masturbation_insert",
+          "insert_action"
+        ]
+      },
+      {
+        "text": "重重貫穿",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "insert_action"
+        ]
+      },
+      {
+        "text": "猛烈撞擊",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "insert_action"
+        ]
+      },
+      {
+        "text": "舔舐",
+        "conditions": [],
+        "targets": [
+          "oral_action"
+        ]
+      },
+      {
+        "text": "吸吮",
+        "conditions": [],
+        "targets": [
+          "oral_action"
+        ]
+      },
+      {
+        "text": "含弄",
+        "conditions": [],
+        "targets": [
+          "oral_action"
+        ]
+      },
+      {
+        "text": "撫弄",
+        "conditions": [],
+        "targets": [
+          "lewd"
+        ]
+      },
+      {
+        "text": "揉弄",
+        "conditions": [],
+        "targets": [
+          "lewd"
+        ]
+      },
+      {
+        "text": "挑逗",
+        "conditions": [],
+        "targets": [
+          "lewd"
+        ]
+      },
+      {
+        "text": "搓弄",
+        "conditions": [],
+        "targets": [
+          "lewd"
+        ]
+      },
+      {
+        "text": "歇息",
+        "conditions": [
+          {
+            "field": "phase",
+            "op": "<=",
+            "value": 5
+          }
+        ],
+        "targets": [
+          "sleep"
+        ]
+      },
+      {
+        "text": "入睡",
+        "conditions": [],
+        "targets": [
+          "sleep"
+        ]
+      },
+      {
+        "text": "享用",
+        "conditions": [],
+        "targets": [
+          "meal"
+        ]
+      },
+      {
+        "text": "細嚼",
+        "conditions": [],
+        "targets": [
+          "meal"
+        ]
+      },
+      {
+        "text": "吃著",
+        "conditions": [],
+        "targets": [
+          "meal"
+        ]
+      },
+      {
+        "text": "擦洗",
+        "conditions": [],
+        "targets": [
+          "wash"
+        ]
+      },
+      {
+        "text": "洗淨",
+        "conditions": [],
+        "targets": [
+          "wash"
+        ]
+      },
+      {
+        "text": "淋浴",
+        "conditions": [],
+        "targets": [
+          "wash"
+        ]
+      },
+      {
+        "text": "散步",
+        "conditions": [],
+        "targets": [
+          "outing"
+        ]
+      },
+      {
+        "text": "遊逛",
+        "conditions": [],
+        "targets": [
+          "outing"
+        ]
+      },
+      {
+        "text": "透氣",
+        "conditions": [],
+        "targets": [
+          "outing"
+        ]
+      },
+      {
+        "text": "閑聊",
+        "conditions": [],
+        "targets": [
+          "social"
+        ]
+      },
+      {
+        "text": "說",
+        "conditions": [],
+        "targets": [
+          "social"
+        ]
+      },
+      {
+        "text": "強勢注入",
+        "conditions": [],
+        "targets": [
+          "cum_liquid"
+        ]
+      },
+      {
+        "text": "披散",
+        "conditions": [],
+        "targets": [
+          "hair"
+        ]
+      },
+      {
+        "text": "試圖壓抑著",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "壓抑不住",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "委屈地順從了",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "勉強按捺著",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "無法抵擋",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "誠實地回應著",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "以為能忍住",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "不再壓抑",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "無情地釋放",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      }
+    ],
+    "adverb": [
+      {
+        "text": "噗哧噗哧",
+        "conditions": [
+          {
+            "field": "vaginaState",
+            "op": ">=",
+            "value": 1
+          }
+        ],
+        "targets": [
+          "masturbation_insert",
+          "insert_action"
+        ]
+      },
+      {
+        "text": "急促",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 6
+          }
+        ],
+        "targets": [
+          "insert_action",
+          "oral_action",
+          "masturbation_rub"
+        ]
+      },
+      {
+        "text": "噎嗚",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "oral_action"
+        ]
+      },
+      {
+        "text": "發著乾嘔聲",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "oral_action"
+        ]
+      },
+      {
+        "text": "滿頭問號",
+        "conditions": [
+          {
+            "field": "awareness",
+            "op": "<=",
+            "value": 30
+          }
+        ],
+        "targets": [
+          "intervene_attitude"
+        ]
+      },
+      {
+        "text": "極度反感",
+        "conditions": [
+          {
+            "field": "awareness",
+            "op": ">=",
+            "value": 50
+          },
+          {
+            "field": "acceptance",
+            "op": "<=",
+            "value": -50
+          }
+        ],
+        "targets": [
+          "intervene_attitude"
+        ]
+      },
+      {
+        "text": "習以為常",
+        "conditions": [
+          {
+            "field": "awareness",
+            "op": ">=",
+            "value": 50
+          },
+          {
+            "field": "acceptance",
+            "op": ">=",
+            "value": 30
+          }
+        ],
+        "targets": [
+          "intervene_attitude"
+        ]
+      },
+      {
+        "text": "咬牙忍耐",
+        "conditions": [
+          {
+            "field": "awareness",
+            "op": ">=",
+            "value": 50
+          },
+          {
+            "field": "acceptance",
+            "op": "<=",
+            "value": -30
+          }
+        ],
+        "targets": [
+          "intervene_attitude"
+        ]
+      },
+      {
+        "text": "滑膩",
+        "conditions": [],
+        "targets": [
+          "paizuri_action"
+        ]
+      },
+      {
+        "text": "緊密",
+        "conditions": [],
+        "targets": [
+          "paizuri_action"
+        ]
+      },
+      {
+        "text": "柔軟包覆",
+        "conditions": [],
+        "targets": [
+          "paizuri_action"
+        ]
+      },
+      {
+        "text": "緊實擠壓",
+        "conditions": [],
+        "targets": [
+          "paizuri_action"
+        ]
+      },
+      {
+        "text": "貼著腿根",
+        "conditions": [],
+        "targets": [
+          "intercrural_action"
+        ]
+      },
+      {
+        "text": "擦過陰唇",
+        "conditions": [],
+        "targets": [
+          "intercrural_action"
+        ]
+      },
+      {
+        "text": "滑膩緊貼",
+        "conditions": [],
+        "targets": [
+          "intercrural_action"
+        ]
+      },
+      {
+        "text": "急促滑動",
+        "conditions": [],
+        "targets": [
+          "intercrural_action"
+        ]
+      },
+      {
+        "text": "渾身顫抖",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "猛然弓腰",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "失神嬌喘",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "腿軟顫慄",
+        "conditions": [],
+        "targets": [
+          "climax_state"
+        ]
+      },
+      {
+        "text": "輕柔",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "masturbation_rub",
+          "masturbation_insert"
+        ]
+      },
+      {
+        "text": "緩慢",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "masturbation_rub",
+          "masturbation_insert"
+        ]
+      },
+      {
+        "text": "細膩",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": "<=",
+            "value": 4
+          }
+        ],
+        "targets": [
+          "masturbation_rub",
+          "masturbation_insert"
+        ]
+      },
+      {
+        "text": "用力",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "masturbation_rub",
+          "masturbation_insert",
+          "insert_action"
+        ]
+      },
+      {
+        "text": "激烈",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "masturbation_rub",
+          "masturbation_insert",
+          "insert_action"
+        ]
+      },
+      {
+        "text": "沉醉",
+        "conditions": [
+          {
+            "field": "sourceForce",
+            "op": ">=",
+            "value": 7
+          }
+        ],
+        "targets": [
+          "masturbation_rub",
+          "masturbation_insert",
+          "insert_action"
+        ]
+      },
+      {
+        "text": "濕滑",
+        "conditions": [],
+        "targets": [
+          "masturbation_insert",
+          "insert_action"
+        ]
+      },
+      {
+        "text": "粘膩",
+        "conditions": [],
+        "targets": [
+          "masturbation_insert",
+          "insert_action"
+        ]
+      },
+      {
+        "text": "濕熱",
+        "conditions": [],
+        "targets": [
+          "oral_action"
+        ]
+      },
+      {
+        "text": "黏膩",
+        "conditions": [],
+        "targets": [
+          "oral_action"
+        ]
+      },
+      {
+        "text": "柔滑",
+        "conditions": [],
+        "targets": [
+          "oral_action"
+        ]
+      },
+      {
+        "text": "有點放不開",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "小心翼翼",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "安安靜靜",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "輕手輕腳",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "有點不好意思",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "帶點害羞",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "裝作沒事",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "不太表露情緒",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "神色平靜",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "像平常一樣",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "神情放鬆",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "帶著淺笑",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "故意板著臉",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "面無表情",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "一派輕鬆",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "毫不在意",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "大方",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "爽快",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_emotion"
+        ]
+      },
+      {
+        "text": "強忍著羞意",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "咬著下唇",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "臉頰泛紅",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "呼吸微亂",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "羞怯卻誠實",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "眼神迷濛",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "weak"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "抿唇強忍",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "別過視線",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "微微喘息",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "半推半就",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "順從感官",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "毫不避諱",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "mid"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "不甘卻強忍",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "強裝鎮定",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "hide"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "毫不掩飾",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "呼吸急促",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "neutral"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "大膽而放縱",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      },
+      {
+        "text": "肆無忌憚",
+        "conditions": [
+          {
+            "field": "personalityZoneX",
+            "op": "=",
+            "value": "strong"
+          },
+          {
+            "field": "personalityZoneY",
+            "op": "=",
+            "value": "frank"
+          }
+        ],
+        "targets": [
+          "personality_exposed"
+        ]
+      }
+    ]
+  }
+}

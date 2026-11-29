@@ -1,0 +1,92 @@
+{
+  "id": "scene_room_elena",
+  "name": {
+    "zh-TW": "一樓側翼・艾蓮娜女僕房",
+    "ja-JP": "一階別棟・エレナのメイド室",
+    "en-US": "1F Wing - Elena's Maid Room"
+  },
+  "description": {
+    "zh-TW": "緊鄰管家室的潔淨單人房，一塵不染的床鋪與整齊排列的紅茶罐流露出女僕的細心。",
+    "ja-JP": "清潔感あふれるエレナ専用のシングルルーム。",
+    "en-US": "A spotless single room where the maid keeps her tea tins and journals neatly arranged."
+  },
+  "ambientColor": "#b8b4c9",
+  "maxCharacters": 1,
+  "connectedScenes": [
+    "scene_hall",
+    "scene_storage"
+  ],
+  "characterWhitelist": [
+    {
+      "charId": "char_elena",
+      "phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hs_elena_bed",
+      "name": {
+        "zh-TW": "整潔單人木床",
+        "ja-JP": "シングルベッド",
+        "en-US": "Neat Single Bed"
+      },
+      "x": 38,
+      "y": 62,
+      "observeText": {
+        "zh-TW": "摺出標準稜角的棉被與素雅棉質枕套。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "intimate",
+        "costume"
+      ],
+      "targetTypes": [
+        "hotspot_flat",
+        "sleep",
+        "lewd"
+      ],
+      "eventLevels": {
+        "sleep": 4,
+        "lewd": 3
+      }
+    },
+    {
+      "id": "hs_elena_desk",
+      "name": {
+        "zh-TW": "紅茶與管家筆記桌",
+        "ja-JP": "執事デスク",
+        "en-US": "Tea & Ledger Desk"
+      },
+      "x": 74,
+      "y": 54,
+      "observeText": {
+        "zh-TW": "放著宅邸帳簿、烘焙食譜與精選伯爵茶罐。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "drink",
+        "aroma"
+      ],
+      "targetTypes": [
+        "hotspot_load",
+        "meal",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "meal": 1,
+        "social": 1,
+        "lewd": 2
+      }
+    }
+  ]
+}

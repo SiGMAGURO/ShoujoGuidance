@@ -1,0 +1,11 @@
+{
+  "name": "swh01-dev",
+  "displayName": "SWH01 Dev Kit",
+  "version": "0.1.0",
+  "description": "SWH01 project automation: auto-check hooks on code/data edits and softbody-svg-lab shader/skinning debugging workflow.",
+  "suggestedPrompts": [
+    "啟動本地伺服器並用 Chrome DevTools 檢查 softbody-svg-lab 渲染狀態",
+    "調整 skinning_rig.js 骨骼權重與彈簧阻尼參數",
+    "執行 ./tools/npmw.sh run check:all 驗證資料與測試"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "scene_room_rika",
+  "name": {
+    "zh-TW": "二樓・梨香寢室",
+    "ja-JP": "二階・梨香の寝室",
+    "en-US": "2F - Rika's Bedroom"
+  },
+  "description": {
+    "zh-TW": "色彩明快活潑的少女房間，擺滿時尚雜誌、遊戲主機與香氛蠟燭。",
+    "ja-JP": "明るく華やかな梨香の部屋。ファッション誌やゲーム機が並ぶ。",
+    "en-US": "A lively room filled with fashion magazines, game consoles, and scented candles."
+  },
+  "ambientColor": "#d9a4b0",
+  "maxCharacters": 2,
+  "connectedScenes": [
+    "scene_hall",
+    "scene_bathroom"
+  ],
+  "characterWhitelist": [
+    {
+      "charId": "char_rika",
+      "phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "charId": "char_rigetsu",
+      "phases": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "charId": "char_elena",
+      "phases": [
+        2,
+        3
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hs_rika_bed",
+      "name": {
+        "zh-TW": "蓬鬆軟枕大床",
+        "ja-JP": "ふわふわベッド",
+        "en-US": "Plush Bed"
+      },
+      "x": 46,
+      "y": 62,
+      "observeText": {
+        "zh-TW": "抱枕散落的大床，梨香常窩在被窩裡玩掌機或偷笑。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "intimate",
+        "toy"
+      ],
+      "targetTypes": [
+        "hotspot_flat",
+        "hotspot_load",
+        "sleep",
+        "lewd"
+      ],
+      "eventLevels": {
+        "sleep": 4,
+        "lewd": 4
+      }
+    },
+    {
+      "id": "hs_rika_tv",
+      "name": {
+        "zh-TW": "壁掛液晶螢幕角",
+        "ja-JP": "大型モニター",
+        "en-US": "Media & Gaming Corner"
+      },
+      "x": 80,
+      "y": 42,
+      "observeText": {
+        "zh-TW": "接上最新款電視遊樂器與影音播放器的高畫質螢幕。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "lens"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "social": 2,
+        "lewd": 2
+      }
+    },
+    {
+      "id": "hs_rika_vanity",
+      "name": {
+        "zh-TW": "琉璃化妝梳妝台",
+        "ja-JP": "ドレッサー",
+        "en-US": "Vanity Mirror"
+      },
+      "x": 18,
+      "y": 50,
+      "observeText": {
+        "zh-TW": "陳列著各色唇釉、香水與新買的飾品小物。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "aroma",
+        "costume"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "hotspot_load",
+        "wash",
+        "lewd"
+      ],
+      "eventLevels": {
+        "wash": 2,
+        "lewd": 2
+      }
+    }
+  ]
+}

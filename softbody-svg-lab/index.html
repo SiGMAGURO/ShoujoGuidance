@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Softbody SVG Lab — 日系賽璐珞軟組織物理實驗室</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px;
+      background: #17131c;
+      color: #f4ece1;
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .lab-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .lab-layout { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: #211b28;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      color: #dacab8;
+    }
+    .ctrl input[type="range"], .ctrl input[type="color"] {
+      width: 100%;
+      cursor: pointer;
+    }
+    .hint-box {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #b7a6bc;
+      background: rgba(0,0,0,0.22);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .stage-card {
+      background: #26202e;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stage-card h2 {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #f0dfcc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .svg-host {
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      background: radial-gradient(circle at 50% 42%, #352b40 0%, #1c1623 100%);
+      border-radius: 10px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+    .interactive-part {
+      cursor: grab;
+    }
+    .interactive-part:active {
+      cursor: grabbing;
+    }
+    .btn {
+      background: #3b2f47;
+      color: #f5ecdf;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #8c3f63;
+      border-color: #f39ebc;
+    }
+  </style>
+</head>
+<body>
+  <div class="lab-header">
+    <div class="lab-title">Softbody SVG Lab — 日系賽璐珞軟組織物理實驗室 (Pose-Animator 蒙皮版)</div>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <button id="btn-toy-mode" class="btn">互動：手指撥弄 (切換道具插入)</button>
+      <button id="btn-somatic-audio" class="btn" style="background:#3e5b4f;">體感音效：開</button>
+      <label style="font-size:0.82rem;display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input id="chk-debug-rig" type="checkbox" /> 顯示肌肉骨骼節點 (上半身 Debug Rig)
+      </label>
+      <button id="btn-reset-rig" class="btn">重置姿態與彈性</button>
+    </div>
+  </div>
+
+  <div class="lab-layout">
+    <aside class="panel">
+      <div class="ctrl">
+        <label><span>基礎膚色 (baseSkinColor)</span><span id="val-skin">#FFE8DF</span></label>
+        <input id="ctrl-skin" type="color" value="#FFE8DF" />
+      </div>
+      <div class="ctrl">
+        <label><span>興奮／充血度 (excitementLevel)</span><span id="val-exc">0.25</span></label>
+        <input id="ctrl-exc" type="range" min="0" max="1" step="0.01" value="0.25" />
+      </div>
+      <div class="ctrl">
+        <label><span>大腿外展角度 (0° ~ 42°)</span><span id="val-thigh">0°</span></label>
+        <input id="ctrl-thigh" type="range" min="0" max="42" step="0.5" value="0" />
+      </div>
+      <div class="ctrl">
+        <label><span>中心開口擴張 (progress 0.0 ~ 1.0)</span><span id="val-progress">0.00</span></label>
+        <input id="ctrl-progress" type="range" min="0" max="1" step="0.01" value="0" />
+      </div>
+      <div class="ctrl">
+        <label><span>陰唇外觀 (labiaAppearance 0 ~ 3)</span><span id="val-labia">1.00</span></label>
+        <input id="ctrl-labia" type="range" min="0" max="3" step="0.05" value="1" />
+      </div>
+      <div class="ctrl">
+        <label><span>小穴濕潤狀態 (vaginaState 0 ~ 4)</span><span id="val-vagina-state">1.00</span></label>
+        <input id="ctrl-vagina-state" type="range" min="0" max="4" step="0.05" value="1" />
+      </div>
+      <div class="ctrl">
+        <label><span>道具尺寸 (rodSize 1 ~ 5)</span><span id="val-rod-size">3.0</span></label>
+        <input id="ctrl-rod-size" type="range" min="1" max="5" step="0.5" value="3" />
+      </div>
+      <div class="hint-box">
+        <strong>直接互動測試：</strong><br/>
+        • 拖曳 <b>雙峰</b>：軟組織推擠凹陷、體積守恆外鼓與阻尼回彈。<br/>
+        • 拖曳 <b>頂端突起 (乳頭)</b>：基底固定、頂端牽引（上限 35px）與 Q 彈震盪。<br/>
+        • 拖曳 <b>左右大腿</b>：向外撥開並觸發外層 45% / 內唇 20% 牽連。<br/>
+        • 按住揉動 <b>頂端敏感點</b>：局部位移並提升紅暈與水光亮度。
+      </div>
+      <div id="telemetry-log" style="margin-top:10px;font-size:0.75rem;color:#c9b8ce;"></div>
+    </aside>
+
+    <main class="canvas-grid">
+      <section class="stage-card">
+        <h2><span>上半身軟組織模組</span><span style="font-size:0.75rem;color:#b7a6bc;">assets/upper_body.svg</span></h2>
+        <div id="upper-host" class="svg-host"></div>
+      </section>
+      <section class="stage-card">
+        <h2><span>下半身與開口模組</span><span id="lower-mode-badge" style="font-size:0.75rem;color:#b7a6bc;">WebGL 分層 2D Mesh (骨盆鼠蹊 / 大腿 / 陰部)</span></h2>
+        <div id="lower-host" class="svg-host" style="position:relative;">
+          <canvas id="lower-webgl-canvas" style="display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="shader-defs-host" style="position:absolute;width:0;height:0;overflow:hidden;"></div>
+  <div id="lower-svg-source-host" style="position:absolute;width:0;height:0;overflow:hidden;"></div>
+
+  <script type="module">
+    import { SoftbodyPhysicsRig } from './engine/physics_rig.js';
+    import { WebGLLowerMeshRenderer } from './engine/webgl_renderer.js';
+    import { soundFX } from '../dist/audio.js';
+
+    soundFX.setSomaticBaseUrl('../assets/sound');
+
+    async function loadText(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
+      return res.text();
+    }
+
+    async function boot() {
+      const [defsMarkup, upperMarkup, lowerMarkup] = await Promise.all([
+        loadText('./shaders/cel_shader_defs.svg'),
+        loadText('./assets/upper_body.svg'),
+        loadText('./assets/lower_body.svg')
+      ]);
+
+      document.getElementById('shader-defs-host').innerHTML = defsMarkup;
+      const upperHost = document.getElementById('upper-host');
+      const lowerSourceHost = document.getElementById('lower-svg-source-host');
+      const webglCanvas = document.getElementById('lower-webgl-canvas');
+      upperHost.innerHTML = upperMarkup;
+      lowerSourceHost.innerHTML = lowerMarkup;
+
+      const upperSvg = upperHost.querySelector('svg');
+      const lowerSvg = lowerSourceHost.querySelector('svg');
+
+      const rig = new SoftbodyPhysicsRig({
+        upperSvg,
+        lowerSvg,
+        skipLowerSvgDomRender: true,
+        baseSkinColor: '#FFE8DF',
+        excitementLevel: 0.25,
+        cavityProgress: 0,
+        onTelemetry: (t) => {
+          const log = document.getElementById('telemetry-log');
+          if (log) {
+            const toyStr = rig.interactionMode === 'toy' ? ` | 插入深度: ${(t.toyDepth * 100).toFixed(0)}%` : '';
+            log.textContent = `左腿位移: ${t.thighDxL.toFixed(1)}px | 右腿位移: ${t.thighDxR.toFixed(1)}px | 開口: ${(t.cavityProgress * 100).toFixed(0)}%${toyStr}`;
+          }
+        },
+        onSomaticSound: (type, intensity, opts) => {
+          if (type === 'pull') soundFX.playSomaticSlimePull(intensity, opts);
+          else if (type === 'insert') soundFX.playSomaticSlimeInsert(intensity, opts);
+          else if (type === 'thud') soundFX.playSomaticThudHeavy(intensity, opts);
+          else if (type === 'slap') soundFX.playSomaticSlapCrisp(intensity, opts);
+          else if (type === 'splash') soundFX.playSomaticOrgasmSplash();
+        }
+      });
+      rig.start();
+
+      const webglRenderer = new WebGLLowerMeshRenderer(webglCanvas, rig);
+      if (webglRenderer.isSupported()) {
+        webglRenderer.start();
+      } else {
+        // Fallback：僅於不支援 WebGL 時才掛回 SVG 顯示
+        document.getElementById('lower-host').appendChild(lowerSvg);
+        rig.skipLowerSvgDomRender = false;
+      }
+
+      document.getElementById('chk-debug-rig').addEventListener('change', (e) => {
+        rig.setDebugVisible(e.target.checked);
+      });
+
+      const skinInput = document.getElementById('ctrl-skin');
+      const excInput = document.getElementById('ctrl-exc');
+      const thighInput = document.getElementById('ctrl-thigh');
+      const progInput = document.getElementById('ctrl-progress');
+      const labiaInput = document.getElementById('ctrl-labia');
+      const vaginaStateInput = document.getElementById('ctrl-vagina-state');
+
+      skinInput.addEventListener('input', () => {
+        document.getElementById('val-skin').textContent = skinInput.value.toUpperCase();
+        rig.setStyleParams({ baseSkinColor: skinInput.value });
+      });
+
+      excInput.addEventListener('input', () => {
+        const v = Number(excInput.value);
+        document.getElementById('val-exc').textContent = v.toFixed(2);
+        rig.setStyleParams({ excitementLevel: v });
+      });
+
+      thighInput.addEventListener('input', () => {
+        const v = Number(thighInput.value);
+        document.getElementById('val-thigh').textContent = `${v.toFixed(1)}°`;
+        rig.setThighAbduction(v);
+      });
+
+      progInput.addEventListener('input', () => {
+        const v = Number(progInput.value);
+        document.getElementById('val-progress').textContent = v.toFixed(2);
+        rig.setStyleParams({ cavityProgress: v });
+      });
+
+      labiaInput.addEventListener('input', () => {
+        const v = Number(labiaInput.value);
+        document.getElementById('val-labia').textContent = v.toFixed(2);
+        rig.setStyleParams({ labiaAppearance: v });
+      });
+
+      vaginaStateInput.addEventListener('input', () => {
+        const v = Number(vaginaStateInput.value);
+        document.getElementById('val-vagina-state').textContent = v.toFixed(2);
+        rig.setStyleParams({ vaginaState: v });
+      });
+
+      const rodSizeInput = document.getElementById('ctrl-rod-size');
+      rodSizeInput.addEventListener('input', () => {
+        const v = Number(rodSizeInput.value);
+        document.getElementById('val-rod-size').textContent = v.toFixed(1);
+        rig.setRodSize(v);
+      });
+
+      const btnToyMode = document.getElementById('btn-toy-mode');
+      btnToyMode.addEventListener('click', () => {
+        const nextToy = rig.interactionMode !== 'toy';
+        rig.setInteractionMode(nextToy ? 'toy' : 'finger');
+        btnToyMode.textContent = nextToy ? '互動：道具插入中 (切換手指)' : '互動：手指撥弄 (切換道具插入)';
+        btnToyMode.style.background = nextToy ? '#8c3f63' : '';
+      });
+
+      const unlockSomaticAudio = () => {
+        const ctx = soundFX.ensureContext();
+        if (ctx) {
+          for (let i = 0; i <= 4; i++) soundFX.loadSomaticBuffer(i, ctx);
+        }
+      };
+      window.addEventListener('pointerdown', unlockSomaticAudio, { once: true });
+
+      const btnSomaticAudio = document.getElementById('btn-somatic-audio');
+      btnSomaticAudio.addEventListener('click', () => {
+        soundFX.somaticEnabled = !soundFX.somaticEnabled;
+        if (soundFX.somaticEnabled) unlockSomaticAudio();
+        btnSomaticAudio.textContent = soundFX.somaticEnabled ? '體感音效：開' : '體感音效：關';
+        btnSomaticAudio.style.background = soundFX.somaticEnabled ? '#3e5b4f' : '#3b2f47';
+      });
+
+      document.getElementById('btn-reset-rig').addEventListener('click', () => {
+        thighInput.value = '0';
+        progInput.value = '0';
+        document.getElementById('val-thigh').textContent = '0°';
+        document.getElementById('val-progress').textContent = '0.00';
+        rig.resetAll();
+      });
+    }
+
+    boot().catch((err) => {
+      console.error(err);
+      document.getElementById('telemetry-log').textContent = `載入失敗（請透過本地伺服器開啟，例如 npm run serve）：${err.message}`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "id": "scene_hall",
+  "name": {
+    "zh-TW": "洋館一樓・迎賓大廳",
+    "ja-JP": "洋館一階・エントランスホール",
+    "en-US": "1F - Grand Hall"
+  },
+  "description": {
+    "zh-TW": "挑高寬敞的洋館大廳，鋪著酒紅織毯與胡桃木護牆板，壁爐與落地鐘靜靜守護著宅邸。",
+    "ja-JP": "吹き抜けの広々としたホール。深紅の絨毯と古時計が静かに佇む。",
+    "en-US": "A spacious high-ceilinged hall with crimson carpets, walnut paneling, and a grandfather clock."
+  },
+  "ambientColor": "#d9b98b",
+  "maxCharacters": 3,
+  "connectedScenes": [
+    "scene_dining",
+    "scene_room_rigetsu",
+    "scene_room_rika",
+    "scene_room_elena",
+    "scene_bathroom",
+    "scene_storage",
+    "scene_garden"
+  ],
+  "hotspots": [
+    {
+      "id": "hs_hall_painting",
+      "name": {
+        "zh-TW": "古典油畫掛畫",
+        "ja-JP": "古典油絵の掛け絵",
+        "en-US": "Classic Oil Painting"
+      },
+      "x": 50,
+      "y": 26,
+      "observeText": {
+        "zh-TW": "鎏金畫框裡描繪著莊園夜色，細膩的筆觸總讓人駐足欣賞。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "lens",
+        "aroma"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "social"
+      ],
+      "eventLevels": {
+        "social": 2
+      }
+    },
+    {
+      "id": "hs_hall_sofa",
+      "name": {
+        "zh-TW": "天鵝絨長沙發",
+        "ja-JP": "天鵞絨のソファ",
+        "en-US": "Velvet Sofa"
+      },
+      "x": 28,
+      "y": 66,
+      "observeText": {
+        "zh-TW": "柔軟寬敞的長沙發，適合休憩、翻閱雜誌或低聲交談。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "intimate",
+        "aroma"
+      ],
+      "targetTypes": [
+        "hotspot_flat",
+        "hotspot_load",
+        "social",
+        "sleep",
+        "lewd"
+      ],
+      "eventLevels": {
+        "social": 3,
+        "sleep": 1,
+        "lewd": 2
+      }
+    },
+    {
+      "id": "hs_hall_piano",
+      "name": {
+        "zh-TW": "雕花三角鋼琴",
+        "ja-JP": "グランドピアノ",
+        "en-US": "Grand Piano"
+      },
+      "x": 76,
+      "y": 60,
+      "observeText": {
+        "zh-TW": "光潔如鏡的琴蓋映著吊燈微光，偶爾傳來優雅的琴聲。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "aroma"
+      ],
+      "targetTypes": [
+        "hotspot_load",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "social": 3,
+        "lewd": 1
+      }
+    },
+    {
+      "id": "hs_hall_clock",
+      "name": {
+        "zh-TW": "古董落地鐘",
+        "ja-JP": "古時計",
+        "en-US": "Grandfather Clock"
+      },
+      "x": 84,
+      "y": 38,
+      "observeText": {
+        "zh-TW": "黃銅鐘擺隨著六時階段規律擺動，內部藏有觀測稜鏡孔位。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "lens",
+        "hypnosis"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "social"
+      ],
+      "eventLevels": {
+        "social": 1
+      }
+    }
+  ]
+}

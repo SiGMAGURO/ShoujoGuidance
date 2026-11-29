@@ -1,0 +1,159 @@
+<svg id="upper-body-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="100%" height="100%">
+  <defs id="upper-local-defs">
+    <clipPath id="clip-breast-L">
+      <path id="clip-breast-path-L" d="M 116 128 C 148 122, 188 142, 193 185 C 195 215, 168 232, 136 231 C 102 230, 82 208, 86 172 C 89 145, 98 131, 116 128 Z" />
+    </clipPath>
+    <clipPath id="clip-breast-R">
+      <path id="clip-breast-path-R" d="M 284 128 C 252 122, 212 142, 207 185 C 205 215, 232 232, 264 231 C 298 230, 318 208, 314 172 C 311 145, 302 131, 284 128 Z" />
+    </clipPath>
+    <linearGradient id="breast-line-fade-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.02" />
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="75%" stop-color="#FFFFFF" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+    </linearGradient>
+    <mask id="breast-line-mask">
+      <rect x="0" y="95" width="400" height="190" fill="url(#breast-line-fade-grad)" />
+    </mask>
+  </defs>
+
+  <!-- 1. 胸廓與鎖骨基礎底層 (弱化外框線，靠體積明暗與邊緣光塑形) -->
+  <g id="torso-base">
+    <path d="M 152 12 C 146 46, 110 64, 60 84 C 44 92, 40 138, 50 192 C 60 246, 70 284, 76 320 L 324 320 C 330 284, 340 246, 350 192 C 360 138, 356 92, 340 84 C 290 64, 254 46, 248 12 Z"
+          fill="url(#skin-base-grad)"
+          stroke="var(--cel-lineart)"
+          stroke-width="1.0"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity="0.96" />
+    <path d="M 152 12 C 146 46, 110 64, 60 84 C 44 92, 40 138, 50 192 C 60 246, 70 284, 76 320 L 324 320 C 330 284, 340 246, 350 192 C 360 138, 356 92, 340 84 C 290 64, 254 46, 248 12 Z"
+          fill="url(#rim-light-grad)"
+          opacity="0.48" />
+
+    <!-- 頸部與鎖骨下方體積陰影 -->
+    <path d="M 150 16 C 168 52, 185 65, 200 65 C 215 65, 232 52, 250 16 L 244 46 C 228 72, 212 80, 200 80 C 188 80, 172 72, 156 46 Z"
+          fill="url(#shade-1-grad)"
+          filter="url(#cel-shade-feather)"
+          opacity="0.58" />
+
+    <!-- 鎖骨閉塞柔線 -->
+    <path id="clavicle-line-L" d="M 186 70 C 160 72, 126 62, 92 72"
+          fill="var(--cel-lineart)" stroke="none" opacity="0.42" />
+    <path id="clavicle-line-R" d="M 214 70 C 240 72, 274 62, 308 72"
+          fill="var(--cel-lineart)" stroke="none" opacity="0.42" />
+
+    <!-- 胸下緣軟組織柔陰影與紅暈 -->
+    <ellipse cx="200" cy="240" rx="112" ry="40" fill="url(#sss-flush-grad)" filter="url(#sss-glow-blur)" opacity="var(--cel-sss-opacity, 0.35)" />
+    <path id="cleavage-line" d="M 199 138 C 199 165, 199.5 205, 200 258"
+          fill="var(--cel-lineart)" stroke="none" opacity="0.22" />
+  </g>
+
+  <!-- 2. 左側軟組織與雙峰 (體積高光 + 柔邊陰影 + 暖色環境反射光) -->
+  <g id="breast-L" class="interactive-part" data-part="breast-L">
+    <path id="breast-fill-L"
+          d="M 116 128 C 148 122, 188 142, 193 185 C 195 215, 168 232, 136 231 C 102 230, 82 208, 86 172 C 89 145, 98 131, 116 128 Z"
+          fill="url(#skin-base-grad)" />
+    <g clip-path="url(#clip-breast-L)">
+      <ellipse cx="132" cy="162" rx="46" ry="38" fill="url(#volume-highlight-grad)" />
+      <path id="breast-shadow-L"
+            d="M 70 174 C 92 206, 135 216, 188 186 C 202 212, 185 246, 136 246 C 90 246, 65 215, 70 174 Z"
+            fill="url(#shade-1-grad)"
+            filter="url(#cel-shade-feather)" />
+      <path id="breast-shadow-deep-L"
+            d="M 80 204 C 110 222, 158 224, 188 198 C 185 225, 160 242, 132 242 C 98 242, 76 222, 80 204 Z"
+            fill="url(#shade-2-grad)"
+            filter="url(#soft-ao-blur)"
+            opacity="0.52" />
+      <!-- 最下緣暖色環境反射光 (Bounce Light) -->
+      <path d="M 88 216 C 112 230, 156 230, 178 214 L 176 234 L 90 234 Z"
+            fill="url(#bounce-light-grad)"
+            filter="url(#soft-ao-blur)" />
+      <ellipse id="breast-flush-L" cx="134" cy="186" rx="44" ry="38"
+               fill="url(#sss-flush-grad)" filter="url(#sss-glow-blur)" opacity="var(--cel-sss-opacity, 0.35)" />
+    </g>
+    <path id="breast-outline-L"
+          d="M 116 128 C 148 122, 188 142, 193 185 C 195 215, 168 232, 136 231 C 102 230, 82 208, 86 172 C 89 145, 98 131, 116 128 Z"
+          fill="none"
+          stroke="url(#lineart-fade-grad)"
+          stroke-width="1.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          mask="url(#breast-line-mask)" />
+  </g>
+
+  <!-- 3. 右側軟組織與雙峰 -->
+  <g id="breast-R" class="interactive-part" data-part="breast-R">
+    <path id="breast-fill-R"
+          d="M 284 128 C 252 122, 212 142, 207 185 C 205 215, 232 232, 264 231 C 298 230, 318 208, 314 172 C 311 145, 302 131, 284 128 Z"
+          fill="url(#skin-base-grad)" />
+    <g clip-path="url(#clip-breast-R)">
+      <ellipse cx="268" cy="162" rx="46" ry="38" fill="url(#volume-highlight-grad)" />
+      <path id="breast-shadow-R"
+            d="M 330 174 C 308 206, 265 216, 212 186 C 198 212, 215 246, 264 246 C 310 246, 335 215, 330 174 Z"
+            fill="url(#shade-1-grad)"
+            filter="url(#cel-shade-feather)" />
+      <path id="breast-shadow-deep-R"
+            d="M 320 204 C 290 222, 242 224, 212 198 C 215 225, 240 242, 268 242 C 302 242, 324 222, 320 204 Z"
+            fill="url(#shade-2-grad)"
+            filter="url(#soft-ao-blur)"
+            opacity="0.52" />
+      <path d="M 312 216 C 288 230, 244 230, 222 214 L 224 234 L 310 234 Z"
+            fill="url(#bounce-light-grad)"
+            filter="url(#soft-ao-blur)" />
+      <ellipse id="breast-flush-R" cx="266" cy="186" rx="44" ry="38"
+               fill="url(#sss-flush-grad)" filter="url(#sss-glow-blur)" opacity="var(--cel-sss-opacity, 0.35)" />
+    </g>
+    <path id="breast-outline-R"
+          d="M 284 128 C 252 122, 212 142, 207 185 C 205 215, 232 232, 264 231 C 298 230, 318 208, 314 172 C 311 145, 302 131, 284 128 Z"
+          fill="none"
+          stroke="url(#lineart-fade-grad)"
+          stroke-width="1.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          mask="url(#breast-line-mask)" />
+  </g>
+
+  <!-- 4. 左右乳暈 -->
+  <g id="areola-L">
+    <ellipse id="areola-disc-L" cx="132" cy="184" rx="19" ry="17" fill="url(#areola-grad)" />
+  </g>
+  <g id="areola-R">
+    <ellipse id="areola-disc-R" cx="268" cy="184" rx="19" ry="17" fill="url(#areola-grad)" />
+  </g>
+
+  <!-- 5. 左右突起 -->
+  <g id="nipple-L" class="interactive-part" data-part="nipple-L">
+    <path id="nipple-path-L"
+          d="M 124 185 C 124 181, 125 177, 132 173 C 139 177, 140 181, 140 185 C 136 189, 128 189, 124 185 Z"
+          fill="url(#mucosa-grad)"
+          stroke="var(--cel-lineart)"
+          stroke-width="0.45"
+          stroke-linecap="round"
+          opacity="0.88" />
+  </g>
+  <g id="nipple-R" class="interactive-part" data-part="nipple-R">
+    <path id="nipple-path-R"
+          d="M 260 185 C 260 181, 261 177, 268 173 C 275 177, 276 181, 276 185 C 272 189, 264 189, 260 185 Z"
+          fill="url(#mucosa-grad)"
+          stroke="var(--cel-lineart)"
+          stroke-width="0.45"
+          stroke-linecap="round"
+          opacity="0.88" />
+  </g>
+
+  <!-- 6. 雙層濕潤水光高光 (Soft Bloom 底層 + Crisp 頂層) -->
+  <g id="specular-layer" style="mix-blend-mode: screen; pointer-events: none;">
+    <path d="M 104 148 C 120 138, 146 138, 160 148"
+          fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" filter="url(#specular-bloom)" opacity="0.32" />
+    <path d="M 240 148 C 254 138, 280 138, 296 148"
+          fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" filter="url(#specular-bloom)" opacity="0.32" />
+    <path id="specular-breast-L"
+          d="M 104 148 C 120 138, 146 138, 160 148"
+          fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="var(--cel-specular-opacity, 0.55)" />
+    <path id="specular-breast-R"
+          d="M 240 148 C 254 138, 280 138, 296 148"
+          fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="var(--cel-specular-opacity, 0.55)" />
+    <ellipse id="specular-nipple-L" cx="130" cy="176" rx="2.4" ry="1.4" fill="#FFFFFF" opacity="0.82" />
+    <ellipse id="specular-nipple-R" cx="266" cy="176" rx="2.4" ry="1.4" fill="#FFFFFF" opacity="0.82" />
+  </g>
+</svg>

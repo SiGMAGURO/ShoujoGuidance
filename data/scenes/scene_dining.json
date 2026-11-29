@@ -1,0 +1,107 @@
+{
+  "id": "scene_dining",
+  "name": {
+    "zh-TW": "洋館一樓・宴會餐廳",
+    "ja-JP": "洋館一階・ダイニング",
+    "en-US": "1F - Dining Room"
+  },
+  "description": {
+    "zh-TW": "擺著胡桃木長桌與水晶吊燈的典雅餐廳，空氣中總飄著紅茶與剛出爐甜點的香氣。",
+    "ja-JP": "胡桃材の長テーブルとシャンデリアが輝く優雅な食堂。",
+    "en-US": "An elegant dining hall filled with the scent of black tea and fresh pastries."
+  },
+  "ambientColor": "#dfc096",
+  "maxCharacters": 3,
+  "connectedScenes": [
+    "scene_hall",
+    "scene_garden"
+  ],
+  "hotspots": [
+    {
+      "id": "hs_dining_table",
+      "name": {
+        "zh-TW": "胡桃木長餐桌",
+        "ja-JP": "長テーブル",
+        "en-US": "Walnut Dining Table"
+      },
+      "x": 50,
+      "y": 62,
+      "observeText": {
+        "zh-TW": "鋪著蕾絲桌巾的長餐桌，清晨與傍晚總會備好精緻餐點。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "drink",
+        "aroma"
+      ],
+      "targetTypes": [
+        "hotspot_load",
+        "meal",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "meal": 4,
+        "social": 3,
+        "lewd": 1
+      }
+    },
+    {
+      "id": "hs_dining_tea_cart",
+      "name": {
+        "zh-TW": "銀製茶點推車",
+        "ja-JP": "ティーワゴン",
+        "en-US": "Silver Tea Cart"
+      },
+      "x": 24,
+      "y": 68,
+      "observeText": {
+        "zh-TW": "上層放著瓷製茶壺與手工餅乾，隨時能享用下午茶。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "drink",
+        "aroma"
+      ],
+      "targetTypes": [
+        "hotspot_load",
+        "meal",
+        "social"
+      ],
+      "eventLevels": {
+        "meal": 3,
+        "social": 2
+      }
+    },
+    {
+      "id": "hs_dining_wine_rack",
+      "name": {
+        "zh-TW": "玻璃酒櫃與壁飾",
+        "ja-JP": "ワインセラー",
+        "en-US": "Wine Cabinet"
+      },
+      "x": 80,
+      "y": 42,
+      "observeText": {
+        "zh-TW": "陳列著各年份紅酒與手工琉璃杯，在燈光下閃爍微光。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "lens",
+        "drink"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "meal",
+        "social"
+      ],
+      "eventLevels": {
+        "meal": 2,
+        "social": 2
+      }
+    }
+  ]
+}

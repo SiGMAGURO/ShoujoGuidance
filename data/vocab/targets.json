@@ -1,0 +1,511 @@
+{
+  "id": "default_targets",
+  "categories": [
+    {
+      "id": "bodyparts",
+      "label": {
+        "zh-TW": "部位",
+        "ja-JP": "部位",
+        "en-US": "Body Parts"
+      },
+      "items": [
+        {
+          "id": "hair",
+          "label": {
+            "zh-TW": "頭髮",
+            "ja-JP": "髪",
+            "en-US": "Hair"
+          }
+        },
+        {
+          "id": "neck",
+          "label": {
+            "zh-TW": "頸部",
+            "ja-JP": "首元",
+            "en-US": "Neck"
+          }
+        },
+        {
+          "id": "mouth",
+          "label": {
+            "zh-TW": "口腔",
+            "ja-JP": "口内",
+            "en-US": "Mouth"
+          }
+        },
+        {
+          "id": "chest",
+          "label": {
+            "zh-TW": "胸部",
+            "ja-JP": "胸",
+            "en-US": "Chest"
+          }
+        },
+        {
+          "id": "nipple",
+          "label": {
+            "zh-TW": "乳頭",
+            "ja-JP": "乳首",
+            "en-US": "Nipple"
+          }
+        },
+        {
+          "id": "waist",
+          "label": {
+            "zh-TW": "腰部",
+            "ja-JP": "腰",
+            "en-US": "Waist"
+          }
+        },
+        {
+          "id": "hips",
+          "label": {
+            "zh-TW": "臀部",
+            "ja-JP": "お尻",
+            "en-US": "Hips"
+          }
+        },
+        {
+          "id": "vagina",
+          "label": {
+            "zh-TW": "陰道",
+            "ja-JP": "膣",
+            "en-US": "Vagina"
+          }
+        },
+        {
+          "id": "penis",
+          "label": {
+            "zh-TW": "陰莖",
+            "ja-JP": "ペニス",
+            "en-US": "Penis"
+          }
+        },
+        {
+          "id": "anus",
+          "label": {
+            "zh-TW": "肛門",
+            "ja-JP": "アナル",
+            "en-US": "Anus"
+          }
+        },
+        {
+          "id": "thigh",
+          "label": {
+            "zh-TW": "大腿",
+            "ja-JP": "太もも",
+            "en-US": "Thigh"
+          }
+        },
+        {
+          "id": "foot",
+          "label": {
+            "zh-TW": "足部",
+            "ja-JP": "足",
+            "en-US": "Foot"
+          }
+        },
+        {
+          "id": "abdomen",
+          "label": {
+            "zh-TW": "腹部",
+            "ja-JP": "お腹",
+            "en-US": "Abdomen"
+          }
+        },
+        {
+          "id": "skin",
+          "label": {
+            "zh-TW": "肌膚",
+            "ja-JP": "肌",
+            "en-US": "Skin"
+          }
+        },
+        {
+          "id": "body_shape",
+          "label": {
+            "zh-TW": "身材",
+            "ja-JP": "体型",
+            "en-US": "Body Shape"
+          }
+        },
+        {
+          "id": "labia_appearance",
+          "label": {
+            "zh-TW": "陰唇外觀",
+            "ja-JP": "陰唇の見た目",
+            "en-US": "Labia Appearance"
+          }
+        },
+        {
+          "id": "vagina_state",
+          "label": {
+            "zh-TW": "陰道狀態",
+            "ja-JP": "膣の状態",
+            "en-US": "Vagina State"
+          }
+        },
+        {
+          "id": "hymen",
+          "label": {
+            "zh-TW": "處女膜",
+            "ja-JP": "処女膜",
+            "en-US": "Hymen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "label": {
+        "zh-TW": "行為",
+        "ja-JP": "行動",
+        "en-US": "Actions"
+      },
+      "items": [
+        {
+          "id": "personality_emotion",
+          "label": {
+            "zh-TW": "角色性格",
+            "ja-JP": "キャラクター性格",
+            "en-US": "Personality"
+          }
+        },
+        {
+          "id": "personality_exposed",
+          "label": {
+            "zh-TW": "角色性格(被注視)",
+            "ja-JP": "キャラクター性格(視線)",
+            "en-US": "Personality (Exposed)"
+          }
+        },
+        {
+          "id": "observe_action",
+          "label": {
+            "zh-TW": "觀察",
+            "ja-JP": "観察",
+            "en-US": "Observe"
+          }
+        },
+        {
+          "id": "masturbation_insert",
+          "label": {
+            "zh-TW": "自慰-侵入式",
+            "ja-JP": "オナニー(挿入)",
+            "en-US": "Masturbation (Insert)"
+          }
+        },
+        {
+          "id": "masturbation_rub",
+          "label": {
+            "zh-TW": "自慰-撫摸式",
+            "ja-JP": "オナニー(愛撫)",
+            "en-US": "Masturbation (Rub)"
+          }
+        },
+        {
+          "id": "oral_action",
+          "label": {
+            "zh-TW": "口交",
+            "ja-JP": "フェラ・クンニ",
+            "en-US": "Oral"
+          }
+        },
+        {
+          "id": "insert_action",
+          "label": {
+            "zh-TW": "插入",
+            "ja-JP": "挿入",
+            "en-US": "Insertion"
+          }
+        },
+        {
+          "id": "intervene_attitude",
+          "label": {
+            "zh-TW": "干涉態度",
+            "ja-JP": "干渉態度",
+            "en-US": "Intervention Attitude"
+          }
+        },
+        {
+          "id": "intervene_response",
+          "label": {
+            "zh-TW": "干涉反應",
+            "ja-JP": "干渉反応",
+            "en-US": "Intervention Response"
+          }
+        },
+        {
+          "id": "mystic_force",
+          "label": {
+            "zh-TW": "干涉主體(神秘力量)",
+            "ja-JP": "干渉主体(神秘の力)",
+            "en-US": "Mystic Force"
+          }
+        },
+        {
+          "id": "env_light",
+          "label": {
+            "zh-TW": "時段照明",
+            "ja-JP": "時間帯の照明",
+            "en-US": "Time Lighting"
+          }
+        },
+        {
+          "id": "observer_gaze",
+          "label": {
+            "zh-TW": "觀察視線",
+            "ja-JP": "視線",
+            "en-US": "Observer Gaze"
+          }
+        },
+        {
+          "id": "paizuri_action",
+          "label": {
+            "zh-TW": "乳交",
+            "ja-JP": "パイズリ",
+            "en-US": "Paizuri"
+          }
+        },
+        {
+          "id": "intercrural_action",
+          "label": {
+            "zh-TW": "素股",
+            "ja-JP": "素股",
+            "en-US": "Intercrural"
+          }
+        },
+        {
+          "id": "climax_state",
+          "label": {
+            "zh-TW": "高潮絕頂",
+            "ja-JP": "絶頂",
+            "en-US": "Climax"
+          }
+        },
+        {
+          "id": "cum_liquid",
+          "label": {
+            "zh-TW": "白濁精液",
+            "ja-JP": "精液",
+            "en-US": "Semen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "label": {
+        "zh-TW": "事件",
+        "ja-JP": "イベント",
+        "en-US": "Events"
+      },
+      "items": [
+        {
+          "id": "sleep",
+          "label": {
+            "zh-TW": "睡眠",
+            "ja-JP": "睡眠",
+            "en-US": "Sleep"
+          }
+        },
+        {
+          "id": "meal",
+          "label": {
+            "zh-TW": "用餐",
+            "ja-JP": "食事",
+            "en-US": "Meal"
+          }
+        },
+        {
+          "id": "wash",
+          "label": {
+            "zh-TW": "盥洗",
+            "ja-JP": "入浴・洗顔",
+            "en-US": "Wash"
+          }
+        },
+        {
+          "id": "outing",
+          "label": {
+            "zh-TW": "外出",
+            "ja-JP": "外出",
+            "en-US": "Outing"
+          }
+        },
+        {
+          "id": "social",
+          "label": {
+            "zh-TW": "社交",
+            "ja-JP": "交流",
+            "en-US": "Social"
+          }
+        },
+        {
+          "id": "lewd",
+          "label": {
+            "zh-TW": "色色",
+            "ja-JP": "えっち",
+            "en-US": "Lewd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hotspots",
+      "label": {
+        "zh-TW": "熱區",
+        "ja-JP": "スポット",
+        "en-US": "Hotspots"
+      },
+      "items": [
+        {
+          "id": "hotspot_flat",
+          "label": {
+            "zh-TW": "平面熱區",
+            "ja-JP": "平面スポット",
+            "en-US": "Flat Surface"
+          }
+        },
+        {
+          "id": "hotspot_upright",
+          "label": {
+            "zh-TW": "直立熱區",
+            "ja-JP": "直立スポット",
+            "en-US": "Upright Object"
+          }
+        },
+        {
+          "id": "hotspot_load",
+          "label": {
+            "zh-TW": "承重熱區",
+            "ja-JP": "耐荷重スポット",
+            "en-US": "Load-Bearing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garment_styles",
+      "label": {
+        "zh-TW": "服飾樣式",
+        "ja-JP": "衣装タイプ",
+        "en-US": "Garment Styles"
+      },
+      "items": [
+        {
+          "id": "style_button_front_wear",
+          "label": {
+            "zh-TW": "排扣式-穿上",
+            "ja-JP": "前ボタン(着用)",
+            "en-US": "Button-Front (Wear)"
+          }
+        },
+        {
+          "id": "style_button_front_strip",
+          "label": {
+            "zh-TW": "排扣式-脫下",
+            "ja-JP": "前ボタン(脱衣)",
+            "en-US": "Button-Front (Strip)"
+          }
+        },
+        {
+          "id": "style_ribbon_tie_wear",
+          "label": {
+            "zh-TW": "綁帶式-穿上",
+            "ja-JP": "リボン結び(着用)",
+            "en-US": "Ribbon-Tie (Wear)"
+          }
+        },
+        {
+          "id": "style_ribbon_tie_strip",
+          "label": {
+            "zh-TW": "綁帶式-脫下",
+            "ja-JP": "リボン結び(脱衣)",
+            "en-US": "Ribbon-Tie (Strip)"
+          }
+        },
+        {
+          "id": "style_pullover_wear",
+          "label": {
+            "zh-TW": "套頭式-穿上",
+            "ja-JP": "プルオーバー(着用)",
+            "en-US": "Pullover (Wear)"
+          }
+        },
+        {
+          "id": "style_pullover_strip",
+          "label": {
+            "zh-TW": "套頭式-脫下",
+            "ja-JP": "プルオーバー(脱衣)",
+            "en-US": "Pullover (Strip)"
+          }
+        },
+        {
+          "id": "style_elastic_waist_wear",
+          "label": {
+            "zh-TW": "鬆緊腰式-穿上",
+            "ja-JP": "ゴムウエスト(着用)",
+            "en-US": "Elastic-Waist (Wear)"
+          }
+        },
+        {
+          "id": "style_elastic_waist_strip",
+          "label": {
+            "zh-TW": "鬆緊腰式-脫下",
+            "ja-JP": "ゴムウエスト(脱衣)",
+            "en-US": "Elastic-Waist (Strip)"
+          }
+        },
+        {
+          "id": "style_zipper_wear",
+          "label": {
+            "zh-TW": "拉鍊式-穿上",
+            "ja-JP": "ファスナー(着用)",
+            "en-US": "Zipper (Wear)"
+          }
+        },
+        {
+          "id": "style_zipper_strip",
+          "label": {
+            "zh-TW": "拉鍊式-脫下",
+            "ja-JP": "ファスナー(脱衣)",
+            "en-US": "Zipper (Strip)"
+          }
+        },
+        {
+          "id": "style_back_clasp_wear",
+          "label": {
+            "zh-TW": "背扣式-穿上",
+            "ja-JP": "後ろホック(着用)",
+            "en-US": "Back-Clasp (Wear)"
+          }
+        },
+        {
+          "id": "style_back_clasp_strip",
+          "label": {
+            "zh-TW": "背扣式-脫下",
+            "ja-JP": "後ろホック(脱衣)",
+            "en-US": "Back-Clasp (Strip)"
+          }
+        },
+        {
+          "id": "style_front_clasp_wear",
+          "label": {
+            "zh-TW": "前扣式-穿上",
+            "ja-JP": "フロントホック(着用)",
+            "en-US": "Front-Clasp (Wear)"
+          }
+        },
+        {
+          "id": "style_front_clasp_strip",
+          "label": {
+            "zh-TW": "前扣式-脫下",
+            "ja-JP": "フロントホック(脱衣)",
+            "en-US": "Front-Clasp (Strip)"
+          }
+        }
+      ]
+    }
+  ]
+}

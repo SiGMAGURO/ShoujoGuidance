@@ -1,0 +1,106 @@
+{
+  "id": "scene_park",
+  "name": {
+    "zh-TW": "鎮外・林蔭中央公園",
+    "ja-JP": "街外れ・中央並木公園",
+    "en-US": "Town - Central Park"
+  },
+  "description": {
+    "zh-TW": "莊園外的開闊林蔭公園，湖畔長椅與慢跑步道在清晨至夜晚向所有人開放。",
+    "ja-JP": "並木道と湖畔のベンチがある開放的な公園。早朝から夜まで立ち入り可能。",
+    "en-US": "An open leafy park with jogging paths, lakeside benches, and a sculpture plaza."
+  },
+  "ambientColor": "#86b594",
+  "maxCharacters": 3,
+  "connectedScenes": [
+    "scene_garden",
+    "scene_market"
+  ],
+  "hotspots": [
+    {
+      "id": "hs_park_track",
+      "name": {
+        "zh-TW": "林蔭慢跑步道",
+        "ja-JP": "ランニングコース",
+        "en-US": "Shaded Jogging Track"
+      },
+      "x": 28,
+      "y": 66,
+      "observeText": {
+        "zh-TW": "樹蔭掩映的紅磚步道，常能看見慢跑或做體操的身影。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "intimate"
+      ],
+      "targetTypes": [
+        "hotspot_flat",
+        "outing",
+        "lewd"
+      ],
+      "eventLevels": {
+        "outing": 4,
+        "lewd": 1
+      }
+    },
+    {
+      "id": "hs_park_bench",
+      "name": {
+        "zh-TW": "湖畔木製長椅",
+        "ja-JP": "湖畔のベンチ",
+        "en-US": "Lakeside Bench"
+      },
+      "x": 62,
+      "y": 68,
+      "observeText": {
+        "zh-TW": "面對靜謐湖面的雙人長椅，適合靜坐看書或悄悄談心。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "aroma"
+      ],
+      "targetTypes": [
+        "hotspot_load",
+        "outing",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "outing": 3,
+        "social": 3,
+        "lewd": 2
+      }
+    },
+    {
+      "id": "hs_park_plaza",
+      "name": {
+        "zh-TW": "露天雕塑廣場",
+        "ja-JP": "彫刻広場",
+        "en-US": "Sculpture Plaza"
+      },
+      "x": 76,
+      "y": 42,
+      "observeText": {
+        "zh-TW": "矗立著現代幾何雕塑的小廣場，偶爾也有街頭藝人表演。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "lens"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "outing",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "outing": 4,
+        "social": 3,
+        "lewd": 1
+      }
+    }
+  ]
+}

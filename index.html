@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>少女神秘淫導</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- 手機直式主容器 (Mobile Portrait Frame) -->
+  <div id="app-shell" class="portrait-frame">
+
+    <!-- R-18 年齡確認遮罩 (Age Gate Overlay) -->
+    <div id="age-gate-overlay" class="age-gate-overlay" data-modal-type="age_gate" data-modal-tags="compact locked">
+      <div class="age-gate-box pixel-panel" data-modal-type="age_gate" data-modal-tags="compact locked">
+        <div id="age-gate-badge" class="r18-badge">R-18 成人向內容警告</div>
+        <h2 id="age-gate-title" class="age-gate-title">年齡與內容確認</h2>
+        <div class="age-gate-svg-wrap">
+          <svg viewBox="0 0 120 60" class="age-gate-svg">
+            <rect x="6" y="6" width="108" height="48" fill="none" stroke="#8b5a2b" stroke-width="2" stroke-dasharray="4 2" />
+            <circle cx="60" cy="30" r="16" fill="none" stroke="#b87333" stroke-width="2" />
+            <polygon points="60,16 64,26 74,30 64,34 60,44 56,34 46,30 56,26" fill="#a64b2a" />
+          </svg>
+        </div>
+        <p id="age-gate-desc" class="age-gate-desc"></p>
+        <div class="age-gate-actions">
+          <button id="btn-age-confirm" class="pixel-btn primary full-width"></button>
+          <button id="btn-age-leave" class="pixel-btn secondary full-width"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         主選單視圖 (Title / Main Menu View)
+         ========================================== -->
+    <section id="title-view" class="view-screen">
+      <!-- 頂部語言切換與版本列 -->
+      <header class="title-topbar">
+        <span id="app-version" class="version-tag">v0.1.0-alpha</span>
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button class="lang-pill active" data-lang="zh-TW">繁中</button>
+          <button class="lang-pill" data-lang="ja-JP">日本語</button>
+          <button class="lang-pill" data-lang="en-US">EN</button>
+        </div>
+      </header>
+
+      <!-- 主視覺：SVG 動態微縮箱庭與標題 -->
+      <div class="title-hero pixel-panel">
+        <div class="diorama-emblem-wrap">
+          <svg viewBox="0 0 240 155" class="diorama-svg" xmlns="http://www.w3.org/2000/svg">
+            <!-- 外框星象與六時之輪 (緩慢旋轉) -->
+            <g class="svg-wheel">
+              <circle cx="120" cy="78" r="64" fill="none" stroke="#b07d4f" stroke-width="1.5" stroke-dasharray="3 3" />
+              <circle cx="120" cy="78" r="54" fill="none" stroke="#8c5830" stroke-width="2" />
+              <!-- 6 個時段刻度點 -->
+              <circle cx="120" cy="14" r="4" fill="#a64b2a" />
+              <circle cx="175" cy="46" r="3.5" fill="#8c5830" />
+              <circle cx="175" cy="110" r="3.5" fill="#8c5830" />
+              <circle cx="120" cy="142" r="4" fill="#a64b2a" />
+              <circle cx="65" cy="110" r="3.5" fill="#8c5830" />
+              <circle cx="65" cy="46" r="3.5" fill="#8c5830" />
+            </g>
+            <!-- 中央微縮箱庭屋舍點陣幾何 -->
+            <g class="svg-house">
+              <polygon points="120,36 82,66 158,66" fill="#9c4a2d" stroke="#4a2c18" stroke-width="2" />
+              <rect x="90" y="66" width="60" height="44" fill="#ead7b7" stroke="#4a2c18" stroke-width="2" />
+              <!-- 窗戶暖光 (呼吸閃爍) -->
+              <rect x="98" y="75" width="16" height="18" class="svg-window-glow" fill="#f3b659" stroke="#4a2c18" stroke-width="1.5" />
+              <rect x="126" y="75" width="16" height="18" class="svg-window-glow" fill="#f3b659" stroke="#4a2c18" stroke-width="1.5" />
+              <!-- 底座箱庭盆景 -->
+              <polygon points="72,110 168,110 156,124 84,124" fill="#6e472b" stroke="#3b2212" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+        <h1 id="app-title" class="title-heading">少女神秘淫導</h1>
+        <p id="app-subtitle" class="title-subheading">— 干涉箱庭的神秘力量 —</p>
+      </div>
+
+      <!-- 主選單按鈕區 -->
+      <nav class="title-menu-deck">
+        <button id="btn-menu-continue" class="pixel-btn menu-btn continue-btn" disabled>
+          <span id="menu-continue-label" class="menu-btn-main">繼續箱庭</span>
+          <span id="menu-continue-sub" class="menu-btn-sub">尚無進行中的紀錄</span>
+        </button>
+
+        <button id="btn-menu-new" class="pixel-btn primary menu-btn">
+          <span id="menu-new-label" class="menu-btn-main">開啟新箱庭</span>
+        </button>
+
+        <button id="btn-menu-collection" class="pixel-btn secondary menu-btn">
+          <span id="menu-collection-label" class="menu-btn-main">資料編輯器</span>
+        </button>
+
+        <div class="menu-grid-2col">
+          <button id="btn-menu-achievements" class="pixel-btn secondary menu-btn">
+            <span id="menu-achievements-label">成就紀錄</span>
+          </button>
+          <button id="btn-menu-settings" class="pixel-btn secondary menu-btn">
+            <span id="menu-settings-label">系統設定</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- 底部跨周目統計列 -->
+      <footer class="title-footer">
+        <span id="title-meta-summary"></span>
+      </footer>
+    </section>
+
+    <!-- ==========================================
+         箱庭遊戲主視圖 (Sandbox 4-Layer View)
+         ========================================== -->
+    <section id="sandbox-view" class="view-screen hidden">
+      <!-- Layer 1: 頂部時間軸狀態列 -->
+      <header class="sandbox-topbar pixel-panel">
+        <div class="sandbox-time-info">
+          <span id="sandbox-day-badge" class="day-badge">第 1 天</span>
+          <span id="sandbox-phase-name" class="phase-badge">清晨</span>
+        </div>
+        <div id="sandbox-phase-pips" class="phase-pips-row"></div>
+        <div class="topbar-btn-group">
+          <button id="btn-sandbox-timemachine" class="pixel-btn small primary">⏳ 時光機</button>
+          <button id="btn-sandbox-title" class="pixel-btn small secondary">主選單</button>
+        </div>
+      </header>
+
+      <!-- Layer 2 + 3: 主視覺箱庭互動區 + 展開式角色頁面 + 日式復古點陣文字日誌區 -->
+      <div id="sandbox-main-stack" class="sandbox-main-stack">
+        <div id="sandbox-viewport" class="sandbox-viewport pixel-panel">
+          <div class="scene-banner">
+            <span id="sandbox-scene-title"></span>
+          </div>
+          <div id="map-char-locator" class="map-char-locator hidden">
+            <button type="button" id="btn-map-char-toggle" class="map-char-toggle-btn">▼</button>
+            <div id="map-char-drawer" class="map-char-drawer"></div>
+          </div>
+          <!-- SVG 背景格線與微動態 -->
+          <svg id="viewport-bg-svg" viewBox="0 0 320 200" class="viewport-bg-svg" preserveAspectRatio="none">
+            <defs>
+              <pattern id="parchment-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(110, 71, 43, 0.14)" stroke-width="1" />
+              </pattern>
+            </defs>
+            <rect width="320" height="200" fill="url(#parchment-grid)" />
+            <rect x="14" y="14" width="292" height="172" fill="none" stroke="rgba(140, 88, 48, 0.35)" stroke-width="2" stroke-dasharray="4 4" />
+          </svg>
+          <div id="viewport-atmosphere" class="viewport-atmosphere" aria-hidden="true">
+            <span class="ambient-speck s1"></span>
+            <span class="ambient-speck s2"></span>
+            <span class="ambient-speck s3"></span>
+            <span class="ambient-speck s4"></span>
+            <span class="ambient-speck s5"></span>
+          </div>
+          <!-- 可點擊場景熱區與角色停駐層 / 或角色部位示意圖層 -->
+          <div id="sandbox-hotspot-layer" class="hotspot-layer"></div>
+
+          <!-- 神秘力量頁面（覆蓋／共用箱庭地圖區域） -->
+          <div id="mystic-power-panel" class="mystic-power-panel hidden" aria-hidden="true">
+            <header class="mystic-header-bar">
+              <div id="mystic-level-badge" class="mystic-level-badge">干涉等級 Lv.1</div>
+              <div class="mystic-header-right">
+                <button type="button" id="btn-mystic-dev-unlock-all" class="pixel-btn small primary hidden">🛠 解鎖所有天賦</button>
+                <div class="mystic-points-badge" title="">
+                  <svg class="icon-intervene-pt" viewBox="0 0 24 24" width="18" height="18" aria-label="干涉點數" role="img" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="12,1.5 14.8,9.2 22.5,12 14.8,14.8 12,22.5 9.2,14.8 1.5,12 9.2,9.2" fill="#f3b659" stroke="#382010" stroke-width="1.6" stroke-linejoin="round" />
+                    <polygon points="12,7 16,12 12,17 8,12" fill="#9e3b24" stroke="#382010" stroke-width="1.2" stroke-linejoin="round" />
+                    <circle cx="12" cy="12" r="1.6" fill="#fdf6e9" />
+                  </svg>
+                  <span id="mystic-points-val" class="mystic-points-val">0</span>
+                </div>
+              </div>
+            </header>
+
+            <div class="mystic-container">
+              <div id="mystic-primary-tabs" class="mystic-primary-tabs" role="tablist">
+                <button type="button" class="mystic-tab-btn active" data-mystic-tab="tasks" role="tab" aria-selected="true">任務</button>
+                <button type="button" class="mystic-tab-btn" data-mystic-tab="talents" role="tab" aria-selected="false">天賦</button>
+                <button type="button" class="mystic-tab-btn" data-mystic-tab="items" role="tab" aria-selected="false">道具</button>
+              </div>
+              <div id="mystic-sub-tabs" class="mystic-sub-tabs" role="tablist"></div>
+              <div id="mystic-tab-body" class="mystic-tab-body"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sandbox-char-panel" class="sandbox-char-panel is-collapsed" aria-hidden="true"></div>
+
+        <!-- 控制面板（開啟地圖 / 觀察行動 / 干涉行動 / 時間推進） -->
+        <nav id="sandbox-action-deck" class="sandbox-action-deck">
+          <button id="btn-act-map" class="pixel-btn secondary"></button>
+          <button id="btn-act-observe-next" class="pixel-btn secondary hidden">觀察行動</button>
+          <button id="btn-act-intervene" class="pixel-btn primary hidden">干涉行動</button>
+          <button id="btn-act-wait" class="pixel-btn secondary"></button>
+        </nav>
+
+        <div class="sandbox-console-frame pixel-panel">
+          <div id="sandbox-log-console" class="sandbox-console"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         通用彈出視窗容器 (Modal Dialog)
+         ========================================== -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div class="modal-dialog pixel-panel">
+        <header class="modal-header">
+          <h3 id="modal-title" class="modal-title"></h3>
+          <button id="modal-close-btn" class="pixel-btn small danger">關閉</button>
+        </header>
+        <!-- 編輯器專用常駐頂部工具列（保存全部、匯入 JSON 始終可見） -->
+        <div id="modal-sticky-toolbar" class="modal-sticky-toolbar hidden"></div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- 隱藏的本地 JSON 擴充包上傳 Input -->
+    <input type="file" id="file-input-mod" accept=".json,application/json" class="hidden" />
+
+    <!-- 頂部像素風 Toast 通知 -->
+    <div id="pixel-toast" class="pixel-toast hidden"></div>
+
+  </div>
+
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>
+

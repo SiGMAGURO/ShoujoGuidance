@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "lang": "ja-JP",
+    "label": "日本語"
+  },
+  "app": {
+    "title": "箱庭観測誌",
+    "subtitle": "— ミニチュア庭園と六時の輪 —",
+    "version": "v0.1.0-alpha"
+  },
+  "age_gate": {
+    "badge": "R-18 成人向け警告",
+    "title": "年齢確認",
+    "desc": "本作は箱庭観察およびキャラクター干渉シミュレーションゲームであり、成人向けのテキスト表現を含みます。18歳未満の方の閲覧を固く禁じます。",
+    "confirm": "18歳以上です（入場する）",
+    "leave": "18歳未満です（退出する）"
+  },
+  "menu": {
+    "continue": "観測を続ける",
+    "continue_sub": "{day}日目 · {phase}",
+    "continue_empty": "進行中の記録なし",
+    "new_game": "新しい箱庭を開く",
+    "mod_manager": "拡張データ包 (JSON)",
+    "collection": "行動・道具・図鑑",
+    "achievements": "実績リスト",
+    "settings": "システム設定",
+    "continue_has_save": ""
+  },
+  "new_game_modal": {
+    "title": "新規箱庭 — 導入データの選択",
+    "desc": "今回の箱庭で有効にするシーンとキャラクターを選択してください。解放済みの行動・道具・図鑑・実績は引き継がれます。",
+    "scenes_header": "有効シーン (Scenes)",
+    "chars_header": "有効キャラクター (Characters)",
+    "import_local": "+ ローカルJSONを追加読込",
+    "start_btn": "確定して1日目（早朝）へ"
+  },
+  "save_modal": {
+    "title": "箱庭記録",
+    "slot_title": "記録スロット #{slot}",
+    "empty_slot": "— 空きスロット —",
+    "btn_load": "読込",
+    "btn_save": "上書き",
+    "btn_delete": "削除",
+    "btn_open_timemachine": "",
+    "export_run": "セーブJSON出力",
+    "import_run": "セーブJSON読込",
+    "export_meta": "全体図鑑/実績を出力",
+    "import_meta": "全体図鑑/実績を復元",
+    "confirm_overwrite_title": "",
+    "confirm_overwrite_msg": "",
+    "confirm_delete_title": "",
+    "confirm_delete_msg": ""
+  },
+  "timemachine_modal": {
+    "title": "",
+    "desc": "",
+    "btn_rewind": "",
+    "no_diff": "",
+    "toast_rewound": "",
+    "empty_hint": "",
+    "commit_title": "",
+    "detail_summary": "",
+    "section_current_phase": "",
+    "section_same_day": "",
+    "section_history": ""
+  },
+  "mod_modal": {
+    "source_builtin": "内蔵",
+    "source_local": "ローカル"
+  },
+  "collection_modal": {
+    "title": "",
+    "btn_save_all": "",
+    "btn_import_json": "",
+    "btn_edit_entry": "",
+    "btn_back_list": "",
+    "btn_export_single": "",
+    "toast_saved_all": ""
+  },
+  "achievements_modal": {
+    "title": "箱庭実績記録 ({unlocked}/{total})",
+    "unlocked_badge": "達成済",
+    "locked_badge": "未達成",
+    "reward_prefix": "報酬：",
+    "reset_btn": "実績記録をリセット",
+    "confirm_reset_title": "実績記録リセットの確認",
+    "confirm_reset_msg": "達成済みの実績記録をすべて消去しますか？（行動・道具解放・システム設定・セーブデータは保持されます）"
+  },
+  "settings_modal": {
+    "title": "システム設定",
+    "font_family": "",
+    "show_detailed_age": "詳細年齢を表示",
+    "sfx_volume": "効果音ボリューム",
+    "text_speed": "テキスト表示速度",
+    "pleasure_rate": "快感蓄積速度",
+    "speed_instant": "瞬間",
+    "reset_age_gate": "年齢確認状態をリセット",
+    "reset_meta": "システム設定をリセット",
+    "confirm_reset_age_title": "年齢確認リセットの確認",
+    "confirm_reset_age_msg": "年齢確認状態をリセットしますか？リセットすると年齢確認画面に戻ります。",
+    "confirm_reset_settings_title": "システム設定リセットの確認",
+    "confirm_reset_settings_msg": "言語・フォント・テキスト速度・効果音などのシステム設定を初期値に戻しますか？（実績・行動・道具解放・セーブデータは保持されます）",
+    "speed_sec_per_char": "",
+    "font_pixel": "",
+    "font_fixed": "",
+    "font_system": "",
+    "somatic_sfx_volume": ""
+  },
+  "phases": {
+    "1": "早朝",
+    "2": "午前",
+    "3": "午後",
+    "4": "夕暮",
+    "5": "夜",
+    "6": "深夜"
+  },
+  "sandbox": {
+    "day_badge": "{day}日目",
+    "return_title": "タイトルへ",
+    "btn_observe": "様子を見る (無料)",
+    "btn_back_scene": "",
+    "btn_intervene": "行動干渉",
+    "btn_map": "マップを開く",
+    "btn_next_phase": "時間を進める (+1)",
+    "welcome_log": "【システム】箱庭観測を開始しました。現在は{day}日目【{phase}】です。対象をタップして観察するか、行動で干渉してください。",
+    "map_title": "",
+    "phase_advance_default": "",
+    "phase_wait_summary": "",
+    "phase_commit_summary": "",
+    "phase_log_header": "",
+    "move_log": "",
+    "look_prefix": "",
+    "btn_cancel_phase": ""
+  },
+  "common": {
+    "close": "閉じる",
+    "confirm": "確認",
+    "cancel": "キャンセル",
+    "toast_saved": "記録を保存しました！",
+    "toast_loaded": "記録を読み込みました！",
+    "toast_mod_added": "拡張データを読み込みました：{name}",
+    "toast_mod_error": "JSON形式エラーまたは解析失敗！",
+    "select_all": "",
+    "clear_all": ""
+  },
+  "editable_terms": {
+    "events": {
+      "sleep": "",
+      "meal": "",
+      "wash": "",
+      "outing": "",
+      "social": "",
+      "lewd": ""
+    },
+    "bodyparts": {
+      "hair": "",
+      "neck": "",
+      "mouth": "",
+      "chest": "",
+      "nipple": "",
+      "waist": "",
+      "hips": "",
+      "vagina": "",
+      "penis": "",
+      "anus": "",
+      "thigh": ""
+    },
+    "cups": {
+      "cup_0": "",
+      "cup_1": "",
+      "cup_2": "",
+      "cup_3": "",
+      "cup_4": "",
+      "cup_5": "",
+      "cup_6": "",
+      "cup_7": "",
+      "cup_8": "",
+      "cup_9": "",
+      "cup_10": ""
+    },
+    "hymen_stages": {
+      "hymen_4": "",
+      "hymen_3": "",
+      "hymen_2": "",
+      "hymen_1": "",
+      "hymen_0": ""
+    }
+  },
+  "char_panel": {
+    "slot_top": "",
+    "slot_bottom": "",
+    "slot_bra": "",
+    "slot_panties": "",
+    "action_lv": "",
+    "dom_lv": "",
+    "stats_line": "",
+    "part_normal": ""
+  },
+  "intervene": {
+    "fail_summary": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "builtinScenes": [
+    "data/scenes/scene_hall.json",
+    "data/scenes/scene_dining.json",
+    "data/scenes/scene_room_rigetsu.json",
+    "data/scenes/scene_room_rika.json",
+    "data/scenes/scene_room_elena.json",
+    "data/scenes/scene_bathroom.json",
+    "data/scenes/scene_storage.json",
+    "data/scenes/scene_garden.json",
+    "data/scenes/scene_park.json",
+    "data/scenes/scene_market.json"
+  ],
+  "builtinCharacters": [
+    "data/characters/char_elena.json",
+    "data/characters/char_rika.json",
+    "data/characters/char_rigetsu.json"
+  ],
+  "builtinActionCards": "data/actions/actions.json",
+  "builtinItemCards": "data/items/items.json",
+  "builtinAchievements": "data/achievements/default_achievements.json",
+  "builtinVocab": "data/vocab/default_vocab_zh-TW.json",
+  "builtinTargets": "data/vocab/targets.json",
+  "builtinTemplates": "data/vocab/default_templates_zh-TW.json"
+}

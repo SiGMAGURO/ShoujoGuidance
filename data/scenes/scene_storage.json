@@ -1,0 +1,105 @@
+{
+  "id": "scene_storage",
+  "name": {
+    "zh-TW": "宅邸側廊・雜物儲物間",
+    "ja-JP": "側廊・物置部屋",
+    "en-US": "Side Wing - Storage Room"
+  },
+  "description": {
+    "zh-TW": "存放著換季衣物、備用茶具、舊畫框與各式箱庭道具的狹窄儲物空間。",
+    "ja-JP": "季節の品や古道具が収められた静かな物置。",
+    "en-US": "A narrow storage room stacked with spare tea sets, framed paintings, and antique trunks."
+  },
+  "ambientColor": "#8c7a6b",
+  "maxCharacters": 1,
+  "connectedScenes": [
+    "scene_hall",
+    "scene_room_elena"
+  ],
+  "characterWhitelist": [
+    {
+      "charId": "char_elena",
+      "phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "charId": "char_rigetsu",
+      "phases": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "charId": "char_rika",
+      "phases": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hs_storage_shelf",
+      "name": {
+        "zh-TW": "木製高層儲物架",
+        "ja-JP": "木製ラック",
+        "en-US": "Wooden Storage Rack"
+      },
+      "x": 30,
+      "y": 46,
+      "observeText": {
+        "zh-TW": "擺滿舊書冊、備用蠟燭與未裝裱的素描畫稿。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "lens"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "hotspot_load",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "social": 1,
+        "lewd": 3
+      }
+    },
+    {
+      "id": "hs_storage_chest",
+      "name": {
+        "zh-TW": "銅扣舊木箱",
+        "ja-JP": "古い木箱",
+        "en-US": "Antique Wooden Chest"
+      },
+      "x": 70,
+      "y": 68,
+      "observeText": {
+        "zh-TW": "沉甸甸的旅行木箱，裡面收著各式裝飾品與懷舊桌遊。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "toy",
+        "costume"
+      ],
+      "targetTypes": [
+        "hotspot_load",
+        "lewd"
+      ],
+      "eventLevels": {
+        "lewd": 3
+      }
+    }
+  ]
+}

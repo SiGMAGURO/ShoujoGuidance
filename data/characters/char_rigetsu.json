@@ -1,0 +1,103 @@
+{
+  "id": "char_rigetsu",
+  "name": {
+    "zh-TW": "梨月",
+    "ja-JP": "",
+    "en-US": ""
+  },
+  "title": {
+    "zh-TW": "箱庭洋館的大小姐",
+    "ja-JP": "",
+    "en-US": ""
+  },
+  "bio": {
+    "zh-TW": "館主梨香的女兒，從小大多由洋館的女僕照料起居。性格內向怯生且習慣掩飾心事，對周遭的視線與觸碰十分謹慎敏感。",
+    "ja-JP": "",
+    "en-US": ""
+  },
+  "initialStats": {
+    "age": 9,
+    "heightCm": 128,
+    "weightKg": 26,
+    "skinTone": 1,
+    "hairColor": "#d2e5e9",
+    "eyeColor": "#fd6373",
+    "lipColor": "#eea0a5",
+    "breastSize": 0,
+    "nippleAppearance": 0,
+    "labiaAppearance": 0,
+    "personality": [
+      -0.8,
+      0.82
+    ],
+    "usedActions": [],
+    "ownedItems": [
+      [
+        "item_cloth_rigetsu_blouse",
+        1
+      ],
+      [
+        "item_cloth_rigetsu_skirt",
+        1
+      ],
+      [
+        "item_cloth_rigetsu_camisole",
+        1
+      ],
+      [
+        "item_cloth_rigetsu_panties",
+        1
+      ],
+      [
+        "item_cloth_rigetsu_pj_top",
+        1
+      ],
+      [
+        "item_cloth_rigetsu_pj_bottom",
+        1
+      ]
+    ],
+    "outfits": [
+      {
+        "items": [
+          "item_cloth_rigetsu_blouse",
+          "item_cloth_rigetsu_skirt",
+          "item_cloth_rigetsu_camisole",
+          "item_cloth_rigetsu_panties"
+        ],
+        "phaseWeights": [
+          0.5,
+          4,
+          5,
+          4,
+          0.5,
+          0
+        ]
+      },
+      {
+        "items": [
+          "item_cloth_rigetsu_pj_top",
+          "item_cloth_rigetsu_pj_bottom",
+          "item_cloth_rigetsu_panties"
+        ],
+        "phaseWeights": [
+          2.5,
+          0.2,
+          0.1,
+          0.5,
+          4,
+          5
+        ]
+      }
+    ],
+    "lifestyle": [
+      -0.45,
+      -0.3
+    ],
+    "libido": [
+      -0.95,
+      0.3
+    ],
+    "traitSeed": 20482
+  }
+}

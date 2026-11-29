@@ -1,0 +1,105 @@
+{
+  "id": "scene_bathroom",
+  "name": {
+    "zh-TW": "一樓・大理石浴室與洗手間",
+    "ja-JP": "一階・大理石の浴室と化粧室",
+    "en-US": "1F - Marble Bathroom"
+  },
+  "description": {
+    "zh-TW": "瀰漫著白麝香與花瓣水氣的私人浴間，寬大浴缸與霧面全身鏡映出柔和燈影。",
+    "ja-JP": "白檀と花びらの湯気が漂う大理石の浴室。",
+    "en-US": "A steamy marble bathroom scented with white musk, featuring a deep tub and full-length mirror."
+  },
+  "ambientColor": "#9fb8c7",
+  "maxCharacters": 1,
+  "connectedScenes": [
+    "scene_hall",
+    "scene_room_rigetsu",
+    "scene_room_rika"
+  ],
+  "hotspots": [
+    {
+      "id": "hs_bath_tub",
+      "name": {
+        "zh-TW": "雕花大理石浴缸",
+        "ja-JP": "大理石のバスタブ",
+        "en-US": "Marble Bathtub"
+      },
+      "x": 52,
+      "y": 64,
+      "observeText": {
+        "zh-TW": "注滿溫熱玫瑰浴鹽水的深浴缸，最適合舒緩筋骨與放鬆。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "aroma",
+        "intimate"
+      ],
+      "targetTypes": [
+        "hotspot_flat",
+        "wash",
+        "lewd"
+      ],
+      "eventLevels": {
+        "wash": 4,
+        "lewd": 3
+      }
+    },
+    {
+      "id": "hs_bath_mirror",
+      "name": {
+        "zh-TW": "霧氣全身立鏡",
+        "ja-JP": "全身鏡",
+        "en-US": "Steamy Full Mirror"
+      },
+      "x": 20,
+      "y": 44,
+      "observeText": {
+        "zh-TW": "鑲著銅邊的大鏡面，偶爾沾著水珠，映出檢查儀態的身影。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "lens",
+        "costume"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "wash",
+        "lewd"
+      ],
+      "eventLevels": {
+        "wash": 2,
+        "lewd": 3
+      }
+    },
+    {
+      "id": "hs_bath_counter",
+      "name": {
+        "zh-TW": "香氛大理石盥洗台",
+        "ja-JP": "洗面台",
+        "en-US": "Vanity Counter"
+      },
+      "x": 80,
+      "y": 54,
+      "observeText": {
+        "zh-TW": "整齊擺放著香薰瓶、花露水與柔軟毛巾。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "aroma"
+      ],
+      "targetTypes": [
+        "hotspot_load",
+        "wash",
+        "lewd"
+      ],
+      "eventLevels": {
+        "wash": 2,
+        "lewd": 1
+      }
+    }
+  ]
+}

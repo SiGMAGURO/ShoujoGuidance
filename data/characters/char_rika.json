@@ -1,0 +1,121 @@
+{
+  "id": "char_rika",
+  "name": {
+    "zh-TW": "梨香",
+    "ja-JP": "",
+    "en-US": ""
+  },
+  "title": {
+    "zh-TW": "箱庭洋館的館主",
+    "ja-JP": "",
+    "en-US": ""
+  },
+  "bio": {
+    "zh-TW": "掌管整座箱庭洋館的成熟女性，言行強勢且極具掌控欲。豐腴傲人的身姿下藏著比常人更熾熱的情慾，偶爾會藉由自我撫慰來排解躁動。",
+    "ja-JP": "",
+    "en-US": ""
+  },
+  "initialStats": {
+    "age": 27,
+    "heightCm": 167,
+    "weightKg": 54,
+    "skinTone": 0,
+    "hairColor": "#afd7de",
+    "eyeColor": "#f44e5e",
+    "lipColor": "#cf5360",
+    "breastSize": 4,
+    "nippleAppearance": 2,
+    "labiaAppearance": 2,
+    "personality": [
+      0.55,
+      0.25
+    ],
+    "usedActions": [
+      [
+        "act_lewd_finger_rub_vagina",
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        "act_lewd_insert_regular",
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "ownedItems": [
+      [
+        "item_cloth_rika_dress_top",
+        1
+      ],
+      [
+        "item_cloth_rika_pencil_skirt",
+        1
+      ],
+      [
+        "item_cloth_rika_silk_bra",
+        1
+      ],
+      [
+        "item_cloth_rika_lace_panties",
+        1
+      ],
+      [
+        "item_cloth_rika_night_bra",
+        1
+      ],
+      [
+        "item_cloth_rika_night_panties",
+        1
+      ],
+      [
+        "item_toy_pink_egg",
+        1
+      ]
+    ],
+    "outfits": [
+      {
+        "items": [
+          "item_cloth_rika_dress_top",
+          "item_cloth_rika_pencil_skirt",
+          "item_cloth_rika_silk_bra",
+          "item_cloth_rika_lace_panties"
+        ],
+        "phaseWeights": [
+          1,
+          4,
+          5,
+          4,
+          1,
+          0.2
+        ]
+      },
+      {
+        "items": [
+          "item_cloth_rika_night_bra",
+          "item_cloth_rika_night_panties"
+        ],
+        "phaseWeights": [
+          2,
+          0.1,
+          0.1,
+          0.5,
+          4,
+          5
+        ]
+      }
+    ],
+    "lifestyle": [
+      0.5,
+      0.65
+    ],
+    "libido": [
+      0.65,
+      0.75
+    ],
+    "traitSeed": 30723
+  }
+}

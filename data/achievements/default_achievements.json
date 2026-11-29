@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ach_first_observe",
+    "name": {
+      "zh-TW": "箱庭的守望者",
+      "ja-JP": "箱庭の観察者",
+      "en-US": "Watcher of the Diorama"
+    },
+    "description": {
+      "zh-TW": "在箱庭中執行第 1 次觀察行動。",
+      "ja-JP": "箱庭で初めて観察を行う。",
+      "en-US": "Perform your first observation in the diorama."
+    },
+    "rewardText": {
+      "zh-TW": "紀錄於觀測誌中",
+      "ja-JP": "観測誌に記録",
+      "en-US": "Recorded in Chronicle"
+    }
+  },
+  {
+    "id": "ach_first_intervene",
+    "name": {
+      "zh-TW": "無形之手的干涉",
+      "ja-JP": "見えざる手の干渉",
+      "en-US": "Unseen Intervention"
+    },
+    "description": {
+      "zh-TW": "首次打出【行動牌】干涉箱庭中的角色或環境。",
+      "ja-JP": "初めて【行動カード】を使用して箱庭に干渉する。",
+      "en-US": "Play an Action Card to intervene in the diorama for the first time."
+    },
+    "rewardText": {
+      "zh-TW": "解鎖行動牌【絕對支配指令】與道具牌【古董銀製懷錶】",
+      "ja-JP": "行動カード【絶対支配コマンド】＆道具【古びた銀の懐中時計】解放",
+      "en-US": "Unlocks [Absolute Command] & [Antique Silver Pendulum]"
+    },
+    "unlockCards": ["act_deep_command"]
+  },
+  {
+    "id": "ach_survive_day1",
+    "name": {
+      "zh-TW": "六時之輪的迴轉",
+      "ja-JP": "六時の輪の巡り",
+      "en-US": "Turn of the Six Hours"
+    },
+    "description": {
+      "zh-TW": "度過完整的 6 個時間階段並迎來第 2 天清晨。",
+      "ja-JP": "6つのフェーズを終えて2日目の早朝を迎える。",
+      "en-US": "Complete all 6 phases of a day and reach Day 2 Dawn."
+    },
+    "rewardText": {
+      "zh-TW": "跨日結算機能完整開放",
+      "ja-JP": "日次精算レコード記録",
+      "en-US": "Daily cycle milestone recorded"
+    }
+  }
+]
+

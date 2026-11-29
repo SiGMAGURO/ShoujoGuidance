@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "lang": "en-US",
+    "label": "English"
+  },
+  "app": {
+    "title": "Diorama Chronicle",
+    "subtitle": "— Miniature Garden & Wheel of Six Hours —",
+    "version": "v0.1.0-alpha"
+  },
+  "age_gate": {
+    "badge": "R-18 Adult Content Warning",
+    "title": "Age Verification",
+    "desc": "This is an adult-oriented sandbox observation and character intervention simulation game containing explicit text interactions. You must be 18 or older to enter.",
+    "confirm": "I am 18 or older (Enter)",
+    "leave": "Under 18 (Leave)"
+  },
+  "menu": {
+    "continue": "Continue Observation",
+    "continue_sub": "Day {day} · {phase}",
+    "continue_empty": "No active run found",
+    "new_game": "New Diorama",
+    "mod_manager": "Data Packs (JSON)",
+    "collection": "Actions, Items & Codex",
+    "achievements": "Achievements",
+    "settings": "System Settings",
+    "continue_has_save": ""
+  },
+  "new_game_modal": {
+    "title": "New Diorama — Select Content Packs",
+    "desc": "Select the scenes and characters to enable for this sandbox run. Unlocked actions, items, codex, and achievements carry over across runs.",
+    "scenes_header": "Enabled Scenes",
+    "chars_header": "Enabled Characters",
+    "import_local": "+ Load Local JSON Pack",
+    "start_btn": "Confirm & Enter Day 1 (Dawn)"
+  },
+  "save_modal": {
+    "title": "Diorama Records",
+    "slot_title": "Save Slot #{slot}",
+    "empty_slot": "— Empty Slot —",
+    "btn_load": "Load",
+    "btn_save": "Overwrite",
+    "btn_delete": "Delete",
+    "btn_open_timemachine": "",
+    "export_run": "Export Run JSON",
+    "import_run": "Import Run JSON",
+    "export_meta": "Backup Meta Save JSON",
+    "import_meta": "Restore Meta Save JSON",
+    "confirm_overwrite_title": "",
+    "confirm_overwrite_msg": "",
+    "confirm_delete_title": "",
+    "confirm_delete_msg": ""
+  },
+  "timemachine_modal": {
+    "title": "",
+    "desc": "",
+    "btn_rewind": "",
+    "no_diff": "",
+    "toast_rewound": "",
+    "empty_hint": "",
+    "commit_title": "",
+    "detail_summary": "",
+    "section_current_phase": "",
+    "section_same_day": "",
+    "section_history": ""
+  },
+  "mod_modal": {
+    "source_builtin": "Built-in",
+    "source_local": "Local Mod"
+  },
+  "collection_modal": {
+    "title": "",
+    "btn_save_all": "",
+    "btn_import_json": "",
+    "btn_edit_entry": "",
+    "btn_back_list": "",
+    "btn_export_single": "",
+    "toast_saved_all": ""
+  },
+  "achievements_modal": {
+    "title": "Achievements ({unlocked}/{total})",
+    "unlocked_badge": "Unlocked",
+    "locked_badge": "Locked",
+    "reward_prefix": "Reward: ",
+    "reset_btn": "Reset Achievements",
+    "confirm_reset_title": "Confirm Achievements Reset",
+    "confirm_reset_msg": "Clear all unlocked achievement records? (Action & item unlocks, system settings, and run saves will be kept.)"
+  },
+  "settings_modal": {
+    "title": "System Settings",
+    "font_family": "",
+    "show_detailed_age": "Show Detailed Age",
+    "sfx_volume": "SFX Volume",
+    "text_speed": "Text Speed",
+    "pleasure_rate": "Pleasure Gain Rate",
+    "speed_instant": "Instant",
+    "reset_age_gate": "Reset Age Gate Verification",
+    "reset_meta": "Reset System Settings",
+    "confirm_reset_age_title": "Confirm Age Gate Reset",
+    "confirm_reset_age_msg": "Reset age verification status? You will be returned to the age verification screen immediately.",
+    "confirm_reset_settings_title": "Confirm System Settings Reset",
+    "confirm_reset_settings_msg": "Reset language, font, text speed, and audio settings to their defaults? (Achievements, action & item unlocks, and run saves will be kept.)",
+    "speed_sec_per_char": "",
+    "font_pixel": "",
+    "font_fixed": "",
+    "font_system": "",
+    "somatic_sfx_volume": ""
+  },
+  "phases": {
+    "1": "Dawn",
+    "2": "Morning",
+    "3": "Afternoon",
+    "4": "Dusk",
+    "5": "Night",
+    "6": "Midnight"
+  },
+  "sandbox": {
+    "day_badge": "Day {day}",
+    "return_title": "Title Menu",
+    "btn_observe": "Observe (Free)",
+    "btn_back_scene": "",
+    "btn_intervene": "Intervene",
+    "btn_map": "Open Map",
+    "btn_next_phase": "Pass Phase (+1)",
+    "welcome_log": "[System] Diorama observation initialized. Currently Day {day} [{phase}]. Tap hotspots/characters to observe, or trigger actions to intervene.",
+    "map_title": "",
+    "phase_advance_default": "",
+    "phase_wait_summary": "",
+    "phase_commit_summary": "",
+    "phase_log_header": "",
+    "move_log": "",
+    "look_prefix": "",
+    "btn_cancel_phase": ""
+  },
+  "common": {
+    "close": "Close",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "toast_saved": "Progress saved!",
+    "toast_loaded": "Progress loaded!",
+    "toast_mod_added": "Loaded local data pack: {name}",
+    "toast_mod_error": "Invalid JSON format or parse failed!",
+    "select_all": "",
+    "clear_all": ""
+  },
+  "editable_terms": {
+    "events": {
+      "sleep": "",
+      "meal": "",
+      "wash": "",
+      "outing": "",
+      "social": "",
+      "lewd": ""
+    },
+    "bodyparts": {
+      "hair": "",
+      "neck": "",
+      "mouth": "",
+      "chest": "",
+      "nipple": "",
+      "waist": "",
+      "hips": "",
+      "vagina": "",
+      "penis": "",
+      "anus": "",
+      "thigh": ""
+    },
+    "cups": {
+      "cup_0": "",
+      "cup_1": "",
+      "cup_2": "",
+      "cup_3": "",
+      "cup_4": "",
+      "cup_5": "",
+      "cup_6": "",
+      "cup_7": "",
+      "cup_8": "",
+      "cup_9": "",
+      "cup_10": ""
+    },
+    "hymen_stages": {
+      "hymen_4": "",
+      "hymen_3": "",
+      "hymen_2": "",
+      "hymen_1": "",
+      "hymen_0": ""
+    }
+  },
+  "char_panel": {
+    "slot_top": "",
+    "slot_bottom": "",
+    "slot_bra": "",
+    "slot_panties": "",
+    "action_lv": "",
+    "dom_lv": "",
+    "stats_line": "",
+    "part_normal": ""
+  },
+  "intervene": {
+    "fail_summary": ""
+  }
+}

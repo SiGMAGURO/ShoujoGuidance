@@ -1,0 +1,1379 @@
+[
+  {
+    "id": "item_cloth_rigetsu_blouse",
+    "name": {
+      "zh-TW": "荷葉邊緞帶襯衫",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "領口繫著酒紅緞帶的精緻大小姐白襯衫。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "top",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "ribbon_tie"
+  },
+  {
+    "id": "item_cloth_rigetsu_skirt",
+    "name": {
+      "zh-TW": "酒紅百褶格紋短裙",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "襯托嬌小身形的經典英倫格紋百褶裙。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "bottom",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "zipper"
+  },
+  {
+    "id": "item_cloth_rigetsu_camisole",
+    "name": {
+      "zh-TW": "純白棉質小可愛",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "貼身柔軟的純白素面內搭小可愛。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "bra",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "pullover"
+  },
+  {
+    "id": "item_cloth_rigetsu_panties",
+    "name": {
+      "zh-TW": "草莓印花棉質內褲",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "邊緣帶有細緻滾邊的少女純棉內褲。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "panties",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "elastic_waist"
+  },
+  {
+    "id": "item_cloth_rigetsu_pj_top",
+    "name": {
+      "zh-TW": "淺藍印花長袖睡衣",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "寬鬆舒適的淺藍色純棉睡衣上衣。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "top",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "button_front"
+  },
+  {
+    "id": "item_cloth_rigetsu_pj_bottom",
+    "name": {
+      "zh-TW": "淺藍荷葉邊睡褲",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "褲腳帶有柔順荷葉邊的寬鬆睡褲。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "bottom",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "elastic_waist"
+  },
+  {
+    "id": "item_cloth_rika_dress_top",
+    "name": {
+      "zh-TW": "深紫絲絨立領上衣",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "剪裁貼合豐滿曲線的華麗深紫色絲絨上衣。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "top",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "button_front"
+  },
+  {
+    "id": "item_cloth_rika_pencil_skirt",
+    "name": {
+      "zh-TW": "高腰開衩及膝長裙",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "步行時隱約展露大腿線條的高腰窄裙。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "bottom",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "zipper"
+  },
+  {
+    "id": "item_cloth_rika_silk_bra",
+    "name": {
+      "zh-TW": "酒紅蕾絲聚攏胸罩",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "帶有成熟魅惑氣息的深紅蕾絲胸罩。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "bra",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "back_clasp"
+  },
+  {
+    "id": "item_cloth_rika_lace_panties",
+    "name": {
+      "zh-TW": "酒紅透膚蕾絲內褲",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "兩側以細帶點綴的透膚蕾絲三角內褲。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "panties",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "ribbon_tie"
+  },
+  {
+    "id": "item_cloth_rika_night_bra",
+    "name": {
+      "zh-TW": "黑絲緞面無鋼圈胸罩",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "梨香夜間就寢時穿戴的輕薄黑色真絲胸罩，貼膚涼滑。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "bra",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "front_clasp"
+  },
+  {
+    "id": "item_cloth_rika_night_panties",
+    "name": {
+      "zh-TW": "黑絲緞面低腰內褲",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "梨香夜間單穿的極簡黑色真絲低腰內褲。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "panties",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "elastic_waist"
+  },
+  {
+    "id": "item_cloth_elena_maid_top",
+    "name": {
+      "zh-TW": "古典女僕荷葉邊上衣",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "帶有白色荷葉領與排扣的深色女僕上衣。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "top",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "button_front"
+  },
+  {
+    "id": "item_cloth_elena_maid_skirt",
+    "name": {
+      "zh-TW": "古典女僕百褶圍裙",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "垂墜感良好的女僕長裙與白色圍裙。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "bottom",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "ribbon_tie"
+  },
+  {
+    "id": "item_cloth_elena_bra",
+    "name": {
+      "zh-TW": "淡粉蕾絲滾邊胸罩",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "素雅柔美的淡粉色蕾絲滾邊胸罩。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "bra",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "back_clasp"
+  },
+  {
+    "id": "item_cloth_elena_panties",
+    "name": {
+      "zh-TW": "純白棉質素面內褲",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "觸感柔軟樸素的純白棉質內褲。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "panties",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "elastic_waist"
+  },
+  {
+    "id": "item_cloth_elena_pj_top",
+    "name": {
+      "zh-TW": "米白素面棉質睡衣",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "洗得柔軟乾淨的米白色寬鬆棉質睡衣。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "top",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "button_front"
+  },
+  {
+    "id": "item_cloth_elena_pj_bottom",
+    "name": {
+      "zh-TW": "米白棉質長睡褲",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "寬鬆透氣的米白色純棉長睡褲。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "costume",
+    "equipSlot": "bottom",
+    "unlockCondition": {
+      "type": "default"
+    },
+    "garmentStyle": "elastic_waist"
+  },
+  {
+    "id": "item_decor_erotic_manga",
+    "name": {
+      "zh-TW": "色色單行本",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "被隨意留在角落的成人漫畫。觸發後角色熟練度 +24、異常察覺度 +8。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 0,
+    "price": 4,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_load"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 1,
+    "durationPhases": 3,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 24,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 8,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_decor_inspect_secret",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_mystery_parcel",
+    "name": {
+      "zh-TW": "匿名情趣包裹",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "沒有寄件人的神秘包裹。觸發後熟練度 +56、察覺度 +18，但情慾小幅冷卻。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 1,
+    "price": 10,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_load"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 1,
+    "durationPhases": 3,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        -0.05,
+        -0.05
+      ]
+    },
+    "expDeltaFlat": 56,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 18,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_decor_inspect_secret",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_used_condom",
+    "name": {
+      "zh-TW": "用過的保險套",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "令人震驚的曖昧殘留物。觸發後直接增加 +100% 升級所需熟練度，但大幅提升察覺度 +35。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 2,
+    "price": 22,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_load"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 1,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 100,
+    "awarenessDeltaFlat": 35,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_decor_inspect_secret",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_blurry_film",
+    "name": {
+      "zh-TW": "模糊的偷拍底片",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "拍下隱密瞬間的底片。觸發後增加 +60% 熟練度、察覺度 +22，性格趨向弱氣掩飾。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 2,
+    "price": 20,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_upright"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 1,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        -0.1,
+        -0.1
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 60,
+    "awarenessDeltaFlat": 22,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_decor_inspect_secret",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_calming_incense",
+    "name": {
+      "zh-TW": "靜心線香",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "清雅舒緩的線香，能安撫警戒情緒。觸發後察覺度 -25、熟練度 -5。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 1,
+    "price": 12,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_load"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 2,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": -5,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": -25,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_decor_inhale_scent",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_dreamy_incense",
+    "name": {
+      "zh-TW": "迷醉甜夢薰香",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "瀰漫整個場景的甜膩催情薰香。觸發後角色更嗜睡且情慾敏感淫亂，察覺度 +6。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 2,
+    "price": 24,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_load"
+    ],
+    "scope": "scene",
+    "triggerCount": 2,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        -0.2,
+        0
+      ],
+      "libido": [
+        0.2,
+        0.2
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 6,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_decor_inhale_scent",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_mint_spray",
+    "name": {
+      "zh-TW": "清涼薄荷噴霧",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "瀰漫整個場景的提神薄荷氣息。觸發後作息趨向夜貓外向、情慾冷卻，察覺度 -8。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 1,
+    "price": 12,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_upright"
+    ],
+    "scope": "scene",
+    "triggerCount": 2,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0.2,
+        0.1
+      ],
+      "libido": [
+        -0.15,
+        -0.15
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": -8,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_decor_inhale_scent",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_bronze_scepter",
+    "name": {
+      "zh-TW": "古銅權杖擺件",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "散發威嚴氣場的雕花權杖。觸發後使角色性格趨向強勢。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 1,
+    "price": 10,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_upright",
+      "hotspot_load"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 2,
+    "durationPhases": 3,
+    "traitDelta": {
+      "personality": [
+        0.22,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 0,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_decor_focus_ornament",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_lace_cushion",
+    "name": {
+      "zh-TW": "柔光蕾絲抱枕",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "柔軟貼身的蕾絲抱枕。觸發後使角色性格趨向弱氣。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 1,
+    "price": 10,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_load"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 2,
+    "durationPhases": 3,
+    "traitDelta": {
+      "personality": [
+        -0.22,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 0,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_decor_focus_ornament",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_sincere_letter",
+    "name": {
+      "zh-TW": "真誠手寫信箋",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "字跡溫柔坦誠的信箋。觸發後使角色性格趨向坦率。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 1,
+    "price": 10,
+    "allowedHotspotTypes": [
+      "hotspot_flat"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 2,
+    "durationPhases": 3,
+    "traitDelta": {
+      "personality": [
+        0,
+        0.22
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 0,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_decor_focus_ornament",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_frosted_screen",
+    "name": {
+      "zh-TW": "半透明磨砂屏風",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "若隱若現的磨砂屏風。觸發後使角色性格趨向掩飾。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 1,
+    "price": 10,
+    "allowedHotspotTypes": [
+      "hotspot_upright",
+      "hotspot_load"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 2,
+    "durationPhases": 3,
+    "traitDelta": {
+      "personality": [
+        0,
+        -0.22
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 0,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_decor_focus_ornament",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_hypno_pillow",
+    "name": {
+      "zh-TW": "催眠安神枕",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "讓人迅速陷入沉睡的枕頭。適合 Lv.1+，依環境誘導角色深入睡眠或於街頭露宿（察覺度 +5）。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 1,
+    "price": 14,
+    "allowedHotspotTypes": [
+      "hotspot_load",
+      "hotspot_flat"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 1,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 5,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_sleep_street",
+        1.5
+      ],
+      [
+        "act_sleep_deep",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_expose_sign",
+    "name": {
+      "zh-TW": "羞恥暴露指引牌",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "寫著大膽暗示的指引牌。適合 Lv.10+（戶外熱區 Lv.24+ 可觸發野外大膽露出），察覺度 +15。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 3,
+    "price": 45,
+    "allowedHotspotTypes": [
+      "hotspot_upright",
+      "hotspot_flat"
+    ],
+    "scope": "scene",
+    "triggerCount": 1,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 15,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_outdoor_expose",
+        2
+      ],
+      [
+        "act_lewd_strip_panties",
+        1.2
+      ],
+      [
+        "act_lewd_strip_bottom",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_fitting_mirror",
+    "name": {
+      "zh-TW": "全身試衣鏡",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "令人忍不住檢視穿搭的全身鏡。適合 Lv.1+（內衣 Lv.2+、內褲 Lv.3+），誘導角色自行脫下衣物。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 1,
+    "price": 12,
+    "allowedHotspotTypes": [
+      "hotspot_upright",
+      "hotspot_load"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 2,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 0,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_bath_strip_top",
+        1.2
+      ],
+      [
+        "act_bath_strip_bottom",
+        1.2
+      ],
+      [
+        "act_bath_strip_bra",
+        1
+      ],
+      [
+        "act_bath_strip_panties",
+        0.8
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_coat_rack",
+    "name": {
+      "zh-TW": "整潔衣帽架",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "整齊擺放著衣物的衣帽架。適合 Lv.1+，誘導角色穿好衣物與整理儀容。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 0,
+    "price": 5,
+    "allowedHotspotTypes": [
+      "hotspot_upright",
+      "hotspot_load"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 2,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 0,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_daily_dress_upper",
+        1.2
+      ],
+      [
+        "act_daily_dress_lower",
+        1.2
+      ],
+      [
+        "act_wash_groom",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_tea_set",
+    "name": {
+      "zh-TW": "暖心花茶組",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "散發溫潤茶香的茶具組。適合 Lv.1+，引導同場景角色主動搭話、交談或聚餐閒聊。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 0,
+    "price": 5,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_load"
+    ],
+    "scope": "scene",
+    "triggerCount": 2,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 0,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_social_chat",
+        1.4
+      ],
+      [
+        "act_social_greet",
+        1.2
+      ],
+      [
+        "act_meal_chat",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_pulse_cushion",
+    "name": {
+      "zh-TW": "溫熱脈衝坐墊",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "暗藏微弱震動的坐墊。適合 Lv.6+（Lv.8+ 最佳），誘導角色隔衣揉胸、夾腿或隔內褲自慰（察覺度 +8）。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 2,
+    "price": 22,
+    "allowedHotspotTypes": [
+      "hotspot_load",
+      "hotspot_flat"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 1,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 8,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_lewd_rub_clit_panties",
+        1.4
+      ],
+      [
+        "act_lewd_thigh_squeeze_rub",
+        1.2
+      ],
+      [
+        "act_lewd_rub_chest_clothed",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_decor_velvet_box",
+    "name": {
+      "zh-TW": "絲絨禁忌盒",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "裝滿刺激秘寶的絲絨盒。適合 Lv.22+（Lv.28+ 可觸發道具破處），誘導高階自慰與高潮（察覺度 +18）。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "decor",
+    "rarity": 3,
+    "price": 50,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_load"
+    ],
+    "scope": "hotspot",
+    "triggerCount": 1,
+    "durationPhases": 2,
+    "traitDelta": {
+      "personality": [
+        0,
+        0
+      ],
+      "lifestyle": [
+        0,
+        0
+      ],
+      "libido": [
+        0,
+        0
+      ]
+    },
+    "expDeltaFlat": 0,
+    "expDeltaPct": 0,
+    "awarenessDeltaFlat": 18,
+    "awarenessDeltaPct": 0,
+    "actionList": [
+      [
+        "act_lewd_toy_break_hymen",
+        1.5
+      ],
+      [
+        "act_lewd_insert_regular",
+        1.2
+      ],
+      [
+        "act_lewd_clit_orgasm",
+        1
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    }
+  },
+  {
+    "id": "item_toy_pink_egg",
+    "name": {
+      "zh-TW": "粉色跳蛋",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "小巧柔和的粉色震動跳蛋，適合貼附於敏感處帶來穩定持續的細微顫動。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "toy",
+    "rodSize": 1,
+    "stimulationWeight": 1,
+    "rarity": 0,
+    "price": 6,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_load"
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "scope": "hotspot"
+  },
+  {
+    "id": "item_toy_crystal_wand",
+    "name": {
+      "zh-TW": "水晶棒棒",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "剔透冰涼的中型玻璃紋理按摩棒，滑順的凹凸曲線能帶來鮮明的充實與刺激感。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "toy",
+    "rodSize": 2,
+    "stimulationWeight": 2,
+    "rarity": 1,
+    "price": 15,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_load"
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "scope": "hotspot"
+  },
+  {
+    "id": "item_toy_black_kong",
+    "name": {
+      "zh-TW": "黑金剛",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "存在感壓倒性的粗壯漆黑巨棒，極限尺寸與強勁脈衝會大幅推升興奮程度。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "itemType": "toy",
+    "rodSize": 5,
+    "stimulationWeight": 3.5,
+    "rarity": 2,
+    "price": 28,
+    "allowedHotspotTypes": [
+      "hotspot_flat",
+      "hotspot_load",
+      "hotspot_upright"
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "scope": "hotspot"
+  }
+]

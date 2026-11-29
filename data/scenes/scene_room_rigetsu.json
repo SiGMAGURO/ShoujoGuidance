@@ -1,0 +1,133 @@
+{
+  "id": "scene_room_rigetsu",
+  "name": {
+    "zh-TW": "二樓・梨月寢室",
+    "ja-JP": "二階・梨月の寝室",
+    "en-US": "2F - Rigetsu's Bedroom"
+  },
+  "description": {
+    "zh-TW": "米白蕾絲床幔與原木書架交織的靜謐私室，帶著淡淡書卷氣與松木香。",
+    "ja-JP": "レースの天蓋と本棚が調和する静かな梨月の私室。",
+    "en-US": "A quiet bedroom draped in lace canopies, scented with pine and old books."
+  },
+  "ambientColor": "#cfa68e",
+  "maxCharacters": 2,
+  "connectedScenes": [
+    "scene_hall",
+    "scene_bathroom"
+  ],
+  "characterWhitelist": [
+    {
+      "charId": "char_rigetsu",
+      "phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "charId": "char_rika",
+      "phases": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "charId": "char_elena",
+      "phases": [
+        2,
+        3
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hs_rigetsu_bed",
+      "name": {
+        "zh-TW": "蕾絲天蓬大床",
+        "ja-JP": "天蓋付きベッド",
+        "en-US": "Lace Canopy Bed"
+      },
+      "x": 52,
+      "y": 60,
+      "observeText": {
+        "zh-TW": "柔軟的絲綢床單與羽絨枕，夜晚時梨月會在此休息。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "intimate",
+        "costume"
+      ],
+      "targetTypes": [
+        "hotspot_flat",
+        "hotspot_load",
+        "sleep",
+        "lewd"
+      ],
+      "eventLevels": {
+        "sleep": 4,
+        "lewd": 3
+      }
+    },
+    {
+      "id": "hs_rigetsu_easel",
+      "name": {
+        "zh-TW": "原木畫架與畫作",
+        "ja-JP": "イーゼル",
+        "en-US": "Wooden Easel"
+      },
+      "x": 22,
+      "y": 46,
+      "observeText": {
+        "zh-TW": "擺著未完成的水彩與油畫練習稿，筆觸細膩溫柔。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "lens"
+      ],
+      "targetTypes": [
+        "hotspot_upright",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "social": 1,
+        "lewd": 2
+      }
+    },
+    {
+      "id": "hs_rigetsu_desk",
+      "name": {
+        "zh-TW": "紫檀木閱讀書桌",
+        "ja-JP": "書斎机",
+        "en-US": "Rosewood Desk"
+      },
+      "x": 80,
+      "y": 56,
+      "observeText": {
+        "zh-TW": "堆疊著精裝外文小說與平板螢幕，桌燈散發暖黃微光。",
+        "ja-JP": "",
+        "en-US": ""
+      },
+      "acceptedTags": [
+        "aroma"
+      ],
+      "targetTypes": [
+        "hotspot_load",
+        "social",
+        "lewd"
+      ],
+      "eventLevels": {
+        "social": 1,
+        "lewd": 2
+      }
+    }
+  ]
+}
