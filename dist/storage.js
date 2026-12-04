@@ -7,10 +7,17 @@ export const MAX_REWIND_DAYS = 7;
 export const MAX_RUN_LOGS = 50;
 
 export class StorageManager {
+  static tutorialWriteLocked = false;
+
+  static setTutorialWriteLocked(locked) {
+    this.tutorialWriteLocked = Boolean(locked);
+  }
+
   static getDefaultMeta() {
     return {
       version: '0.1.0',
       ageVerified: false,
+      tutorialCompleted: false,
       language: 'zh-TW',
       fontFamily: 'PixelFont',
       showDetailedAge: false,
@@ -527,6 +534,7 @@ export class StorageManager {
   }
 
   static saveMeta(meta) {
+    if (this.tutorialWriteLocked) return;
     localStorage.setItem(META_STORAGE_KEY, JSON.stringify(meta));
   }
 
@@ -635,6 +643,7 @@ export class StorageManager {
   }
 
   static saveActiveRun(run) {
+    if (this.tutorialWriteLocked) return;
     if (Array.isArray(run.logs) && run.logs.length > MAX_RUN_LOGS) {
       run.logs = run.logs.slice(-MAX_RUN_LOGS);
     }

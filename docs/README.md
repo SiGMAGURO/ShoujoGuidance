@@ -16,4 +16,5 @@
 | [07_vocab_and_template_spec.md](./07_vocab_and_template_spec.md) | **詞彙、外觀階級與定型文系統規格**：`targets.json`、`default_vocab_*.json`、`default_templates_*.json` 與去重衰減池 | 現行有效 |
 | [08_progression_and_awareness_spec.md](./08_progression_and_awareness_spec.md) | **角色成長、心理防衛與事件權重規格**：象限推導、熟練度、異常察覺、處女膜、外出與 `lewd` 權重 | 現行有效 |
 | [09_mystic_power_spec.md](./09_mystic_power_spec.md) | **神秘之力（神秘力量）核心系統規格**：介面動畫、干涉等級、商店／擺設／玩具道具、天賦與任務規劃 | 持續實作中 |
+| [10_tutorial_spec.md](./10_tutorial_spec.md) | **新手教學系統與固定引導流程規格**：首次強制引導、不計存檔隔離、D1P1 固定配置與全步驟 Log 文案 | 規劃定稿中 |
 | [action_level_audit.md](./action_level_audit.md) | **行動等級與部位權重審計清單**：13 類行動等級分級與繼承結構審計附錄 | 審計參考 |

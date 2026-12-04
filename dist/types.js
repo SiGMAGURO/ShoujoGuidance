@@ -257,6 +257,7 @@
  * @typedef {Object} MetaSaveData
  * @property {string} version
  * @property {boolean} ageVerified
+ * @property {boolean} [tutorialCompleted]
  * @property {SupportedLang} language
  * @property {SupportedFont} fontFamily
  * @property {boolean} [showDetailedAge]

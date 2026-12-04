@@ -228,6 +228,15 @@
     <!-- 頂部像素風 Toast 通知 -->
     <div id="pixel-toast" class="pixel-toast hidden"></div>
 
+    <!-- 新手教學半透明剪裁遮罩層 (Tutorial Spotlight Overlay) -->
+    <div id="tutorial-overlay" class="tutorial-overlay hidden" aria-live="polite">
+      <svg id="tutorial-mask-svg" class="tutorial-mask-svg" xmlns="http://www.w3.org/2000/svg">
+        <path id="tutorial-mask-path" class="tutorial-mask-path" fill-rule="evenodd" d="" />
+      </svg>
+      <div id="tutorial-ring-layer" class="tutorial-ring-layer"></div>
+      <div id="tutorial-hint-pill" class="tutorial-hint-pill hidden"></div>
+    </div>
+
   </div>
 
   <script type="module" src="./dist/main.js"></script>

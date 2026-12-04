@@ -1079,7 +1079,7 @@
     },
     "itemType": "decor",
     "rarity": 0,
-    "price": 5,
+    "price": 3,
     "allowedHotspotTypes": [
       "hotspot_upright",
       "hotspot_load"
@@ -1137,7 +1137,7 @@
     },
     "itemType": "decor",
     "rarity": 0,
-    "price": 5,
+    "price": 3,
     "allowedHotspotTypes": [
       "hotspot_flat",
       "hotspot_load"

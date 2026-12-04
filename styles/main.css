@@ -4526,3 +4526,100 @@ body {
   pointer-events: none;
   flex-shrink: 0;
 }
+
+/* ==========================================
+   新手教學半透明剪裁遮罩 (Tutorial Spotlight)
+   ========================================== */
+.tutorial-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+}
+
+.tutorial-overlay.hidden {
+  display: none;
+}
+
+.tutorial-mask-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tutorial-mask-path {
+  fill: rgba(20, 12, 6, 0.64);
+  pointer-events: fill;
+  cursor: default;
+}
+
+.tutorial-ring-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tutorial-ring {
+  position: absolute;
+  border: 2px solid #f3b659;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px rgba(56, 32, 16, 0.85), 0 0 12px rgba(243, 182, 89, 0.75);
+  animation: tutorialRingPulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tutorial-ring.is-passive {
+  border-color: rgba(243, 182, 89, 0.55);
+  box-shadow: 0 0 0 1px rgba(56, 32, 16, 0.55);
+  animation: none;
+}
+
+@keyframes tutorialRingPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(56, 32, 16, 0.85), 0 0 8px rgba(243, 182, 89, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(56, 32, 16, 0.85), 0 0 18px rgba(243, 182, 89, 0.95);
+  }
+}
+
+.tutorial-hint-pill {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 28px);
+  padding: 5px 12px;
+  background: #382010;
+  color: #fdf6e9;
+  border: 2px solid #f3b659;
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgba(20, 12, 6, 0.85);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tutorial-hint-pill.hidden {
+  display: none;
+}
+
+.pixel-btn.is-tutorial-continue {
+  background: #d9822b;
+  border-color: #382010;
+  color: #fdf6e9;
+  font-weight: bold;
+}
+
+.pixel-btn.is-tutorial-continue:disabled {
+  background: #6b5340;
+  color: #cbb9a4;
+  opacity: 0.65;
+  cursor: not-allowed;
+}

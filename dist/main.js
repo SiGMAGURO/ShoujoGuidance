@@ -21,6 +21,7 @@ import { i18n } from './i18n.js';
 import { computeForceMapLayout, resolveRectCollisions } from './mapLayout.js';
 import { modalManager } from './modal.js';
 import { StorageManager, MAX_RUN_LOGS } from './storage.js';
+import { TutorialController, TUTORIAL_FIXED } from './tutorial.js';
 import {
   buildVitalOrbHtml as renderVitalOrbHtml,
   clamp,
@@ -123,6 +124,15 @@ class DioramaApp {
     (msg) => this.showToast(msg),
     () => this.devOptionsEnabled
   );
+  tutorial = new TutorialController(this);
+
+  getSceneById(sid) {
+    return gameData.scenes.get(sid) || null;
+  }
+
+  getCharById(cid) {
+    return gameData.characters.get(cid) || null;
+  }
 
   async init() {
     const sfxVol = this.meta.sfxEnabled === false ? 0 : (this.meta.sfxVolume ?? 0.5);
@@ -272,6 +282,7 @@ class DioramaApp {
       this.selectedHotspotId = null;
       this.selectedStageCharId = null;
       this.renderSandboxView();
+      this.tutorial.notify('map_opened');
     });
 
     document.getElementById('btn-mystic-dev-unlock-all')?.addEventListener('click', () => {
@@ -286,7 +297,11 @@ class DioramaApp {
       if (this.mysticPrimaryTab === tab) return;
       soundFX.playClick();
       this.mysticPrimaryTab = tab;
+      if (this.tutorial.isActive() && tab === 'items') {
+        this.mysticSubTabs.items = 'shop';
+      }
       this.renderMysticPowerPanel();
+      this.tutorial.notify('mystic_tab_changed', { tab });
     });
 
     document.getElementById('mystic-sub-tabs')?.addEventListener('click', (e) => {
@@ -297,6 +312,7 @@ class DioramaApp {
       soundFX.playClick();
       this.mysticSubTabs[this.mysticPrimaryTab] = sub;
       this.renderMysticPowerPanel();
+      this.tutorial.notify('mystic_subtab_changed', { subTab: sub });
     });
 
     let waitBtnPressedWhileTransitioning = false;
@@ -330,6 +346,16 @@ class DioramaApp {
         e.stopPropagation();
         return;
       }
+      if (this.tutorial.isActive()) {
+        soundFX.playClick();
+        this.tutorial.handleContinue();
+        return;
+      }
+      if (this.tutorial.isSandboxFreeMode()) {
+        soundFX.playConfirm();
+        this.startFormalDay1FromTutorial();
+        return;
+      }
       soundFX.playPhaseAdvance();
       if (this.viewingMystic) {
         this.toggleMysticPower(false, () => {
@@ -344,12 +370,14 @@ class DioramaApp {
       if (this.isPhaseTransitioning || this.isInterveneHandOpen()) return;
       soundFX.playClick();
       this.advanceSelectedCharacterAction();
+      this.tutorial.notify('observe_action_done');
     });
 
     document.getElementById('btn-act-intervene')?.addEventListener('click', () => {
       if (this.isPhaseTransitioning) return;
       soundFX.playClick();
       this.openActionPoolInterveneModal();
+      this.tutorial.notify('intervene_hand_opened');
     });
 
     document.getElementById('btn-map-char-toggle')?.addEventListener('click', () => {
@@ -364,6 +392,7 @@ class DioramaApp {
         if (locator) locator.classList.toggle('is-expanded', this.mapCharDrawerExpanded);
         if (toggleBtn) toggleBtn.textContent = this.mapCharDrawerExpanded ? '▲' : '▼';
       }
+      this.tutorial.notify('char_drawer_toggled', { expanded: this.mapCharDrawerExpanded });
     });
   }
 
@@ -400,7 +429,9 @@ class DioramaApp {
   }
 
   renderMainMenu() {
-    this.activeRun = StorageManager.loadActiveRun();
+    if (!StorageManager.tutorialWriteLocked) {
+      this.activeRun = StorageManager.loadActiveRun();
+    }
     this.resetRuntimeSomatosensoryState();
 
     /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('.lang-pill')).forEach((btn) => {
@@ -558,11 +589,18 @@ class DioramaApp {
         </div>
       </details>
       <div class="modal-action-row">
+        ${this.hasTutorialBuiltinAssets() ? `<button id="btn-newgame-tutorial" class="pixel-btn secondary">${i18n.t('tutorial.btn_start_modal')}</button>` : ''}
         <button id="btn-newgame-confirm" class="pixel-btn primary">${i18n.t('new_game_modal.start_btn')}</button>
       </div>
     `;
 
     const body = this.showModal(i18n.t('new_game_modal.title'), 'new_game', html);
+
+    body.querySelector('#btn-newgame-tutorial')?.addEventListener('click', () => {
+      soundFX.playConfirm();
+      this.closeModal();
+      this.startTutorialNewRun();
+    });
 
     const updateCounts = () => {
       const sCount = body.querySelectorAll('.new-game-scene-chk:checked').length;
@@ -591,6 +629,194 @@ class DioramaApp {
       this.closeModal();
       this.enterSandboxView();
     });
+  }
+
+  hasTutorialBuiltinAssets() {
+    return (
+      gameData.characters.has(TUTORIAL_FIXED.char1Id) &&
+      gameData.characters.has(TUTORIAL_FIXED.char2Id) &&
+      gameData.scenes.has(TUTORIAL_FIXED.hotspotSceneId) &&
+      gameData.itemCards.has(TUTORIAL_FIXED.shopItemId)
+    );
+  }
+
+  startTutorialNewRun() {
+    const builtInScenes = Array.from(gameData.scenes.values())
+      .filter((s) => !s._source || s._source === 'builtin')
+      .map((s) => s.id);
+    const builtInChars = Array.from(gameData.characters.values())
+      .filter((c) => !c._source || c._source === 'builtin')
+      .map((c) => c.id);
+    if (builtInScenes.length === 0 || builtInChars.length === 0 || !this.hasTutorialBuiltinAssets()) {
+      this.openNewGameModal();
+      return;
+    }
+
+    StorageManager.setTutorialWriteLocked(true);
+    this.startNewRun(builtInScenes, builtInChars);
+    const run = this.activeRun;
+    if (!run) return;
+
+    const targetScene = gameData.scenes.get(TUTORIAL_FIXED.hotspotSceneId);
+    const fallbackHs = targetScene?.hotspots?.find((h) => h.id !== TUTORIAL_FIXED.hotspotId);
+    for (const cid of builtInChars) {
+      const ch = gameData.characters.get(cid);
+      if (!ch) continue;
+      const st = StorageManager.getEffectiveStats(ch, run);
+      if (st.currentSceneId === TUTORIAL_FIXED.hotspotSceneId && st.currentHotspotId === TUTORIAL_FIXED.hotspotId) {
+        if (fallbackHs) {
+          StorageManager.recordCharacterStatMutation(run, ch, 'currentHotspotId', fallbackHs.id);
+        } else {
+          const altScene = builtInScenes.find((sid) => sid !== TUTORIAL_FIXED.hotspotSceneId);
+          if (altScene) {
+            StorageManager.recordCharacterStatMutation(run, ch, 'currentSceneId', altScene);
+            StorageManager.recordCharacterStatMutation(run, ch, 'currentHotspotId', '');
+          }
+        }
+      }
+    }
+
+    const char1 = gameData.characters.get(TUTORIAL_FIXED.char1Id);
+    if (char1) {
+      StorageManager.recordCharacterStatMutation(run, char1, 'currentEventId', TUTORIAL_FIXED.char1Event);
+      StorageManager.recordCharacterStatMutation(run, char1, 'currentEventCombo', [TUTORIAL_FIXED.char1Event]);
+      StorageManager.recordCharacterStatMutation(run, char1, 'currentActionId', 'root');
+      if (gameData.actionCards.has('act_wash_groom')) {
+        StorageManager.recordCharacterStatMutation(run, char1, 'nextActionId', 'act_wash_groom');
+      }
+      const st1 = StorageManager.getEffectiveStats(char1, run);
+      if (!st1.equippedCostumes?.[TUTORIAL_FIXED.char1CostumeSlot]) {
+        const ownedTop = (st1.ownedItems || []).find((it) => {
+          const itemId = Array.isArray(it) ? it[0] : it;
+          const card = gameData.itemCards.get(itemId);
+          return card && card.itemType === 'costume' && card.costumeSlot === TUTORIAL_FIXED.char1CostumeSlot;
+        });
+        if (ownedTop) {
+          const topId = Array.isArray(ownedTop) ? ownedTop[0] : ownedTop;
+          StorageManager.recordCharacterStatMutation(run, char1, 'equippedCostumes', {
+            ...(st1.equippedCostumes || {}),
+            [TUTORIAL_FIXED.char1CostumeSlot]: topId
+          });
+        }
+      }
+    }
+
+    const hsName = targetScene?.hotspots?.find((h) => h.id === TUTORIAL_FIXED.hotspotId)?.name;
+    const hsLabel = hsName ? i18n.resolve(hsName) : TUTORIAL_FIXED.hotspotId;
+    run.mysticTasks = {
+      dailyCycle: 0,
+      weeklyCycle: 0,
+      gatheringSeenKeys: [],
+      outdoorSeenKeys: [],
+      daily: [
+        {
+          id: 'tut_daily_1',
+          type: 'daily_inspect_hotspot',
+          tier: 1,
+          reward: 1,
+          goal: 1,
+          progress: 0,
+          completed: false,
+          params: { hotspotId: TUTORIAL_FIXED.hotspotId, hotspotName: hsLabel }
+        },
+        {
+          id: 'tut_daily_2',
+          type: 'daily_observe_part',
+          tier: 1,
+          reward: 1,
+          goal: 1,
+          progress: 0,
+          completed: false,
+          params: { partId: TUTORIAL_FIXED.char1Part }
+        },
+        {
+          id: 'tut_daily_3',
+          type: 'daily_costume_inspect',
+          tier: 1,
+          reward: 1,
+          goal: 1,
+          progress: 0,
+          completed: false,
+          params: { charId: TUTORIAL_FIXED.char1Id, slot: TUTORIAL_FIXED.char1CostumeSlot }
+        },
+        {
+          id: 'tut_daily_4',
+          type: 'daily_vital_peek',
+          tier: 1,
+          reward: 1,
+          goal: 1,
+          progress: 0,
+          completed: false,
+          params: { charId: TUTORIAL_FIXED.char1Id }
+        },
+        {
+          id: 'tut_daily_5',
+          type: 'daily_observe_event',
+          tier: 1,
+          reward: 1,
+          goal: 1,
+          progress: 0,
+          completed: false,
+          params: { charId: TUTORIAL_FIXED.char1Id, eventId: TUTORIAL_FIXED.char1Event }
+        }
+      ],
+      weekly: [
+        {
+          id: 'tut_weekly_1',
+          type: 'weekly_shop_collector',
+          tier: 1,
+          reward: 10,
+          goal: 1,
+          progress: 0,
+          completed: false,
+          params: { rarity: 0 }
+        },
+        {
+          id: 'tut_weekly_2',
+          type: 'weekly_place_item_hotspot',
+          tier: 1,
+          reward: 10,
+          goal: 1,
+          progress: 0,
+          completed: false,
+          params: { hotspotId: TUTORIAL_FIXED.hotspotId, hotspotName: hsLabel }
+        }
+      ]
+    };
+
+    run.logs = [
+      ['l', '', i18n.t('tutorial.log_intro', { day: 1, phase: i18n.t('phases.1') })]
+    ];
+
+    this.tutorial.start();
+    this.enterSandboxView();
+  }
+
+  completeTutorialFlow() {
+    if (!this.tutorial.isActive()) return;
+    this.appendLog(['l', '', i18n.t('tutorial.log_finish')]);
+    this.tutorial.enterFreeMode();
+    this.renderSandboxView();
+  }
+
+  startFormalDay1FromTutorial() {
+    this.tutorial.finish();
+    StorageManager.setTutorialWriteLocked(false);
+    if (this.meta) {
+      this.meta.tutorialCompleted = true;
+      StorageManager.saveMeta(this.meta);
+    }
+    const builtInScenes = Array.from(gameData.scenes.values())
+      .filter((s) => !s._source || s._source === 'builtin')
+      .map((s) => s.id);
+    const builtInChars = Array.from(gameData.characters.values())
+      .filter((c) => !c._source || c._source === 'builtin')
+      .map((c) => c.id);
+    this.startNewRun(
+      builtInScenes.length > 0 ? builtInScenes : Array.from(gameData.scenes.keys()),
+      builtInChars.length > 0 ? builtInChars : Array.from(gameData.characters.keys())
+    );
+    this.enterSandboxView();
   }
 
   startNewRun(enabledSceneIds, enabledCharIds) {
@@ -1327,6 +1553,10 @@ class DioramaApp {
   exitSandboxView() {
     this.cancelPhaseTransition();
     this.stopSomaticCycleLoop();
+    if (this.tutorial.isActive() || this.tutorial.isSandboxFreeMode()) {
+      this.tutorial.finish();
+      StorageManager.setTutorialWriteLocked(false);
+    }
     this.resetMysticPowerState();
     this.selectedStageCharId = null;
     this.selectedHotspotId = null;
@@ -1394,6 +1624,7 @@ class DioramaApp {
       }
       this.isMysticTransitioning = false;
       this.renderSandboxView();
+      this.tutorial.notify(this.viewingMystic ? 'mystic_opened' : 'map_opened');
       if (typeof onComplete === 'function') {
         onComplete();
       }
@@ -1503,6 +1734,7 @@ class DioramaApp {
         bodyEl.replaceChildren(box);
       }
     }
+    this.tutorial.scheduleRefresh();
   }
 
   getMysticTaskTierConfigs(scope) {
@@ -2088,12 +2320,14 @@ class DioramaApp {
     const listEl = document.createElement('div');
     listEl.className = 'mystic-talent-list';
 
-    for (const task of tasks) {
+    for (let tIdx = 0; tIdx < tasks.length; tIdx += 1) {
+      const task = tasks[tIdx];
       const { title, desc } = this.formatMysticTaskText(task);
       const pct = Math.min(100, Math.round((Math.min(task.goal, task.progress || 0) / Math.max(1, task.goal)) * 100));
 
       const card = document.createElement('div');
       card.className = `mystic-talent-card ${task.completed ? 'is-unlocked' : ''}`;
+      card.dataset.tutorialTask = `${activeSub === 'weekly' ? 'weekly' : 'daily'}_${tIdx + 1}`;
 
       const left = document.createElement('div');
       left.className = 'mystic-talent-left';
@@ -2398,6 +2632,7 @@ class DioramaApp {
    * @param {any} run
    */
   getMysticShopSlots(run) {
+    const shopItem = this.tutorial.isActive() ? gameData.itemCards.get(TUTORIAL_FIXED.shopItemId) : null;
     const placeables = Array.from(gameData.itemCards.values()).filter(
       (it) => it && (it.itemType === 'decor' || it.itemType === 'toy')
     );
@@ -2477,6 +2712,15 @@ class DioramaApp {
     }
 
     const purchasedSet = new Set(Array.isArray(run?.mysticItems?.shopPurchased) ? run.mysticItems.shopPurchased : []);
+    if (this.tutorial.isActive() && shopItem && slots.length > 0) {
+      slots[0] = {
+        slotIndex: 0,
+        cycleId: 0,
+        item: shopItem,
+        duration: 12,
+        expiresAt: 12
+      };
+    }
     return slots
       .filter((sl) => sl.item)
       .map((sl) => {
@@ -2653,6 +2897,7 @@ class DioramaApp {
       run
     );
     this.renderMysticPowerPanel();
+    this.tutorial.notify('shop_bought', { itemId: slotInfo.item.id });
   }
 
   /**
@@ -2724,6 +2969,7 @@ class DioramaApp {
       const card = document.createElement('div');
       const isShopTask = this.isShopItemTaskTarget(this.activeRun, sl);
       card.className = `mystic-talent-card ${sl.purchased ? 'is-unlocked' : canBuy ? 'is-unlockable' : 'is-locked'}${isShopTask ? ' is-task-target' : ''}`;
+      card.dataset.tutorialShopSlot = String(sl.slotIndex);
 
       const left = document.createElement('div');
       left.className = 'mystic-talent-left';
@@ -3043,6 +3289,7 @@ class DioramaApp {
         const placeBtn = document.createElement('button');
         placeBtn.type = 'button';
         placeBtn.className = 'pixel-btn small primary';
+        placeBtn.dataset.tutorialPlaceItem = item.id;
         placeBtn.style.minHeight = '28px';
         placeBtn.style.padding = '2px 7px';
         placeBtn.style.fontSize = '0.72rem';
@@ -3171,6 +3418,7 @@ class DioramaApp {
     this.advanceMysticTasks((t) => (t.type === 'weekly_place_item_hotspot' && t.params?.hotspotId === hs.id ? 1 : 0), run);
     this.showToast(i18n.t('hotspot_panel.placed_toast', { item: itemName, hotspot: hsName }));
     this.renderSandboxView();
+    this.tutorial.notify('item_placed', { hotspotId: hs.id, itemId: item.id });
   }
 
   /**
@@ -3815,6 +4063,7 @@ class DioramaApp {
     soundFX.playUnlock();
     this.renderMysticPowerPanel();
     this.syncSandboxActionDeckButtons();
+    this.tutorial.notify('talent_unlocked', { talentId });
   }
 
   unlockAllMysticTalentsDev() {
@@ -3939,6 +4188,7 @@ class DioramaApp {
       const card = document.createElement('div');
       const isNewUnlockable = item.status === 'unlockable' && unseenKeys.has(this.getTalentSeenKey(item, mysticLevel));
       card.className = `mystic-talent-card is-${item.status}${isNewUnlockable ? ' is-unobserved' : ''}`;
+      card.dataset.tutorialTalent = item.id;
 
       const left = document.createElement('div');
       left.className = 'mystic-talent-left';
@@ -4214,6 +4464,7 @@ class DioramaApp {
         (t) => (t.type === 'daily_costume_inspect' && t.params?.charId === charDef.id && t.params?.slot === slot ? 1 : 0),
         run
       );
+      this.tutorial.notify('costume_inspected', { charId: charDef.id, slot });
     }
 
     if (this.devOptionsEnabled) {
@@ -4981,6 +5232,7 @@ class DioramaApp {
           if (t.type === 'daily_observe_part' && t.params?.partId === partId) return 1;
           return 0;
         }, this.activeRun);
+        this.tutorial.notify('part_observed', { charId: charDef.id, partId });
       }
       if (!this.devOptionsEnabled && this.activeRun) {
         const obsList = Array.isArray(this.activeRun.observedPartsByCharInPhase?.[charDef.id])
@@ -5475,6 +5727,7 @@ class DioramaApp {
         wrap.outerHTML = this.buildVitalOrbHtml(this.charVitalMode, nextTel);
         this.bindVitalOrbEvents(hotspotLayer, charDef, latestSt);
       }
+      this.tutorial.notify('vital_toggled');
     });
   }
 
@@ -6073,6 +6326,7 @@ class DioramaApp {
             this.unlockAchievement('ach_first_observe');
             this.advanceMysticTasks((t) => (t.type === 'daily_inspect_hotspot' && t.params?.hotspotId === hs.id ? 1 : 0), run);
             this.renderSandboxView();
+            this.tutorial.notify('hotspot_inspected', { sceneId: scene.id, hotspotId: hs.id });
           });
         });
 
@@ -6183,6 +6437,10 @@ class DioramaApp {
         .join('');
       consoleEl.scrollTop = 0;
     }
+    if (this.tutorial.isActive() || this.tutorial.isSandboxFreeMode()) {
+      this.tutorial.syncWaitButton();
+    }
+    this.tutorial.scheduleRefresh();
   }
 
   renderMapCharLocator(run) {
@@ -6243,6 +6501,7 @@ class DioramaApp {
         this.handleStageCharToyPickup(this.activeRun, c);
         this.appendLog(['b', c.id]);
         this.renderSandboxView();
+        this.tutorial.notify('char_selected', { charId: c.id });
       });
     });
   }
@@ -6710,6 +6969,7 @@ class DioramaApp {
           this.appendLog(['m', sid]);
         }
         this.renderSandboxView();
+        this.tutorial.notify('scene_entered', { sceneId: sid });
       });
     });
   }
@@ -7030,6 +7290,9 @@ class DioramaApp {
         'btn-act-wait',
         this.isPhaseTransitioning ? i18n.t('sandbox.btn_cancel_phase') : i18n.t('sandbox.btn_next_phase')
       );
+    }
+    if (this.tutorial.isActive() || this.tutorial.isSandboxFreeMode()) {
+      this.tutorial.syncWaitButton();
     }
   }
 
@@ -7910,6 +8173,7 @@ class DioramaApp {
               this._intervenePickingLocked = false;
               overlay.remove();
               this.syncSandboxActionDeckButtons();
+              this.tutorial.notify('intervene_executed', { charId: charDef.id });
             }, 300);
           }, 460);
         });
