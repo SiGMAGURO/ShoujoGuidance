@@ -3656,6 +3656,10 @@ body {
   color: var(--accent-crimson);
 }
 
+.char-owned-items-btn {
+  grid-column: 1 / -1;
+}
+
 .costume-slot-btn.is-empty .costume-slot-btn.is-empty:not(:disabled) {
   cursor: pointer;
   opacity: 0.86;

@@ -717,7 +717,7 @@ class DioramaApp {
           goal: 1,
           progress: 0,
           completed: false,
-          params: { hotspotId: TUTORIAL_FIXED.hotspotId, hotspotName: hsLabel }
+          params: { hotspotId: TUTORIAL_FIXED.hotspotId }
         },
         {
           id: 'tut_daily_2',
@@ -779,13 +779,13 @@ class DioramaApp {
           goal: 1,
           progress: 0,
           completed: false,
-          params: { hotspotId: TUTORIAL_FIXED.hotspotId, hotspotName: hsLabel }
+          params: { hotspotId: TUTORIAL_FIXED.hotspotId }
         }
       ]
     };
 
     run.logs = [
-      ['l', '', i18n.t('tutorial.log_intro', { day: 1, phase: i18n.t('phases.1') })]
+      ['t', 'tutorial.log_intro', { day: 1, phase: 1 }]
     ];
 
     this.tutorial.start();
@@ -794,7 +794,7 @@ class DioramaApp {
 
   completeTutorialFlow() {
     if (!this.tutorial.isActive()) return;
-    this.appendLog(['l', '', i18n.t('tutorial.log_finish')]);
+    this.appendLog(['t', 'tutorial.log_finish']);
     this.tutorial.enterFreeMode();
     this.renderSandboxView();
   }
@@ -1884,7 +1884,7 @@ class DioramaApp {
               if (!hs) return null;
               return {
                 goal: 1,
-                params: { hotspotId: hs.hotspotId, hotspotName: hs.name },
+                params: { hotspotId: hs.hotspotId },
                 targetKey: hs.hotspotId
               };
             }
@@ -1959,7 +1959,7 @@ class DioramaApp {
               if (!hs) return null;
               return {
                 goal: 1,
-                params: { hotspotId: hs.hotspotId, hotspotName: hs.name },
+                params: { hotspotId: hs.hotspotId },
                 targetKey: hs.hotspotId
               };
             }
@@ -2180,13 +2180,23 @@ class DioramaApp {
     const slotName = p.slot ? slotNames[p.slot] || p.slot : '';
     const actionDef = p.actionId ? gameData.actionCards.get(p.actionId) : null;
     const actionName = actionDef ? i18n.resolve(actionDef.name) : p.actionId || '';
+    let hotspotName = '';
+    if (p.hotspotId) {
+      for (const sc of gameData.scenes.values()) {
+        const hs = (sc.hotspots || []).find((h) => h.id === p.hotspotId);
+        if (hs) {
+          hotspotName = i18n.resolve(hs.name);
+          break;
+        }
+      }
+    }
 
     const vars = {
       goal: task.goal,
       char: charName,
       part: partName,
       event: eventName,
-      hotspot: p.hotspotName || p.hotspotId || '',
+      hotspot: hotspotName || p.hotspotName || p.hotspotId || '',
       slot: slotName,
       action: actionName,
       limit: p.limit ?? 1,
@@ -3320,6 +3330,23 @@ class DioramaApp {
    */
   openHotspotItemDetailModal(item, placement = null) {
     if (!item) return;
+    if (placement && item.itemType === 'decor') {
+      const maxTrig = Math.max(0, Math.round(Number(item.triggerCount ?? 1)));
+      const maxDur = Math.max(0, Math.round(Number(item.durationPhases ?? 1)));
+      this.appendLog([
+        'd',
+        item.id,
+        placement.remainingTriggers ?? maxTrig,
+        placement.remainingPhases ?? maxDur
+      ]);
+      return;
+    }
+    this.appendLog(['d', item.id]);
+  }
+
+  formatHotspotItemDetailLog(itemId, remTrig = null, remPhases = null) {
+    const item = itemId ? gameData.itemCards.get(itemId) : null;
+    if (!item) return '';
     const rarityLv = Math.min(3, Math.max(0, Math.round(Number(item.rarity ?? 0))));
     const rarityLabel = i18n.t(`mystic.rarity_${rarityLv}`);
     const typeLabel =
@@ -3333,16 +3360,17 @@ class DioramaApp {
       metaParts.push(i18n.t('hotspot_panel.detail_scope', { scope: scopeLabel }));
       const maxTrig = Math.max(0, Math.round(Number(item.triggerCount ?? 1)));
       const maxDur = Math.max(0, Math.round(Number(item.durationPhases ?? 1)));
-      if (placement) {
+      const hasPlacement = remTrig !== null && remTrig !== undefined && remPhases !== null && remPhases !== undefined;
+      if (hasPlacement) {
         metaParts.push(
           maxTrig === 0
             ? i18n.t('hotspot_panel.detail_triggers', { val: i18n.t('hotspot_panel.detail_unlimited') })
-            : i18n.t('hotspot_panel.detail_triggers_rem', { cur: placement.remainingTriggers ?? maxTrig, max: maxTrig })
+            : i18n.t('hotspot_panel.detail_triggers_rem', { cur: remTrig, max: maxTrig })
         );
         metaParts.push(
           maxDur === 0
             ? i18n.t('hotspot_panel.detail_duration', { val: i18n.t('hotspot_panel.detail_unlimited') })
-            : i18n.t('hotspot_panel.detail_duration_rem', { cur: placement.remainingPhases ?? maxDur, max: maxDur })
+            : i18n.t('hotspot_panel.detail_duration_rem', { cur: remPhases, max: maxDur })
         );
       } else {
         metaParts.push(
@@ -3375,7 +3403,7 @@ class DioramaApp {
     if (metaParts.length > 0) {
       lines.push(`▶ ${metaParts.join('｜')}`);
     }
-    this.appendLog(['l', '', lines.filter(Boolean).join('\n')]);
+    return lines.filter(Boolean).join('\n');
   }
 
   /**
@@ -4335,6 +4363,49 @@ class DioramaApp {
     };
   }
 
+  getCharacterOwnedToyWeights(st) {
+    const entries = [];
+    for (const tuple of st?.ownedItems || []) {
+      if (!Array.isArray(tuple) || !tuple[0]) continue;
+      const itemId = String(tuple[0]);
+      const rawWeight = tuple.length >= 3 ? tuple[2] : tuple[1];
+      if (tuple.length >= 3 && Number(tuple[1] ?? 0) <= 0) continue;
+      const weight = Number(rawWeight ?? 0);
+      if (!(weight > 0)) continue;
+      const item = gameData.itemCards.get(itemId);
+      if (!item || item.itemType !== 'toy') continue;
+      entries.push({ item, weight });
+    }
+    return entries;
+  }
+
+  logCharacterOwnedItems(charDef) {
+    if (!this.activeRun || !charDef) return;
+    this.appendLog(['i', charDef.id]);
+  }
+
+  formatCharacterOwnedItemsLog(charId) {
+    const charDef = charId ? gameData.characters.get(charId) : null;
+    if (!this.activeRun || !charDef) return '';
+    const st = StorageManager.getEffectiveStats(charDef, this.activeRun);
+    const cname = i18n.resolve(charDef.name);
+    const entries = this.getCharacterOwnedToyWeights(st);
+    if (entries.length === 0) {
+      return i18n.t('char_panel.owned_items_empty', { name: cname });
+    }
+    const totalW = 1 + entries.reduce((sum, e) => sum + e.weight, 0);
+    const lines = [
+      i18n.t('char_panel.owned_items_log_header', { name: cname }),
+      ...entries.map(({ item, weight }) =>
+        i18n.t('char_panel.owned_items_log_entry', {
+          item: i18n.resolve(item.name),
+          prob: Math.round((weight / totalW) * 100)
+        })
+      )
+    ];
+    return lines.join('\n');
+  }
+
   getCharacterCostumeStateTags(st) {
     const eq = this.getEffectiveEquippedCostumes(st);
     return [
@@ -5038,24 +5109,30 @@ class DioramaApp {
       { slot: 'panties', label: i18n.t('char_panel.slot_panties') }
     ];
 
-    const costumeDockHtml = costumeSlots
-      .map(({ slot, label }) => {
-        const itemId = equipped[slot];
-        const item = itemId ? gameData.itemCards.get(itemId) : undefined;
-        const ownedList = this.getOwnedCostumesForSlot(st, slot);
-        const isTaskCostume = Boolean(item && taskFlags.costumeSlots.has(slot));
-        if (!item && ownedList.length === 0) {
-          return `
+    const ownedToys = this.getCharacterOwnedToyWeights(st);
+    const costumeDockHtml =
+      costumeSlots
+        .map(({ slot, label }) => {
+          const itemId = equipped[slot];
+          const item = itemId ? gameData.itemCards.get(itemId) : undefined;
+          const ownedList = this.getOwnedCostumesForSlot(st, slot);
+          const isTaskCostume = Boolean(item && taskFlags.costumeSlots.has(slot));
+          if (!item && ownedList.length === 0) {
+            return `
           <button type="button" class="costume-slot-btn is-empty" data-slot="${slot}" disabled>
             <span class="costume-slot-tag">${label}</span>
           </button>`;
-        }
-        return `
+          }
+          return `
         <button type="button" class="costume-slot-btn${item ? '' : ' is-empty'}${isTaskCostume ? ' is-task-target' : ''}" data-slot="${slot}" data-itemid="${item ? itemId : ''}">
           <span class="costume-slot-tag">${label}</span>
         </button>`;
-      })
-      .join('');
+        })
+        .join('') +
+      `
+        <button type="button" id="btn-char-owned-items" class="costume-slot-btn char-owned-items-btn${ownedToys.length === 0 ? ' is-empty' : ''}">
+          <span class="costume-slot-tag">${i18n.t('char_panel.btn_owned_items')}</span>
+        </button>`;
 
     this.ensureValidVitalOrbMode(st);
     const telemetry = this.computeVitalTelemetry(charDef, st);
@@ -5273,7 +5350,7 @@ class DioramaApp {
 
     const bindCostumeButtons = () => {
       hotspotLayer
-        .querySelectorAll('.costume-slot-btn:not(:disabled)')
+        .querySelectorAll('.costume-slot-btn[data-slot]:not(:disabled)')
         .forEach((btn) => {
           btn.addEventListener('click', () => {
             const slot = /** @type {HTMLElement} */ (btn).dataset.slot;
@@ -5282,6 +5359,10 @@ class DioramaApp {
             this.openCostumeItemModal(charDef, slot);
           });
         });
+      hotspotLayer.querySelector('#btn-char-owned-items')?.addEventListener('click', () => {
+        soundFX.playClick();
+        this.logCharacterOwnedItems(charDef);
+      });
     };
 
     if (
@@ -7328,25 +7409,29 @@ class DioramaApp {
       kws.includes('masturbation_insert') ||
       (actCat === 'lewd' && kws.includes('hymen') && !kws.includes('observe_action'));
     if (!usedToy && needsToyPick) {
-      const ownedSet = new Set(
-        (Array.isArray(st.ownedItems) ? st.ownedItems : [])
-          .filter((entry) => Array.isArray(entry) && entry[0] && Number(entry[1] ?? 0) > 0)
-          .map((entry) => String(entry[0]))
-      );
       const wl = Array.isArray(actionCard.itemWhitelist) && actionCard.itemWhitelist.length > 0
         ? new Set(actionCard.itemWhitelist)
         : null;
-      const availableToys = Array.from(gameData.itemCards.values()).filter(
-        (item) =>
-          item.itemType === 'toy' &&
-          ownedSet.has(item.id) &&
-          (!wl || wl.has(item.id))
+      const availableToys = this.getCharacterOwnedToyWeights(st).filter(
+        (entry) => !wl || wl.has(entry.item.id)
       );
       if (availableToys.length > 0) {
         const toyRng = createSeededRng(
           hashSeed(getPhaseSeed(run), 'toy', charDef.id, actionCard.id, run.logs.length)
         );
-        usedToy = availableToys[Math.floor(toyRng() * availableToys.length)];
+        const totalToyW = 1 + availableToys.reduce((sum, e) => sum + e.weight, 0);
+        let roll = toyRng() * totalToyW;
+        if (roll >= 1) {
+          roll -= 1;
+          usedToy = availableToys[availableToys.length - 1].item;
+          for (const entry of availableToys) {
+            roll -= entry.weight;
+            if (roll <= 0) {
+              usedToy = entry.item;
+              break;
+            }
+          }
+        }
       }
     }
     if (usedToy && usedToy.itemType === 'toy') {
@@ -8152,15 +8237,7 @@ class DioramaApp {
             if (!run.interveneLockedCharsInPhase.includes(charDef.id)) {
               run.interveneLockedCharsInPhase.push(charDef.id);
             }
-            const failLine = i18n.t('intervene.fail_summary', {
-              char: cname,
-              action: i18n.resolve(card.name)
-            });
-            const fullFailLog = i18n.t('intervene.fail_rate_log', {
-              summary: failLine,
-              rate: Math.round(successRate * 100)
-            });
-            this.appendLog(['l', '', fullFailLog]);
+            this.appendLog(['f', charDef.id, card.id, Math.round(successRate * 100)]);
             StorageManager.saveActiveRun(run);
             this.showToast(i18n.t('intervene.fail_toast', { char: cname, action: i18n.resolve(card.name) }));
           } else {
@@ -9340,6 +9417,36 @@ class DioramaApp {
           })
         ) || i18n.resolve(card.description) || i18n.resolve(card.name);
       return this.formatCharPrefixedLog(c, text);
+    }
+    if (kind === 'd') {
+      const [, itemId, remTrig, remPhases] = entry;
+      return this.formatHotspotItemDetailLog(itemId, remTrig, remPhases);
+    }
+    if (kind === 'i') {
+      const [, charId] = entry;
+      return this.formatCharacterOwnedItemsLog(charId);
+    }
+    if (kind === 'f') {
+      const [, cid, actId, ratePct] = entry;
+      const c = cid ? gameData.characters.get(cid) : null;
+      const card = actId ? gameData.actionCards.get(actId) : null;
+      const summary = i18n.t('intervene.fail_summary', {
+        char: c ? i18n.resolve(c.name) : String(cid || ''),
+        action: card ? i18n.resolve(card.name) : String(actId || '')
+      });
+      return i18n.t('intervene.fail_rate_log', {
+        summary,
+        rate: Number(ratePct ?? 0)
+      });
+    }
+    if (kind === 't') {
+      const [, key, params] = entry;
+      if (!key) return '';
+      const resolvedParams = params && typeof params === 'object' ? { ...params } : {};
+      if (key === 'tutorial.log_intro' && typeof resolvedParams.phase === 'number') {
+        resolvedParams.phase = i18n.t(`phases.${resolvedParams.phase}`);
+      }
+      return i18n.t(String(key), resolvedParams);
     }
     if (kind === 'l') {
       const [, cid, line] = entry;

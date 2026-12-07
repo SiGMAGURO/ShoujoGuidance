@@ -314,7 +314,11 @@
     "costume_log_equipped": "【服裝 · {slot}】{item}（{name} 穿著中）\n{desc}",
     "costume_log_empty": "【服裝 · {slot}】{name} 目前未穿著{slot}。",
     "costume_log_dev_equip": "【服裝 · {slot}】{name} 換上了「{item}」。",
-    "costume_log_dev_unequip": "【服裝 · {slot}】{name} 脫下了「{item}」。"
+    "costume_log_dev_unequip": "【服裝 · {slot}】{name} 脫下了「{item}」。",
+    "btn_owned_items": "持有道具",
+    "owned_items_empty": "【{name} · 持有道具】目前沒有持有任何玩具道具。",
+    "owned_items_log_header": "【{name} · 持有道具】",
+    "owned_items_log_entry": "・{item}（使用機率 {prob}%）"
   },
   "intervene": {
     "fail_summary": "【干涉失效】「{action}」未能對{char}生效，她的行動未受影響...",

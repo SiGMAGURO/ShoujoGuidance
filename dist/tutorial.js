@@ -502,7 +502,8 @@ export class TutorialController {
   advanceStep(logKey = null, logParams = null) {
     if (!this.active) return;
     if (logKey) {
-      this.app.appendLog(['l', '', i18n.t(logKey, logParams || {})]);
+      const hasParams = logParams && typeof logParams === 'object' && Object.keys(logParams).length > 0;
+      this.app.appendLog(hasParams ? ['t', logKey, logParams] : ['t', logKey]);
     }
     const steps = this.getSteps();
     if (this.stepIndex + 1 >= steps.length) {

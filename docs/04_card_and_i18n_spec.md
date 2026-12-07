@@ -37,7 +37,8 @@
   * 階段內的數值變動先暫存於 `stagedDiffs`，僅在推進新階段並決定好機率計畫（`nextPhasePlan`）後才打包為 `GitPhaseCommit` 寫入 `commits` 並執行存檔。
   * 系統自動保留最近 **7 天內**（`MAX_REWIND_DAYS = 7`）的 Commit 節點，支援透過「⏳ 時光機」還原至任一歷史階段起點（連同 `charDeltas`、`sceneWhitelistDeltas` 與 `logsSnapshot`）。
 * **精簡 Tuple 日誌（`logs`, `MAX_RUN_LOGS = 50`）**：
-  * 為了節省 `localStorage` 空間並支援跨語系即時渲染，日誌僅存結構化 Tuple（如 `['o', charId, partId, actionId, sceneId, hsId, stepIdx]`、`['a', ...]`、`['m', sid]`、`['b', charId]`、`['p', day, phase, movePairs]`），上限保留最新 **50** 條。
+  * 為了節省 `localStorage` 空間並支援跨語系即時渲染，日誌僅存結構化 Tuple（`['p', day, phase, movePairs]`、`['m', sid]`、`['b', charId]`、`['h', sid, hsId]`、`['o', charId, partId, actionId, sceneId, hsId, stepIdx]`、`['e', ...]`、`['a', ...]`、`['d', itemId, remTrig?, remPhases?]`、`['i', charId]`、`['f', charId, actionId, ratePct]`、`['t', i18nKey, params?]`），上限保留最新 **50** 條。
+  * **嚴禁將已解析之純文字字串直接寫入 `run.logs`**（禁止新增 `['l', '', text]`；`'l'` 僅保留供舊存檔相容讀取）。所有新增日誌一律只存 ID 或 i18n 鍵值，於 `resolveLogText()` 渲染時動態組裝。
 * **神秘之力狀態（不受時光機回溯）**：
   * `mysticLevel`、`mysticPoints`、`mysticUnlockedTalentIds`、`mysticTasks`、`mysticItems` 直接寫入 `RunSaveData` 並即時保存，不納入 `stagedDiffs` / `commits`。
 
