@@ -95,9 +95,14 @@
           <span id="menu-new-label" class="menu-btn-main">開啟新箱庭</span>
         </button>
 
-        <button id="btn-menu-collection" class="pixel-btn secondary menu-btn">
-          <span id="menu-collection-label" class="menu-btn-main">資料編輯器</span>
-        </button>
+        <div class="menu-grid-2col">
+          <button id="btn-menu-collection" class="pixel-btn secondary menu-btn">
+            <span id="menu-collection-label" class="menu-btn-main">資料編輯器</span>
+          </button>
+          <button id="btn-menu-reader" class="pixel-btn secondary menu-btn">
+            <span id="menu-reader-label" class="menu-btn-main">欣賞模式</span>
+          </button>
+        </div>
 
         <div class="menu-grid-2col">
           <button id="btn-menu-achievements" class="pixel-btn secondary menu-btn">
@@ -203,6 +208,34 @@
 
         <div class="sandbox-console-frame pixel-panel">
           <div id="sandbox-log-console" class="sandbox-console"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         欣賞模式視圖 (Appreciation / Story Reader View)
+         ========================================== -->
+    <section id="reader-view" class="view-screen hidden">
+      <header class="sandbox-topbar pixel-panel">
+        <div class="sandbox-time-info">
+          <button id="btn-reader-back" class="pixel-btn small secondary">返回</button>
+          <span id="reader-title-badge" class="day-badge">欣賞模式</span>
+        </div>
+        <div class="topbar-btn-group">
+          <button id="btn-reader-toggle-setup" class="pixel-btn small secondary">設定</button>
+          <button id="btn-reader-reroll" class="pixel-btn small secondary hidden">重抽</button>
+          <button id="btn-reader-copy" class="pixel-btn small primary hidden">複製</button>
+        </div>
+      </header>
+
+      <div class="reader-main-stack">
+        <div id="reader-setup-panel" class="reader-setup-panel pixel-panel"></div>
+        <div id="reader-stage-wrap" class="reader-stage-wrap hidden">
+          <div id="reader-vital-stage" class="reader-vital-stage pixel-panel"></div>
+          <div id="reader-log-stage" class="reader-log-stage pixel-panel"></div>
+          <nav class="reader-action-deck">
+            <button id="btn-reader-continue" class="pixel-btn primary full-width">繼續</button>
+          </nav>
         </div>
       </div>
     </section>

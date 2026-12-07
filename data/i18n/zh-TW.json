@@ -22,6 +22,7 @@
     "new_game": "開啟新箱庭",
     "mod_manager": "資料編輯器",
     "collection": "資料編輯器",
+    "reader": "欣賞模式",
     "achievements": "成就紀錄",
     "settings": "系統設定",
     "continue_has_save": "已有保存的箱庭紀錄"
@@ -82,7 +83,9 @@
     "reward_prefix": "解鎖獎勵：",
     "reset_btn": "重置成就紀錄",
     "confirm_reset_title": "確認重置成就紀錄",
-    "confirm_reset_msg": "確定要清空所有已達成的成就紀錄嗎？（不會影響行動與道具解鎖、系統設定與箱庭存檔）"
+    "confirm_reset_msg": "確定要清空所有已達成的成就紀錄嗎？（不會影響行動與道具解鎖、系統設定與箱庭存檔）",
+    "feature_locked_title": "尚未解鎖功能",
+    "feature_locked_msg": "需要先達成成就【{name}】（{desc}）才能開啟【{feature}】。"
   },
   "settings_modal": {
     "title": "系統設定",
@@ -414,5 +417,42 @@
     "hint_pick_intervene_card": "任選一張干涉行動卡",
     "btn_start_modal": "新手教學（使用內建場景與角色）",
     "btn_start_day1": "開始進入第 1 天（清晨）"
+  },
+  "reader": {
+    "title": "欣賞模式",
+    "btn_back": "返回",
+    "btn_setup": "設定",
+    "btn_reroll": "重抽",
+    "btn_copy": "複製",
+    "btn_start": "開始欣賞",
+    "btn_continue": "繼續",
+    "btn_charging": "力度累積中 {cur} / {req}",
+    "btn_done": "欣賞完畢（點擊重新開始）",
+    "copied_toast": "已複製目前已欣賞劇情至剪貼簿",
+    "field_char": "主角角色",
+    "field_scene": "舞台場景",
+    "field_hotspot": "詳細熱區",
+    "field_phase": "時段",
+    "field_crowd": "在場人數",
+    "crowd_alone": "獨處",
+    "crowd_public": "有旁人在場",
+    "field_costume": "初始著裝",
+    "costume_clothed": "完整著裝",
+    "costume_underwear": "僅內衣褲",
+    "costume_topless": "上空（僅下裝）",
+    "costume_nude": "全裸",
+    "field_virgin": "處女膜狀態",
+    "virgin_auto": "依角色原設定",
+    "virgin_yes": "保持處女",
+    "virgin_no": "非處女（已開發）",
+    "field_tone": "情感基調",
+    "tone_auto": "依角色原性格",
+    "tone_willing": "自願沉溺",
+    "tone_hesitant": "半推半就",
+    "tone_reluctant": "抗拒屈服",
+    "field_toy": "搭配玩具",
+    "toy_none": "無（純手指／自然）",
+    "field_goal": "劇情發展目標",
+    "intro_lead": "【{phase} · {scene}（{hotspot}）】{char}正待在這處空間之中。"
   }
 }

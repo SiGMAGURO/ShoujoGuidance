@@ -83,7 +83,9 @@
     "reward_prefix": "報酬：",
     "reset_btn": "実績記録をリセット",
     "confirm_reset_title": "実績記録リセットの確認",
-    "confirm_reset_msg": "達成済みの実績記録をすべて消去しますか？（行動・道具解放・システム設定・セーブデータは保持されます）"
+    "confirm_reset_msg": "達成済みの実績記録をすべて消去しますか？（行動・道具解放・システム設定・セーブデータは保持されます）",
+    "feature_locked_title": "機能未解放",
+    "feature_locked_msg": "【{feature}】を開くには実績【{name}】（{desc}）の達成が必要です。"
   },
   "settings_modal": {
     "title": "システム設定",

@@ -146,6 +146,10 @@ export class StorageManager {
         'item_cloth_elena_pj_bottom'
       ],
       unlockedAchievements: [],
+      achievementProgress: {
+        observeParts: 0,
+        lewdActions: 0
+      },
       seenEvents: []
     };
   }
@@ -526,7 +530,11 @@ export class StorageManager {
         unlockedItemCards: Array.from(
           new Set([...def.unlockedItemCards, ...(parsed.unlockedItemCards || [])])
         ),
-        unlockedAchievements: Array.from(new Set([...(parsed.unlockedAchievements || [])]))
+        unlockedAchievements: Array.from(new Set([...(parsed.unlockedAchievements || [])])),
+        achievementProgress: {
+          ...def.achievementProgress,
+          ...(parsed.achievementProgress && typeof parsed.achievementProgress === 'object' ? parsed.achievementProgress : {})
+        }
       };
     } catch {
       return this.getDefaultMeta();
@@ -592,7 +600,11 @@ export class StorageManager {
     const base = currentMeta ? { ...currentMeta } : this.loadMeta();
     const next = {
       ...base,
-      unlockedAchievements: []
+      unlockedAchievements: [],
+      achievementProgress: {
+        observeParts: 0,
+        lewdActions: 0
+      }
     };
     this.saveMeta(next);
     return next;

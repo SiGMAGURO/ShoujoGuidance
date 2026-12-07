@@ -1135,6 +1135,65 @@ test('DataLoader: passesInheritedEventWeightGate filters low-weight inherited ac
   assert.ok(maxMidWeights.lewd[5] <= 0.7);
 });
 
+test('StoryGenerator: builds multi-act appreciation story and highlights impact keywords', async () => {
+  const fs = await import('node:fs');
+  const { i18n } = await import('../dist/i18n.js');
+  const zh = JSON.parse(fs.readFileSync('data/i18n/zh-TW.json', 'utf8'));
+  i18n.dictionaries['zh-TW'] = zh;
+  i18n.currentLang = 'zh-TW';
+
+  const actions = JSON.parse(fs.readFileSync('data/actions/actions.json', 'utf8'));
+  for (const raw of actions) {
+    const card = normalizeActionCard(raw);
+    gameData.actionCards.set(card.id, card);
+  }
+  const elena = JSON.parse(fs.readFileSync('data/characters/char_elena.json', 'utf8'));
+  gameData.characters.set(elena.id, elena);
+  const bath = JSON.parse(fs.readFileSync('data/scenes/scene_bathroom.json', 'utf8'));
+  gameData.scenes.set(bath.id, bath);
+  const items = JSON.parse(fs.readFileSync('data/items/items.json', 'utf8'));
+  for (const it of items) gameData.itemCards.set(it.id, it);
+  gameData.vocab = JSON.parse(fs.readFileSync('data/vocab/default_vocab_zh-TW.json', 'utf8'));
+
+  const {
+    getStoryGoalPresets,
+    findActionChainToGoal,
+    createReaderSession,
+    advanceReaderSessionStep,
+    formatImpactStoryHtml
+  } = await import('../dist/storyGenerator.js');
+
+  const goals = getStoryGoalPresets();
+  assert.ok(goals.length >= 5, 'should discover climax/afterglow goal presets');
+
+  const chain = findActionChainToGoal(goals[0].id);
+  assert.ok(chain.length >= 1 && chain[chain.length - 1].id === goals[0].id);
+
+  const session = createReaderSession({
+    charId: elena.id,
+    sceneId: bath.id,
+    hotspotId: bath.hotspots?.[0]?.id || '',
+    phase: 5,
+    costumePreset: 'clothed',
+    virginMode: 'virgin',
+    tone: 'hesitant',
+    goalActionId: goals[0].id,
+    seed: 12345
+  });
+
+  const steps = [];
+  for (let i = 0; i < 20 && !session.finished; i++) {
+    const step = advanceReaderSessionStep(session);
+    if (!step) break;
+    steps.push(step);
+  }
+
+  assert.ok(steps.length >= 4);
+  assert.ok(steps.some((s) => s.isClimax), 'should reach climax step');
+  const impactHtml = formatImpactStoryHtml('小穴在高潮中劇烈痙攣');
+  assert.ok(impactHtml.includes('impact-part') && impactHtml.includes('impact-climax'));
+});
+
 
 
 

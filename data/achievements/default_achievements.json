@@ -1,58 +1,164 @@
 [
   {
-    "id": "ach_first_observe",
+    "id": "ach_tutorial_complete",
     "name": {
-      "zh-TW": "箱庭的守望者",
-      "ja-JP": "箱庭の観察者",
-      "en-US": "Watcher of the Diorama"
+      "zh-TW": "箱庭入門者",
+      "ja-JP": "箱庭の入門者",
+      "en-US": "Diorama Initiate"
     },
     "description": {
-      "zh-TW": "在箱庭中執行第 1 次觀察行動。",
-      "ja-JP": "箱庭で初めて観察を行う。",
-      "en-US": "Perform your first observation in the diorama."
+      "zh-TW": "完成新手教學。",
+      "ja-JP": "チュートリアルを完了する。",
+      "en-US": "Complete the beginner tutorial."
     },
     "rewardText": {
-      "zh-TW": "紀錄於觀測誌中",
-      "ja-JP": "観測誌に記録",
-      "en-US": "Recorded in Chronicle"
+      "zh-TW": "開放【資料編輯器】",
+      "ja-JP": "【データエディタ】を開放",
+      "en-US": "Unlocks [Data Editor]"
     }
   },
   {
-    "id": "ach_first_intervene",
+    "id": "ach_observe_parts_10",
     "name": {
-      "zh-TW": "無形之手的干涉",
-      "ja-JP": "見えざる手の干渉",
-      "en-US": "Unseen Intervention"
+      "zh-TW": "凝視的探求者",
+      "ja-JP": "凝視の探求者",
+      "en-US": "Keen Observer"
     },
     "description": {
-      "zh-TW": "首次打出【行動牌】干涉箱庭中的角色或環境。",
-      "ja-JP": "初めて【行動カード】を使用して箱庭に干渉する。",
-      "en-US": "Play an Action Card to intervene in the diorama for the first time."
+      "zh-TW": "累計觀察角色身體部位達 10 次。",
+      "ja-JP": "キャラクターの身体部位を累計10回観察する。",
+      "en-US": "Observe character body parts 10 times in total."
     },
     "rewardText": {
-      "zh-TW": "解鎖行動牌【絕對支配指令】與道具牌【古董銀製懷錶】",
-      "ja-JP": "行動カード【絶対支配コマンド】＆道具【古びた銀の懐中時計】解放",
-      "en-US": "Unlocks [Absolute Command] & [Antique Silver Pendulum]"
+      "zh-TW": "開放查看角色【持有道具】",
+      "ja-JP": "キャラクターの【所持道具】閲覧を開放",
+      "en-US": "Unlocks viewing character [Held Items]"
+    }
+  },
+  {
+    "id": "ach_lewd_actions_5",
+    "name": {
+      "zh-TW": "鼓動的共鳴",
+      "ja-JP": "鼓動の共鳴",
+      "en-US": "Pulse Resonance"
     },
-    "unlockCards": ["act_deep_command"]
+    "description": {
+      "zh-TW": "干涉或觀察色色行動累計達 5 次。",
+      "ja-JP": "えっちな行動への干渉または観察を累計5回行う。",
+      "en-US": "Intervene in or observe lewd actions 5 times in total."
+    },
+    "rewardText": {
+      "zh-TW": "開放呼吸燈可切換至敏感部位體感",
+      "ja-JP": "バイタルランプの敏感部位体感切替を開放",
+      "en-US": "Unlocks switching Vital Orb to sensitive-part impact"
+    }
+  },
+  {
+    "id": "ach_daily_tasks_all",
+    "name": {
+      "zh-TW": "日課全破",
+      "ja-JP": "日課コンプリート",
+      "en-US": "Daily Sweep"
+    },
+    "description": {
+      "zh-TW": "在一天內完成所有每日任務。",
+      "ja-JP": "1日以内にすべてのデイリー任務を達成する。",
+      "en-US": "Complete all daily tasks within a single day."
+    },
+    "rewardText": {
+      "zh-TW": "每日任務獎勵神秘點數永久 +1",
+      "ja-JP": "デイリー任務の神秘ポイント報酬が永続 +1",
+      "en-US": "Daily task Mystic Points reward permanently +1"
+    }
+  },
+  {
+    "id": "ach_weekly_tasks_all",
+    "name": {
+      "zh-TW": "週課制霸",
+      "ja-JP": "週間制覇",
+      "en-US": "Weekly Conqueror"
+    },
+    "description": {
+      "zh-TW": "在一週內完成所有每週任務。",
+      "ja-JP": "1週間以内にすべてのウィークリー任務を達成する。",
+      "en-US": "Complete all weekly tasks within a single week."
+    },
+    "rewardText": {
+      "zh-TW": "每週任務獎勵神秘點數永久 +10",
+      "ja-JP": "ウィークリー任務の神秘ポイント報酬が永続 +10",
+      "en-US": "Weekly task Mystic Points reward permanently +10"
+    }
+  },
+  {
+    "id": "ach_buy_out_of_print",
+    "name": {
+      "zh-TW": "稀世收藏家",
+      "ja-JP": "稀少品コレクター",
+      "en-US": "Rare Collector"
+    },
+    "description": {
+      "zh-TW": "在神秘商店購買過「絕版」商品。",
+      "ja-JP": "神秘ショップで「絶版」商品を購入する。",
+      "en-US": "Purchase an [Out-of-Print] item from the Mystic Shop."
+    },
+    "rewardText": {
+      "zh-TW": "限時消費折扣額外再享 10% 減免",
+      "ja-JP": "期間限定割引が追加でさらに 10% オフ",
+      "en-US": "Limited-time shop rebate gains an extra 10% discount"
+    }
+  },
+  {
+    "id": "ach_unlock_all_talents",
+    "name": {
+      "zh-TW": "神秘全知者",
+      "ja-JP": "神秘の全知者",
+      "en-US": "Omniscient Mystic"
+    },
+    "description": {
+      "zh-TW": "解鎖所有神秘天賦。",
+      "ja-JP": "すべての神秘天賦を解放する。",
+      "en-US": "Unlock all Mystic Talents."
+    },
+    "rewardText": {
+      "zh-TW": "開放【欣賞模式】",
+      "ja-JP": "【鑑賞モード】を開放",
+      "en-US": "Unlocks [Appreciation Mode]"
+    }
   },
   {
     "id": "ach_survive_day1",
     "name": {
-      "zh-TW": "六時之輪的迴轉",
-      "ja-JP": "六時の輪の巡り",
-      "en-US": "Turn of the Six Hours"
+      "zh-TW": "初日見證者",
+      "ja-JP": "初日の目撃者",
+      "en-US": "First Day Witness"
     },
     "description": {
-      "zh-TW": "度過完整的 6 個時間階段並迎來第 2 天清晨。",
-      "ja-JP": "6つのフェーズを終えて2日目の早朝を迎える。",
-      "en-US": "Complete all 6 phases of a day and reach Day 2 Dawn."
+      "zh-TW": "度過完整的第 1 天（6 個時間階段）並迎來第 2 天清晨。",
+      "ja-JP": "1日目の全6フェーズを終えて2日目の早朝を迎える。",
+      "en-US": "Complete all 6 phases of Day 1 and reach Day 2 Dawn."
     },
     "rewardText": {
-      "zh-TW": "跨日結算機能完整開放",
-      "ja-JP": "日次精算レコード記録",
-      "en-US": "Daily cycle milestone recorded"
+      "zh-TW": "開新局初始神秘點數 +10（當前存檔即時生效）",
+      "ja-JP": "新規開始時の初期神秘ポイント +10（現在のセーブにも即時適用）",
+      "en-US": "Starting Mystic Points +10 on new runs (applies immediately to active run)"
+    }
+  },
+  {
+    "id": "ach_survive_week1",
+    "name": {
+      "zh-TW": "七日見證者",
+      "ja-JP": "七日目の目撃者",
+      "en-US": "Seven-Day Witness"
+    },
+    "description": {
+      "zh-TW": "經過完整的 1 週（迎來第 8 天清晨）。",
+      "ja-JP": "丸1週間を経過し、8日目の早朝を迎える。",
+      "en-US": "Survive a full week and reach Day 8 Dawn."
+    },
+    "rewardText": {
+      "zh-TW": "開新局初始神秘點數 +10（當前存檔即時生效）",
+      "ja-JP": "新規開始時の初期神秘ポイント +10（現在のセーブにも即時適用）",
+      "en-US": "Starting Mystic Points +10 on new runs (applies immediately to active run)"
     }
   }
 ]
-

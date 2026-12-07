@@ -21,6 +21,12 @@ import { i18n } from './i18n.js';
 import { computeForceMapLayout, resolveRectCollisions } from './mapLayout.js';
 import { modalManager } from './modal.js';
 import { StorageManager, MAX_RUN_LOGS } from './storage.js';
+import {
+  advanceReaderSessionStep,
+  createReaderSession,
+  formatImpactStoryHtml,
+  getStoryGoalPresets
+} from './storyGenerator.js';
 import { TutorialController, TUTORIAL_FIXED } from './tutorial.js';
 import {
   buildVitalOrbHtml as renderVitalOrbHtml,
@@ -75,6 +81,11 @@ class DioramaApp {
   selectedStageCharId = null;
   viewingMap = true;
   viewingMystic = false;
+  viewingReader = false;
+  /** @type {any} */
+  readerSession = null;
+  /** @type {any} */
+  readerConfig = null;
   isMysticTransitioning = false;
   /** @type {number | null} */
   mysticTransitionTimerId = null;
@@ -206,7 +217,51 @@ class DioramaApp {
 
     document.getElementById('btn-menu-collection')?.addEventListener('click', () => {
       soundFX.playClick();
+      if (!this.isFeatureUnlockedByAchievement('ach_tutorial_complete')) {
+        this.showAchievementLockedDialog('ach_tutorial_complete', i18n.t('menu.collection'));
+        return;
+      }
       this.openCollectionModal();
+    });
+
+    document.getElementById('btn-menu-reader')?.addEventListener('click', () => {
+      soundFX.playClick();
+      if (!this.isFeatureUnlockedByAchievement('ach_unlock_all_talents')) {
+        this.showAchievementLockedDialog('ach_unlock_all_talents', i18n.t('menu.reader'));
+        return;
+      }
+      this.openReaderMode();
+    });
+
+    document.getElementById('btn-reader-back')?.addEventListener('click', () => {
+      soundFX.playClick();
+      this.exitReaderMode();
+    });
+
+    document.getElementById('btn-reader-toggle-setup')?.addEventListener('click', () => {
+      soundFX.playClick();
+      const setupEl = document.getElementById('reader-setup-panel');
+      const stageEl = document.getElementById('reader-stage-wrap');
+      if (!setupEl || !stageEl) return;
+      const showSetup = setupEl.classList.contains('hidden');
+      setupEl.classList.toggle('hidden', !showSetup);
+      stageEl.classList.toggle('hidden', showSetup || !this.readerSession);
+    });
+
+    document.getElementById('btn-reader-reroll')?.addEventListener('click', () => {
+      if (!this.readerConfig) return;
+      soundFX.playClick();
+      this.startReaderStory({ ...this.readerConfig, seed: Date.now() >>> 0 });
+    });
+
+    document.getElementById('btn-reader-copy')?.addEventListener('click', () => {
+      soundFX.playClick();
+      this.copyReaderStory();
+    });
+
+    document.getElementById('btn-reader-continue')?.addEventListener('click', () => {
+      soundFX.playClick();
+      this.advanceReaderStep();
     });
 
     document.getElementById('btn-menu-achievements')?.addEventListener('click', () => {
@@ -428,6 +483,349 @@ class DioramaApp {
     this.stopSomaticCycleLoop();
   }
 
+  openReaderMode() {
+    this.viewingReader = true;
+    this.resetRuntimeSomatosensoryState();
+    this.destroyVaginaLabModule();
+    this.switchMainScreen('title-view', 'reader-view', () => {
+      this.setText('reader-title-badge', i18n.t('reader.title'));
+      this.setText('btn-reader-back', i18n.t('reader.btn_back'));
+      this.setText('btn-reader-toggle-setup', i18n.t('reader.btn_setup'));
+      this.setText('btn-reader-reroll', i18n.t('reader.btn_reroll'));
+      this.setText('btn-reader-copy', i18n.t('reader.btn_copy'));
+      document.getElementById('reader-setup-panel')?.classList.remove('hidden');
+      document.getElementById('reader-stage-wrap')?.classList.add('hidden');
+      document.getElementById('btn-reader-reroll')?.classList.add('hidden');
+      document.getElementById('btn-reader-copy')?.classList.add('hidden');
+      this.renderReaderSetupPanel();
+    });
+  }
+
+  exitReaderMode() {
+    this.viewingReader = false;
+    this.readerSession = null;
+    this._vitalLiveTarget = null;
+    this.resetRuntimeSomatosensoryState();
+    this.destroyVaginaLabModule();
+    this.switchMainScreen('reader-view', 'title-view', () => {
+      this.renderMainMenu();
+    });
+  }
+
+  renderReaderSetupPanel() {
+    const panel = document.getElementById('reader-setup-panel');
+    if (!panel) return;
+    const chars = Array.from(gameData.characters.values());
+    const scenes = Array.from(gameData.scenes.values());
+    const toys = Array.from(gameData.itemCards.values()).filter((it) => it && it.itemType === 'toy');
+    const goals = getStoryGoalPresets();
+
+    const cfg = this.readerConfig || {
+      charId: chars[0]?.id || '',
+      sceneId: scenes[0]?.id || '',
+      hotspotId: scenes[0]?.hotspots?.[0]?.id || '',
+      phase: 3,
+      sceneCharCount: 1,
+      costumePreset: 'clothed',
+      virginMode: 'auto',
+      tone: 'auto',
+      toyId: '',
+      goalActionId: goals[0]?.id || '',
+      lengthPreset: 'standard'
+    };
+    this.readerConfig = cfg;
+
+    const curScene = gameData.scenes.get(cfg.sceneId) || scenes[0];
+    const hotspots = Array.isArray(curScene?.hotspots) ? curScene.hotspots : [];
+    if (!hotspots.some((h) => h.id === cfg.hotspotId)) {
+      cfg.hotspotId = hotspots[0]?.id || '';
+    }
+
+    const opt = (val, label, cur) =>
+      `<option value="${val}" ${val === cur ? 'selected' : ''}>${label}</option>`;
+
+    panel.innerHTML = `
+      <div class="reader-setup-grid">
+        <div class="reader-field">
+          <label>${i18n.t('reader.field_char')}</label>
+          <select id="rd-char" class="pixel-input">${chars.map((c) => opt(c.id, i18n.resolve(c.name), cfg.charId)).join('')}</select>
+        </div>
+        <div class="reader-field">
+          <label>${i18n.t('reader.field_phase')}</label>
+          <select id="rd-phase" class="pixel-input">${[1, 2, 3, 4, 5, 6].map((p) => opt(String(p), i18n.t(`phases.${p}`), String(cfg.phase))).join('')}</select>
+        </div>
+        <div class="reader-field">
+          <label>${i18n.t('reader.field_scene')}</label>
+          <select id="rd-scene" class="pixel-input">${scenes.map((s) => opt(s.id, i18n.resolve(s.name), cfg.sceneId)).join('')}</select>
+        </div>
+        <div class="reader-field">
+          <label>${i18n.t('reader.field_hotspot')}</label>
+          <select id="rd-hotspot" class="pixel-input">${hotspots.map((h) => opt(h.id, i18n.resolve(h.name), cfg.hotspotId)).join('')}</select>
+        </div>
+        <div class="reader-field">
+          <label>${i18n.t('reader.field_crowd')}</label>
+          <select id="rd-crowd" class="pixel-input">
+            ${opt('1', i18n.t('reader.crowd_alone'), String(cfg.sceneCharCount))}
+            ${opt('2', i18n.t('reader.crowd_public'), String(cfg.sceneCharCount))}
+          </select>
+        </div>
+        <div class="reader-field">
+          <label>${i18n.t('reader.field_costume')}</label>
+          <select id="rd-costume" class="pixel-input">
+            ${opt('clothed', i18n.t('reader.costume_clothed'), cfg.costumePreset)}
+            ${opt('underwear', i18n.t('reader.costume_underwear'), cfg.costumePreset)}
+            ${opt('topless', i18n.t('reader.costume_topless'), cfg.costumePreset)}
+            ${opt('nude', i18n.t('reader.costume_nude'), cfg.costumePreset)}
+          </select>
+        </div>
+        <div class="reader-field">
+          <label>${i18n.t('reader.field_virgin')}</label>
+          <select id="rd-virgin" class="pixel-input">
+            ${opt('auto', i18n.t('reader.virgin_auto'), cfg.virginMode)}
+            ${opt('virgin', i18n.t('reader.virgin_yes'), cfg.virginMode)}
+            ${opt('experienced', i18n.t('reader.virgin_no'), cfg.virginMode)}
+          </select>
+        </div>
+        <div class="reader-field">
+          <label>${i18n.t('reader.field_tone')}</label>
+          <select id="rd-tone" class="pixel-input">
+            ${opt('auto', i18n.t('reader.tone_auto'), cfg.tone)}
+            ${opt('willing', i18n.t('reader.tone_willing'), cfg.tone)}
+            ${opt('hesitant', i18n.t('reader.tone_hesitant'), cfg.tone)}
+            ${opt('reluctant', i18n.t('reader.tone_reluctant'), cfg.tone)}
+          </select>
+        </div>
+        <div class="reader-field is-wide">
+          <label>${i18n.t('reader.field_toy')}</label>
+          <select id="rd-toy" class="pixel-input">
+            ${opt('', i18n.t('reader.toy_none'), cfg.toyId)}
+            ${toys.map((t) => opt(t.id, `${i18n.resolve(t.name)} (尺寸${t.rodSize ?? 1} / 刺激${t.stimulationWeight ?? 0})`, cfg.toyId)).join('')}
+          </select>
+        </div>
+        <div class="reader-field is-wide">
+          <label>${i18n.t('reader.field_goal')}</label>
+          <select id="rd-goal" class="pixel-input">${goals.map((g) => opt(g.id, `${i18n.resolve(g.name)} [Lv.${g.level ?? 1}]`, cfg.goalActionId)).join('')}</select>
+        </div>
+      </div>
+      <button type="button" id="btn-reader-start" class="pixel-btn primary full-width">${i18n.t('reader.btn_start')}</button>
+    `;
+
+    const syncFromDom = () => {
+      cfg.charId = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-char')).value;
+      cfg.phase = Number(/** @type {HTMLSelectElement} */ (panel.querySelector('#rd-phase')).value) || 3;
+      cfg.sceneId = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-scene')).value;
+      cfg.hotspotId = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-hotspot')).value;
+      cfg.sceneCharCount = Number(/** @type {HTMLSelectElement} */ (panel.querySelector('#rd-crowd')).value) || 1;
+      cfg.costumePreset = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-costume')).value;
+      cfg.virginMode = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-virgin')).value;
+      cfg.tone = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-tone')).value;
+      cfg.toyId = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-toy')).value;
+      cfg.goalActionId = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-goal')).value;
+    };
+
+    panel.querySelector('#rd-scene')?.addEventListener('change', () => {
+      syncFromDom();
+      const sc = gameData.scenes.get(cfg.sceneId);
+      cfg.hotspotId = sc?.hotspots?.[0]?.id || '';
+      this.renderReaderSetupPanel();
+    });
+
+    panel.querySelector('#btn-reader-start')?.addEventListener('click', () => {
+      soundFX.playConfirm();
+      syncFromDom();
+      this.startReaderStory({ ...cfg, seed: Date.now() >>> 0 });
+    });
+  }
+
+  startReaderStory(cfg) {
+    this.readerConfig = cfg;
+    const session = createReaderSession(cfg);
+    this.readerSession = {
+      session,
+      lastStep: null
+    };
+    document.getElementById('reader-setup-panel')?.classList.add('hidden');
+    document.getElementById('reader-stage-wrap')?.classList.remove('hidden');
+    document.getElementById('btn-reader-reroll')?.classList.remove('hidden');
+    document.getElementById('btn-reader-copy')?.classList.remove('hidden');
+
+    const logStage = document.getElementById('reader-log-stage');
+    if (logStage) logStage.innerHTML = '';
+
+    this.advanceReaderStep();
+  }
+
+  advanceReaderStep() {
+    if (!this.readerSession?.session) return;
+    const { session } = this.readerSession;
+    if (session.finished) {
+      this.startReaderStory({ ...this.readerConfig, seed: Date.now() >>> 0 });
+      return;
+    }
+
+    const step = advanceReaderSessionStep(session, (card, opts) =>
+      this.calculateActionSpawnWeight(card, { ...opts, ignoreMysticTalents: true })
+    );
+    if (!step) {
+      this.updateReaderContinueButtonState();
+      return;
+    }
+    this.readerSession.lastStep = step;
+
+    const logStage = document.getElementById('reader-log-stage');
+    if (logStage) {
+      const cardEl = document.createElement('div');
+      cardEl.className = `reader-beat-card ${step.isClimax ? 'is-climax' : step.kind === 'afterglow' ? 'is-afterglow' : ''}`;
+      const toyName = session.toyItem ? i18n.resolve(session.toyItem.name) : '';
+      const labelHtml = step.title
+        ? `<div class="reader-beat-label">▶ ${step.title}</div>`
+        : '';
+      cardEl.innerHTML = `${labelHtml}<div class="reader-beat-body">${formatImpactStoryHtml(step.text, toyName)}</div>`;
+      logStage.appendChild(cardEl);
+      logStage.scrollTop = logStage.scrollHeight;
+    }
+
+    if (step.isClimax) {
+      soundFX.playSomaticOrgasmSplash();
+    }
+
+    const reqForce = Number(step.reqForce || 0);
+    if (step.somaticMode && step.somaticMode !== 'idle') {
+      this.charVitalMode = 'impact';
+      this.charVitalOrgan = this.getSomaticOrganByMode(step.somaticMode);
+      this.activeSomatosensory = {
+        charId: session.charDef.id,
+        mode: step.somaticMode,
+        rodSize: step.rodSize || 3,
+        stimulationWeight: step.stimulationWeight || 0,
+        arousalBonus: step.arousalBonus || 0,
+        currentForce: Math.min(reqForce > 0 ? Math.max(0.5, reqForce - 2.2) : 2.5, 8.0),
+        stageBaseForce: 0.5,
+        targetForce: reqForce,
+        forceCapped: reqForce <= 0,
+        expiresAt: Date.now() + 60000
+      };
+      this.activeSomatosensory.charForce = this.activeSomatosensory.currentForce;
+      this.activeSomatosensory.playerForce = this.activeSomatosensory.currentForce;
+    } else {
+      this.charVitalMode = 'breath';
+      this.charVitalOrgan = 'vagina';
+      this.activeSomatosensory = null;
+    }
+
+    this.renderReaderVitalStage(step);
+    this.updateReaderContinueButtonState();
+  }
+
+  renderReaderVitalStage(step) {
+    const stageEl = document.getElementById('reader-vital-stage');
+    if (!stageEl || !this.readerSession?.session) return;
+    const { session } = this.readerSession;
+    const virtualSt = {
+      ...step.stSnapshot,
+      vaginaState: step.vaginaState,
+      hymen: step.hymen,
+      equipped: step.equipped
+    };
+    const tel = this.computeVitalTelemetry(session.charDef, virtualSt);
+    this._vitalLiveTarget = { hotspotLayer: stageEl, charDef: session.charDef, virtualSt };
+
+    const curForce = Number(this.activeSomatosensory?.currentForce || 0).toFixed(1);
+    const pillsHtml = `
+      <span class="reader-tel-pill">♥ ${tel.bpm} BPM</span>
+      <span class="reader-tel-pill">興奮 ${(tel.arousal || 0).toFixed(1)}</span>
+      <span class="reader-tel-pill">力度 ${curForce}</span>
+      <span class="reader-tel-pill">${step.hymen >= 0.75 ? '處女' : '已開'}</span>
+    `;
+    stageEl.innerHTML = `
+      ${renderVitalOrbHtml(this.charVitalMode, tel)}
+      <div class="reader-vital-meta">
+        <div class="reader-vital-title">${session.title}</div>
+        <div class="reader-vital-sub">${session.subtitle}</div>
+        <div class="reader-telemetry-pills">${pillsHtml}</div>
+      </div>
+    `;
+
+    stageEl.querySelector('#btn-char-vital-orb')?.addEventListener('click', () => {
+      soundFX.playClick();
+      const order = this.getAvailableVitalOrbEntries(virtualSt);
+      const curIdx = order.findIndex(
+        (e) => e.mode === this.charVitalMode && (this.charVitalMode !== 'impact' || e.organ === this.charVitalOrgan)
+      );
+      const nextIdx = curIdx >= 0 ? (curIdx + 1) % order.length : 0;
+      const nextEntry = order[nextIdx];
+      this.charVitalMode = nextEntry.mode;
+      if (nextEntry.organ) this.charVitalOrgan = nextEntry.organ;
+      this.renderReaderVitalStage(step);
+    });
+
+    this.syncVaginaLabModule(stageEl, tel);
+    if (this.charVitalMode === 'impact' && tel.somaticMode !== 'idle') {
+      this.startSomaticCycleLoop(stageEl, tel);
+    } else {
+      this.stopSomaticCycleLoop();
+      this.startVitalAmbientAudioLoop(stageEl, tel);
+    }
+  }
+
+  updateReaderContinueButtonState() {
+    const btn = /** @type {HTMLButtonElement | null} */ (document.getElementById('btn-reader-continue'));
+    if (!btn || !this.readerSession?.session) return;
+    const { session, lastStep } = this.readerSession;
+    if (session.finished) {
+      btn.disabled = false;
+      btn.classList.remove('is-force-charging');
+      btn.style.removeProperty('--force-fill-pct');
+      btn.textContent = i18n.t('reader.btn_done');
+      return;
+    }
+
+    const reqForce = Number(lastStep?.reqForce || 0);
+    const curForce = Number(this.activeSomatosensory?.currentForce || 0);
+    const isCharging = reqForce > 0 && Boolean(this.activeSomatosensory) && curForce < reqForce;
+    if (isCharging) {
+      const baseForce = Number(this.activeSomatosensory?.stageBaseForce ?? 0.5);
+      const span = Math.max(0.1, reqForce - baseForce);
+      const pct = clamp(((curForce - baseForce) / span) * 100, 0, 100);
+      btn.disabled = true;
+      btn.classList.add('is-force-charging');
+      btn.style.setProperty('--force-fill-pct', `${pct.toFixed(1)}%`);
+      btn.textContent = i18n.t('reader.btn_charging', { cur: curForce.toFixed(1), req: reqForce.toFixed(1) });
+    } else {
+      btn.disabled = false;
+      btn.classList.remove('is-force-charging');
+      btn.style.removeProperty('--force-fill-pct');
+      btn.textContent = i18n.t('reader.btn_continue');
+    }
+
+    const stageEl = document.getElementById('reader-vital-stage');
+    const pills = stageEl?.querySelector('.reader-telemetry-pills');
+    const target = this._vitalLiveTarget;
+    if (pills && target?.virtualSt && target?.charDef) {
+      const tel = this.computeVitalTelemetry(target.charDef, target.virtualSt);
+      pills.innerHTML = `
+        <span class="reader-tel-pill">♥ ${tel.bpm} BPM</span>
+        <span class="reader-tel-pill">興奮 ${(tel.arousal || 0).toFixed(1)}</span>
+        <span class="reader-tel-pill">力度 ${curForce.toFixed(1)}</span>
+        <span class="reader-tel-pill">${target.virtualSt.hymen >= 0.75 ? '處女' : '已開'}</span>
+      `;
+    }
+  }
+
+  copyReaderStory() {
+    if (!this.readerSession?.session) return;
+    const { session } = this.readerSession;
+    const text = [
+      session.title,
+      session.subtitle,
+      '',
+      ...session.steps.map((s) => `${s.title ? `[${s.title}]\n` : ''}${s.text}`)
+    ].join('\n\n');
+    navigator.clipboard?.writeText(text).then(() => {
+      this.showToast(i18n.t('reader.copied_toast'));
+    }).catch(() => {});
+  }
+
   renderMainMenu() {
     if (!StorageManager.tutorialWriteLocked) {
       this.activeRun = StorageManager.loadActiveRun();
@@ -466,6 +864,7 @@ class DioramaApp {
     this.setText('menu-new-label', i18n.t('menu.new_game'));
     this.setText('menu-mods-label', i18n.t('menu.mod_manager'));
     this.setText('menu-collection-label', i18n.t('menu.collection'));
+    this.setText('menu-reader-label', i18n.t('menu.reader'));
     this.setText('menu-achievements-label', i18n.t('menu.achievements'));
     this.setText('menu-settings-label', i18n.t('menu.settings'));
 
@@ -796,6 +1195,7 @@ class DioramaApp {
     if (!this.tutorial.isActive()) return;
     this.appendLog(['t', 'tutorial.log_finish']);
     this.tutorial.enterFreeMode();
+    this.unlockAchievement('ach_tutorial_complete');
     this.renderSandboxView();
   }
 
@@ -806,6 +1206,7 @@ class DioramaApp {
       this.meta.tutorialCompleted = true;
       StorageManager.saveMeta(this.meta);
     }
+    this.unlockAchievement('ach_tutorial_complete');
     const builtInScenes = Array.from(gameData.scenes.values())
       .filter((s) => !s._source || s._source === 'builtin')
       .map((s) => s.id);
@@ -859,7 +1260,7 @@ class DioramaApp {
       commits: [],
       itemDailyUses: {},
       mysticLevel: 1,
-      mysticPoints: 0,
+      mysticPoints: this.getAchievementBonusMysticStartPoints(),
       mysticUnlockedTalentIds: [],
       seenUnlockableTalentIds: [],
       mysticTasks: { daily: [], weekly: [] },
@@ -2226,7 +2627,7 @@ class DioramaApp {
       if (task.progress >= task.goal && !task.completed) {
         task.completed = true;
         anyChanged = true;
-        const reward = Math.max(1, Math.round(Number(task.reward ?? 1)));
+        const reward = this.getMysticTaskEffectiveReward(task);
         run.mysticPoints = this.getMysticPoints() + reward;
         const { title } = this.formatMysticTaskText(task);
         soundFX.playUnlock();
@@ -2234,6 +2635,14 @@ class DioramaApp {
       }
     }
     if (anyChanged) {
+      const dailyList = Array.isArray(run.mysticTasks?.daily) ? run.mysticTasks.daily : [];
+      if (dailyList.length > 0 && dailyList.every((t) => t?.completed)) {
+        this.unlockAchievement('ach_daily_tasks_all');
+      }
+      const weeklyList = Array.isArray(run.mysticTasks?.weekly) ? run.mysticTasks.weekly : [];
+      if (weeklyList.length > 0 && weeklyList.every((t) => t?.completed)) {
+        this.unlockAchievement('ach_weekly_tasks_all');
+      }
       StorageManager.saveActiveRun(run);
       this.refreshTaskTargetMarkers(run);
       if (this.viewingMystic && this.mysticPrimaryTab === 'tasks') {
@@ -2374,7 +2783,7 @@ class DioramaApp {
       rewardEl.className = 'mystic-task-reward';
       rewardEl.append(this.createIntervenePointSvg(14));
       const rSpan = document.createElement('span');
-      rSpan.textContent = `+${task.reward}`;
+      rSpan.textContent = `+${this.getMysticTaskEffectiveReward(task)}`;
       rewardEl.appendChild(rSpan);
 
       const statusEl = document.createElement('div');
@@ -2832,13 +3241,21 @@ class DioramaApp {
     return run.mysticItems.rebate;
   }
 
+  getMysticShopEffectiveDiscountPct(rebate = this.getMysticShopRebateState(this.activeRun)) {
+    if (!rebate || Number(rebate.remainingPhases ?? 0) <= 0 || Number(rebate.discountPct ?? 0) <= 0) {
+      return 0;
+    }
+    return Math.min(90, Math.round(Number(rebate.discountPct)) + this.getAchievementLimitedDiscountBonusPct());
+  }
+
   getMysticShopEffectivePrice(basePrice, run = this.activeRun) {
     const raw = Math.max(1, Math.round(Number(basePrice ?? 1)));
     const rebate = this.getMysticShopRebateState(run);
-    if (!rebate || Number(rebate.remainingPhases ?? 0) <= 0 || Number(rebate.discountPct ?? 0) <= 0) {
+    const effectivePct = this.getMysticShopEffectiveDiscountPct(rebate);
+    if (effectivePct <= 0) {
       return raw;
     }
-    return Math.max(1, Math.floor(raw * (1 - Number(rebate.discountPct) / 100)));
+    return Math.max(1, Math.floor(raw * (1 - effectivePct / 100)));
   }
 
   recordMysticShopSpending(run, paidPrice) {
@@ -2852,7 +3269,10 @@ class DioramaApp {
       rebate.discountPct = cfg.pct;
       rebate.remainingPhases = cfg.phases;
       rebate.totalPhases = cfg.phases;
-      this.showToast(i18n.t('mystic.shop_rebate_unlocked_toast', { pct: cfg.pct, phases: cfg.phases }));
+      this.showToast(i18n.t('mystic.shop_rebate_unlocked_toast', {
+        pct: Math.min(90, cfg.pct + this.getAchievementLimitedDiscountBonusPct()),
+        phases: cfg.phases
+      }));
     }
   }
 
@@ -2902,6 +3322,9 @@ class DioramaApp {
     soundFX.playUnlock();
     this.showToast(i18n.t('mystic.shop_bought_toast', { item: i18n.resolve(slotInfo.item.name) }));
     const boughtRarity = Math.min(3, Math.max(0, Math.round(Number(slotInfo.item.rarity ?? 0))));
+    if (boughtRarity === 3) {
+      this.unlockAchievement('ach_buy_out_of_print');
+    }
     this.advanceMysticTasks(
       (t) => (t.type === 'weekly_shop_collector' && Number(t.params?.rarity ?? -1) === boughtRarity ? 1 : 0),
       run
@@ -2933,7 +3356,7 @@ class DioramaApp {
     rebateText.className = 'mystic-task-summary-text';
     if (isRebateActive) {
       rebateText.textContent = i18n.t('mystic.shop_rebate_active', {
-        pct: rebate.discountPct,
+        pct: this.getMysticShopEffectiveDiscountPct(rebate),
         phases: rebate.remainingPhases
       });
     } else {
@@ -4092,6 +4515,11 @@ class DioramaApp {
     this.renderMysticPowerPanel();
     this.syncSandboxActionDeckButtons();
     this.tutorial.notify('talent_unlocked', { talentId });
+    const allTalents = this.getMysticTalentEntries(this.getMysticLevel(), this.getMysticPoints())
+      .filter((it) => it && it.id !== 'mystic_level_up');
+    if (allTalents.length > 0 && allTalents.every((it) => it.status === 'unlocked')) {
+      this.unlockAchievement('ach_unlock_all_talents');
+    }
   }
 
   unlockAllMysticTalentsDev() {
@@ -4948,9 +5376,12 @@ class DioramaApp {
     /** @type {Array<{ mode: 'breath' | 'heart' | 'impact', organ: '' | 'oral' | 'breast' | 'vagina' }>} */
     const entries = [
       { mode: 'breath', organ: '' },
-      { mode: 'heart', organ: '' },
-      { mode: 'impact', organ: 'oral' }
+      { mode: 'heart', organ: '' }
     ];
+    if (!this.viewingReader && !this.isFeatureUnlockedByAchievement('ach_lewd_actions_5')) {
+      return entries;
+    }
+    entries.push({ mode: 'impact', organ: 'oral' });
     if (!eq.top && !eq.bra) {
       entries.push({ mode: 'impact', organ: 'breast' });
     }
@@ -5129,10 +5560,12 @@ class DioramaApp {
         </button>`;
         })
         .join('') +
-      `
+      (this.isFeatureUnlockedByAchievement('ach_observe_parts_10')
+        ? `
         <button type="button" id="btn-char-owned-items" class="costume-slot-btn char-owned-items-btn${ownedToys.length === 0 ? ' is-empty' : ''}">
           <span class="costume-slot-tag">${i18n.t('char_panel.btn_owned_items')}</span>
-        </button>`;
+        </button>`
+        : '');
 
     this.ensureValidVitalOrbMode(st);
     const telemetry = this.computeVitalTelemetry(charDef, st);
@@ -5302,7 +5735,7 @@ class DioramaApp {
         curHs?.id || '',
         stepIdx
       ], obsLine);
-      this.unlockAchievement('ach_first_observe');
+      this.recordAchievementProgress('observeParts', 1);
       if (this.activeRun) {
         this.advanceMysticTasks((t) => {
           if (t.type === 'daily_observe_any') return 1;
@@ -5498,12 +5931,21 @@ class DioramaApp {
     const curForce = Number(som.currentForce || 0);
     if (targetForce <= 0 || curForce >= targetForce) {
       som.forceCapped = true;
-      this.updateObserveNextButtonState();
+      if (this.viewingReader) this.updateReaderContinueButtonState();
+      else this.updateObserveNextButtonState();
       return;
     }
 
-    const charDef = this.activeRun && som.charId ? gameData.characters.get(som.charId) : null;
-    const st = charDef && this.activeRun ? StorageManager.getEffectiveStats(charDef, this.activeRun) : null;
+    const charDef = this.viewingReader
+      ? this.readerSession?.session?.charDef || null
+      : this.activeRun && som.charId
+        ? gameData.characters.get(som.charId)
+        : null;
+    const st = this.viewingReader
+      ? this._vitalLiveTarget?.virtualSt || null
+      : charDef && this.activeRun
+        ? StorageManager.getEffectiveStats(charDef, this.activeRun)
+        : null;
     let currentHz = 1.15;
     if (charDef && st) {
       const curTel = calcVitalTelemetry({
@@ -5557,7 +5999,8 @@ class DioramaApp {
     if (som.currentForce >= targetForce) {
       som.forceCapped = true;
     }
-    this.updateObserveNextButtonState();
+    if (this.viewingReader) this.updateReaderContinueButtonState();
+    else this.updateObserveNextButtonState();
   }
 
   destroyVaginaLabModule() {
@@ -5676,6 +6119,9 @@ class DioramaApp {
     this.somaticEngine.hooks = {
       resolveLiveTel: () => {
         const target = this._vitalLiveTarget;
+        if (target?.virtualSt && target?.charDef) {
+          return this.computeVitalTelemetry(target.charDef, target.virtualSt);
+        }
         if (target?.charDef && this.activeRun) {
           const latestSt = StorageManager.getEffectiveStats(target.charDef, this.activeRun);
           return this.computeVitalTelemetry(target.charDef, latestSt);
@@ -5684,12 +6130,12 @@ class DioramaApp {
       },
       isAlive: (core) => {
         const sandboxHidden = document.getElementById('sandbox-view')?.classList.contains('hidden');
+        const readerHidden = document.getElementById('reader-view')?.classList.contains('hidden');
         return Boolean(
           document.body.contains(core) &&
-          !sandboxHidden &&
-          this.selectedStageCharId &&
-          !this.viewingMap &&
-          this.charVitalMode === 'impact'
+          this.charVitalMode === 'impact' &&
+          ((!sandboxHidden && this.selectedStageCharId && !this.viewingMap) ||
+            (!readerHidden && this.viewingReader))
         );
       },
       onScheduleAudio: (coreTrack, dur, somaticMode) => {
@@ -5720,7 +6166,10 @@ class DioramaApp {
 
     const scheduleCycle = () => {
       const sandboxHidden = document.getElementById('sandbox-view')?.classList.contains('hidden');
-      if (!document.body.contains(orb) || sandboxHidden || !this.selectedStageCharId || this.viewingMap || this.charVitalMode !== activeMode) {
+      const readerHidden = document.getElementById('reader-view')?.classList.contains('hidden');
+      const activeInSandbox = !sandboxHidden && this.selectedStageCharId && !this.viewingMap;
+      const activeInReader = !readerHidden && this.viewingReader;
+      if (!document.body.contains(orb) || (!activeInSandbox && !activeInReader) || this.charVitalMode !== activeMode) {
         return;
       }
 
@@ -6404,7 +6853,6 @@ class DioramaApp {
             this.selectedStageCharId = null;
             this.stopSomaticCycleLoop();
             this.appendLog(['h', scene.id, hs.id]);
-            this.unlockAchievement('ach_first_observe');
             this.advanceMysticTasks((t) => (t.type === 'daily_inspect_hotspot' && t.params?.hotspotId === hs.id ? 1 : 0), run);
             this.renderSandboxView();
             this.tutorial.notify('hotspot_inspected', { sceneId: scene.id, hotspotId: hs.id });
@@ -7073,7 +7521,7 @@ class DioramaApp {
     if (!opts.allowMystic && actType === 'mystic') {
       return 0;
     }
-    if (opts.allowMystic && !this.devOptionsEnabled && !this.isMysticActionTalentUnlocked(card)) {
+    if (opts.allowMystic && !this.devOptionsEnabled && !opts.ignoreMysticTalents && !this.isMysticActionTalentUnlocked(card)) {
       return 0;
     }
 
@@ -7694,6 +8142,9 @@ class DioramaApp {
     const isCharIntervenedInPhase = Array.isArray(run.intervenedCharsInPhase) && run.intervenedCharsInPhase.includes(charDef.id);
     const isLewdAct = actType === 'lewd' || kws.includes('lewd');
     const isLewdOrMystic = isLewdAct || actType === 'mystic';
+    if (isLewdOrMystic) {
+      this.recordAchievementProgress('lewdActions', 1);
+    }
     const isClimaxAct = kws.includes('climax_state');
     const isToyAct = Boolean(usedToy) || kws.includes('toy') || kws.includes('masturbation_insert');
     const sceneCharCnt = (run.enabledCharIds || []).filter((cid) => {
@@ -9150,6 +9601,9 @@ class DioramaApp {
       run.phase = 1;
       run.itemDailyUses = {};
       this.unlockAchievement('ach_survive_day1');
+      if (run.day >= 8) {
+        this.unlockAchievement('ach_survive_week1');
+      }
     }
 
     this.advanceHotspotPlacementsForPhase(run);
@@ -9174,12 +9628,81 @@ class DioramaApp {
     StorageManager.saveActiveRun(run);
   }
 
+  hasAchievementUnlocked(achId) {
+    return Boolean(this.meta?.unlockedAchievements?.includes(achId));
+  }
+
+  isFeatureUnlockedByAchievement(achId) {
+    return Boolean(this.devOptionsEnabled || this.hasAchievementUnlocked(achId));
+  }
+
+  showAchievementLockedDialog(achId, featureLabel) {
+    const ach = gameData.achievements.get(achId);
+    const achName = ach ? i18n.resolve(ach.name) : achId;
+    const achDesc = ach ? i18n.resolve(ach.description) : '';
+    this.openConfirmModal({
+      title: i18n.t('achievements_modal.feature_locked_title'),
+      message: i18n.t('achievements_modal.feature_locked_msg', {
+        name: achName,
+        desc: achDesc,
+        feature: featureLabel
+      }),
+      tags: ['compact', 'locked', 'stacked'],
+      onConfirm: () => {}
+    });
+  }
+
+  getAchievementBonusMysticStartPoints() {
+    return (
+      (this.hasAchievementUnlocked('ach_survive_day1') ? 10 : 0) +
+      (this.hasAchievementUnlocked('ach_survive_week1') ? 10 : 0)
+    );
+  }
+
+  getAchievementTaskRewardBonus(scope) {
+    if (scope === 'daily') return this.hasAchievementUnlocked('ach_daily_tasks_all') ? 1 : 0;
+    if (scope === 'weekly') return this.hasAchievementUnlocked('ach_weekly_tasks_all') ? 10 : 0;
+    return 0;
+  }
+
+  getMysticTaskEffectiveReward(task) {
+    const base = Math.max(1, Math.round(Number(task?.reward ?? 1)));
+    const isWeekly = String(task?.id || '').startsWith('weekly_') || String(task?.type || '').startsWith('weekly_');
+    return base + this.getAchievementTaskRewardBonus(isWeekly ? 'weekly' : 'daily');
+  }
+
+  getAchievementLimitedDiscountBonusPct() {
+    return this.hasAchievementUnlocked('ach_buy_out_of_print') ? 10 : 0;
+  }
+
+  recordAchievementProgress(key, delta = 1) {
+    if (!this.meta || this.tutorial?.isActive?.()) return;
+    if (!this.meta.achievementProgress || typeof this.meta.achievementProgress !== 'object') {
+      this.meta.achievementProgress = { observeParts: 0, lewdActions: 0 };
+    }
+    const nextVal = Math.max(0, Number(this.meta.achievementProgress[key] ?? 0) + delta);
+    this.meta.achievementProgress[key] = nextVal;
+    StorageManager.saveMeta(this.meta);
+    if (key === 'observeParts' && nextVal >= 10) {
+      this.unlockAchievement('ach_observe_parts_10');
+    } else if (key === 'lewdActions' && nextVal >= 5) {
+      this.unlockAchievement('ach_lewd_actions_5');
+    }
+  }
+
   unlockAchievement(achId) {
+    if (this.tutorial?.isActive?.() && achId !== 'ach_tutorial_complete') return;
     if (this.meta.unlockedAchievements.includes(achId)) return;
     const ach = gameData.achievements.get(achId);
     if (!ach) return;
 
     this.meta.unlockedAchievements.push(achId);
+    if ((achId === 'ach_survive_day1' || achId === 'ach_survive_week1') && this.activeRun) {
+      const run = /** @type {any} */ (this.activeRun);
+      run.mysticPoints = Math.max(0, Number(run.mysticPoints ?? 0)) + 10;
+      StorageManager.saveActiveRun(run);
+      this.setText('mystic-points-val', String(this.getMysticPoints()));
+    }
     if (ach.unlockCards) {
       for (const cid of ach.unlockCards) {
         if (gameData.actionCards.has(cid) && !this.meta.unlockedActionCards.includes(cid)) {

@@ -83,7 +83,9 @@
     "reward_prefix": "Reward: ",
     "reset_btn": "Reset Achievements",
     "confirm_reset_title": "Confirm Achievements Reset",
-    "confirm_reset_msg": "Clear all unlocked achievement records? (Action & item unlocks, system settings, and run saves will be kept.)"
+    "confirm_reset_msg": "Clear all unlocked achievement records? (Action & item unlocks, system settings, and run saves will be kept.)",
+    "feature_locked_title": "Feature Locked",
+    "feature_locked_msg": "Unlock achievement [{name}] ({desc}) to access [{feature}]."
   },
   "settings_modal": {
     "title": "System Settings",
