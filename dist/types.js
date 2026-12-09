@@ -269,6 +269,7 @@
  * @property {string[]} unlockedActionCards
  * @property {string[]} unlockedItemCards
  * @property {string[]} unlockedAchievements
+ * @property {string[]} [disabledAchievementRewards]
  * @property {{ observeParts?: number, lewdActions?: number }} [achievementProgress]
  * @property {string[]} seenEvents
  */

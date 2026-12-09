@@ -6,6 +6,7 @@ export class RetroAudio {
   somaticVolume = 0.85;
   lastBlipAt = 0;
   lastUiSfxAt = 0;
+  lastUnlockAt = 0;
   _globalDelegateInstalled = false;
   somaticBuffers = new Map();
   somaticLoading = new Map();
@@ -110,6 +111,9 @@ export class RetroAudio {
   }
 
   playUnlock() {
+    const nowMs = performance.now();
+    if (nowMs - this.lastUnlockAt < 350) return;
+    this.lastUnlockAt = nowMs;
     this.playSequence([
       { freq: 523.25, duration: 0.06, type: 'square' },
       { freq: 659.25, duration: 0.06, type: 'square' },

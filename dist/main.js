@@ -599,7 +599,7 @@ class DioramaApp {
           <label>${i18n.t('reader.field_toy')}</label>
           <select id="rd-toy" class="pixel-input">
             ${opt('', i18n.t('reader.toy_none'), cfg.toyId)}
-            ${toys.map((t) => opt(t.id, `${i18n.resolve(t.name)} (尺寸${t.rodSize ?? 1} / 刺激${t.stimulationWeight ?? 0})`, cfg.toyId)).join('')}
+            ${toys.map((t) => opt(t.id, i18n.t('reader.toy_option', { name: i18n.resolve(t.name), rod: t.rodSize ?? 1, stim: t.stimulationWeight ?? 0 }), cfg.toyId)).join('')}
           </select>
         </div>
         <div class="reader-field is-wide">
@@ -731,12 +731,7 @@ class DioramaApp {
     this._vitalLiveTarget = { hotspotLayer: stageEl, charDef: session.charDef, virtualSt };
 
     const curForce = Number(this.activeSomatosensory?.currentForce || 0).toFixed(1);
-    const pillsHtml = `
-      <span class="reader-tel-pill">♥ ${tel.bpm} BPM</span>
-      <span class="reader-tel-pill">興奮 ${(tel.arousal || 0).toFixed(1)}</span>
-      <span class="reader-tel-pill">力度 ${curForce}</span>
-      <span class="reader-tel-pill">${step.hymen >= 0.75 ? '處女' : '已開'}</span>
-    `;
+    const pillsHtml = this.buildReaderTelemetryPillsHtml(tel, curForce, step.hymen);
     stageEl.innerHTML = `
       ${renderVitalOrbHtml(this.charVitalMode, tel)}
       <div class="reader-vital-meta">
@@ -766,6 +761,17 @@ class DioramaApp {
       this.stopSomaticCycleLoop();
       this.startVitalAmbientAudioLoop(stageEl, tel);
     }
+  }
+
+  buildReaderTelemetryPillsHtml(tel, curForce, hymen) {
+    const forceStr = typeof curForce === 'number' ? curForce.toFixed(1) : String(curForce);
+    const hymenLabel = Number(hymen ?? 1) >= 0.75 ? i18n.t('reader.tel_virgin') : i18n.t('reader.tel_non_virgin');
+    return `
+      <span class="reader-tel-pill">♥ ${tel.bpm} BPM</span>
+      <span class="reader-tel-pill">${i18n.t('reader.tel_arousal', { val: (tel.arousal || 0).toFixed(1) })}</span>
+      <span class="reader-tel-pill">${i18n.t('reader.tel_force', { val: forceStr })}</span>
+      <span class="reader-tel-pill">${hymenLabel}</span>
+    `;
   }
 
   updateReaderContinueButtonState() {
@@ -803,12 +809,7 @@ class DioramaApp {
     const target = this._vitalLiveTarget;
     if (pills && target?.virtualSt && target?.charDef) {
       const tel = this.computeVitalTelemetry(target.charDef, target.virtualSt);
-      pills.innerHTML = `
-        <span class="reader-tel-pill">♥ ${tel.bpm} BPM</span>
-        <span class="reader-tel-pill">興奮 ${(tel.arousal || 0).toFixed(1)}</span>
-        <span class="reader-tel-pill">力度 ${curForce.toFixed(1)}</span>
-        <span class="reader-tel-pill">${target.virtualSt.hymen >= 0.75 ? '處女' : '已開'}</span>
-      `;
+      pills.innerHTML = this.buildReaderTelemetryPillsHtml(tel, curForce, target.virtualSt.hymen);
     }
   }
 
@@ -1615,19 +1616,34 @@ class DioramaApp {
     const listHtml = Array.from(gameData.achievements.values())
       .map((ach) => {
         const isDone = this.meta.unlockedAchievements.includes(ach.id);
+        const isRewardDisabled = Boolean(this.meta.disabledAchievementRewards?.includes(ach.id));
         return `
-        <div class="codex-card ${isDone ? 'unlocked' : 'locked'}">
-          <div class="codex-card-header">
-            <strong>${i18n.resolve(ach.name)}</strong>
+        <div class="codex-card ach-card ${isDone ? 'unlocked' : 'locked'}">
+          <div class="ach-card-main">
+            <div class="codex-card-header">
+              <strong>${i18n.resolve(ach.name)}</strong>
+            </div>
+            <p class="codex-card-desc">${i18n.resolve(ach.description)}</p>
+            ${ach.rewardText
+              ? `<div class="codex-card-meta"><span>${i18n.t('achievements_modal.reward_prefix')}${i18n.resolve(ach.rewardText)}</span></div>`
+              : ''
+            }
+          </div>
+          <div class="codex-card-status-col">
             <span class="codex-badge ${isDone ? 'done' : ''}">
               ${isDone ? i18n.t('achievements_modal.unlocked_badge') : i18n.t('achievements_modal.locked_badge')}
             </span>
+            ${isDone ? `
+              <div class="ach-card-actions">
+                <button type="button" class="pixel-btn small ach-toggle-reward-btn ${isRewardDisabled ? 'is-disabled-reward' : ''}" data-achid="${ach.id}">
+                  ${isRewardDisabled ? i18n.t('achievements_modal.enable_reward_btn') : i18n.t('achievements_modal.disable_reward_btn')}
+                </button>
+                <button type="button" class="pixel-btn danger small ach-reset-single-btn" data-achid="${ach.id}">
+                  ${i18n.t('achievements_modal.reset_single_btn')}
+                </button>
+              </div>
+            ` : ''}
           </div>
-          <p class="codex-card-desc">${i18n.resolve(ach.description)}</p>
-          ${ach.rewardText
-            ? `<div class="codex-card-meta"><span>${i18n.t('achievements_modal.reward_prefix')}${i18n.resolve(ach.rewardText)}</span></div>`
-            : ''
-          }
         </div>
       `;
       })
@@ -1647,6 +1663,37 @@ class DioramaApp {
       `,
       ['full']
     );
+
+    body.querySelectorAll('.ach-toggle-reward-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const achId = /** @type {HTMLElement} */ (btn).dataset.achid;
+        if (!achId) return;
+        soundFX.playClick();
+        this.toggleAchievementReward(achId);
+        this.openAchievementsModal();
+      });
+    });
+
+    body.querySelectorAll('.ach-reset-single-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const achId = /** @type {HTMLElement} */ (btn).dataset.achid;
+        const ach = achId ? gameData.achievements.get(achId) : null;
+        if (!achId) return;
+        soundFX.playClick();
+        this.openConfirmModal({
+          title: i18n.t('achievements_modal.confirm_reset_single_title'),
+          message: i18n.t('achievements_modal.confirm_reset_single_msg', {
+            name: ach ? i18n.resolve(ach.name) : achId
+          }),
+          onCancel: () => this.openAchievementsModal(),
+          onConfirm: () => {
+            soundFX.playCancel();
+            this.resetSingleAchievement(achId);
+            this.openAchievementsModal();
+          }
+        });
+      });
+    });
 
     body.querySelector('#btn-reset-achievements')?.addEventListener('click', () => {
       soundFX.playClick();
@@ -1944,7 +1991,7 @@ class DioramaApp {
         this.devOptionsEnabled = true;
         this._devToggleCycles = [];
         soundFX.playUnlock();
-        this.showToast('🛠 已開啟開發者選項');
+        this.showToast(i18n.t('dev_tools.toast_enabled'));
       }
     } else {
       this._devToggleCycles = stepKey === expected[0] ? [{ k: stepKey, t: now }] : [];
@@ -3467,7 +3514,7 @@ class DioramaApp {
         const icon = this.createIntervenePointSvg(14);
         const label = document.createElement('span');
         label.textContent = price < basePrice
-          ? `${price} (原${basePrice}) ${i18n.t('mystic.shop_buy')}`
+          ? `${price} (${i18n.t('mystic.shop_orig_price', { price: basePrice })}) ${i18n.t('mystic.shop_buy')}`
           : `${price} ${i18n.t('mystic.shop_buy')}`;
         btn.append(icon, label);
         if (canBuy) {
@@ -4553,7 +4600,7 @@ class DioramaApp {
     }
 
     soundFX.playUnlock();
-    this.showToast('🛠 已將干涉等級升至 Lv.99 並解鎖所有天賦');
+    this.showToast(i18n.t('dev_tools.toast_talents_maxed'));
     this.renderMysticPowerPanel();
     this.syncSandboxActionDeckButtons();
   }
@@ -5059,15 +5106,16 @@ class DioramaApp {
       return null;
     };
     const rtCostumeMeta = [
-      { slot: 'top', label: '上衣' },
-      { slot: 'bra', label: '內衣' },
-      { slot: 'bottom', label: '下裝' },
-      { slot: 'panties', label: '內褲' }
+      { slot: 'top', label: i18n.t('dev_tools.slot_top') },
+      { slot: 'bra', label: i18n.t('dev_tools.slot_bra') },
+      { slot: 'bottom', label: i18n.t('dev_tools.slot_bottom') },
+      { slot: 'panties', label: i18n.t('dev_tools.slot_panties') }
     ];
     const rtCostumeBtnsHtml = rtCostumeMeta
       .map(({ slot, label }) => {
         const worn = Boolean(draftEquipped[slot]);
-        return `<button type="button" class="pixel-btn small ${worn ? 'primary' : 'secondary'} btn-dev-rt-costume" data-slot="${slot}">${label}：${worn ? '穿著' : '未穿著'}</button>`;
+        const stateStr = worn ? i18n.t('dev_tools.costume_worn') : i18n.t('dev_tools.costume_unworn');
+        return `<button type="button" class="pixel-btn small ${worn ? 'primary' : 'secondary'} btn-dev-rt-costume" data-slot="${slot}">${i18n.t('dev_tools.costume_status', { slot: label, state: stateStr })}</button>`;
       })
       .join('');
 
@@ -5114,9 +5162,9 @@ class DioramaApp {
       top: ((1 - y) / 2) * 100
     });
     const quadrantDefs = [
-      { key: 'personality', padId: 'dev-rt-personality-pad', reticleId: 'dev-rt-personality-reticle', top: '坦率', left: '弱氣', right: '強勢', bottom: '掩飾', readoutId: 'dev-rt-personality-readout', readout: `情緒表現：${i18n.getPersonalityEmotionAdverb(draftTraits.personality)}` },
-      { key: 'lifestyle', padId: 'dev-rt-lifestyle-pad', reticleId: 'dev-rt-lifestyle-reticle', top: '外向', left: '嗜睡', right: '夜貓', bottom: '內向', readout: '生活作息' },
-      { key: 'libido', padId: 'dev-rt-libido-pad', reticleId: 'dev-rt-libido-reticle', top: '敏感', left: '純潔', right: '淫亂', bottom: '冷感', readout: '情慾體質' }
+      { key: 'personality', padId: 'dev-rt-personality-pad', reticleId: 'dev-rt-personality-reticle', top: i18n.t('dev_tools.trait_personality_top'), left: i18n.t('dev_tools.trait_personality_left'), right: i18n.t('dev_tools.trait_personality_right'), bottom: i18n.t('dev_tools.trait_personality_bottom'), readoutId: 'dev-rt-personality-readout', readout: i18n.t('dev_tools.trait_personality_readout', { val: i18n.getPersonalityEmotionAdverb(draftTraits.personality) }) },
+      { key: 'lifestyle', padId: 'dev-rt-lifestyle-pad', reticleId: 'dev-rt-lifestyle-reticle', top: i18n.t('dev_tools.trait_lifestyle_top'), left: i18n.t('dev_tools.trait_lifestyle_left'), right: i18n.t('dev_tools.trait_lifestyle_right'), bottom: i18n.t('dev_tools.trait_lifestyle_bottom'), readout: i18n.t('dev_tools.trait_lifestyle_readout') },
+      { key: 'libido', padId: 'dev-rt-libido-pad', reticleId: 'dev-rt-libido-reticle', top: i18n.t('dev_tools.trait_libido_top'), left: i18n.t('dev_tools.trait_libido_left'), right: i18n.t('dev_tools.trait_libido_right'), bottom: i18n.t('dev_tools.trait_libido_bottom'), readout: i18n.t('dev_tools.trait_libido_readout') }
     ];
     const quadrantCardsHtml = quadrantDefs
       .map((q) => {
@@ -5216,7 +5264,7 @@ class DioramaApp {
       </div>
     `;
 
-    const body = this.showModal(`${cname} — 詳細數據`, 'dev_char_detail', html, ['full']);
+    const body = this.showModal(i18n.t('dev_tools.rt_detail_title', { name: cname }), 'dev_char_detail', html, ['full']);
 
     const refreshDerivedPreview = () => {
       const previewSt = { ...st, ...draftTraits };
@@ -5252,7 +5300,7 @@ class DioramaApp {
 
       const readoutEl = body.querySelector('#dev-rt-personality-readout');
       if (readoutEl) {
-        readoutEl.textContent = `情緒表現：${i18n.getPersonalityEmotionAdverb(draftTraits.personality)}`;
+        readoutEl.textContent = i18n.t('dev_tools.trait_personality_readout', { val: i18n.getPersonalityEmotionAdverb(draftTraits.personality) });
       }
     };
 
@@ -5319,7 +5367,8 @@ class DioramaApp {
         draftEquipped[slot] = draftEquipped[slot] ? null : resolveSlotDefaultRt(slot);
         const worn = Boolean(draftEquipped[slot]);
         const slotLabel = rtCostumeMeta.find((m) => m.slot === slot)?.label || slot;
-        btn.textContent = `${slotLabel}：${worn ? '穿著' : '未穿著'}`;
+        const stateStr = worn ? i18n.t('dev_tools.costume_worn') : i18n.t('dev_tools.costume_unworn');
+        btn.textContent = i18n.t('dev_tools.costume_status', { slot: slotLabel, state: stateStr });
         btn.classList.toggle('primary', worn);
         btn.classList.toggle('secondary', !worn);
         refreshDerivedPreview();
@@ -5356,7 +5405,7 @@ class DioramaApp {
 
       StorageManager.saveActiveRun(run);
       soundFX.playConfirm();
-      this.showToast('🛠 已更新並保存角色即時數據');
+      this.showToast(i18n.t('dev_tools.toast_rt_saved'));
       this.closeModal();
       this.renderSandboxView();
     });
@@ -5364,8 +5413,8 @@ class DioramaApp {
 
   getPersonalityAxisLabel(personality) {
     const [x, y] = personality || [0, 0];
-    const xText = x >= 0 ? '強勢' : '弱氣';
-    const yText = y >= 0 ? '坦率' : '掩飾';
+    const xText = x >= 0 ? i18n.t('dev_tools.trait_personality_right') : i18n.t('dev_tools.trait_personality_left');
+    const yText = y >= 0 ? i18n.t('dev_tools.trait_personality_top') : i18n.t('dev_tools.trait_personality_bottom');
     return `${xText} × ${yText}`;
   }
 
@@ -6374,7 +6423,13 @@ class DioramaApp {
             const titleSpan = body.querySelector('.vital-test-title span');
             if (titleSpan) {
               const t = this.computeVitalTelemetry(charDef, curSt);
-              titleSpan.textContent = `[開發者選項] 呼吸:${t.breathSec}s · 心跳:${t.bpm}BPM · 體感:${t.somaticStyle || t.somaticMode}(${t.somaticHz}Hz/${t.somaticSec}s)`;
+              titleSpan.textContent = i18n.t('dev_tools.vital_title', {
+                breath: t.breathSec,
+                bpm: t.bpm,
+                mode: t.somaticStyle || t.somaticMode,
+                hz: t.somaticHz,
+                sec: t.somaticSec
+              });
             }
           },
           onStructureChange: () => {
@@ -6394,15 +6449,15 @@ class DioramaApp {
   buildVitalTestPreviewMenuHtml(tel) {
     if (!this.devOptionsEnabled) return '';
     const somaticOpts = [
-      { id: null, label: '依實際行動' },
-      { id: 'idle', label: '待機' },
-      { id: 'masturbation', label: '自慰' },
-      { id: 'oral', label: '口交' },
-      { id: 'nipple_pull', label: '搓/拉乳頭' },
-      { id: 'breast_knead', label: '揉胸/乳交' },
-      { id: 'insert', label: '抽插(自慰)' },
-      { id: 'insert_player', label: '抽插(玩家)' },
-      { id: 'orgasm', label: '高潮' }
+      { id: null, label: i18n.t('dev_tools.vital_mode_auto') },
+      { id: 'idle', label: i18n.t('dev_tools.vital_mode_idle') },
+      { id: 'masturbation', label: i18n.t('dev_tools.vital_mode_masturbation') },
+      { id: 'oral', label: i18n.t('dev_tools.vital_mode_oral') },
+      { id: 'nipple_pull', label: i18n.t('dev_tools.vital_mode_nipple_pull') },
+      { id: 'breast_knead', label: i18n.t('dev_tools.vital_mode_breast_knead') },
+      { id: 'insert', label: i18n.t('dev_tools.vital_mode_insert') },
+      { id: 'insert_player', label: i18n.t('dev_tools.vital_mode_insert_player') },
+      { id: 'orgasm', label: i18n.t('dev_tools.vital_mode_orgasm') }
     ];
     const somBtns = somaticOpts
       .map(
@@ -6424,8 +6479,8 @@ class DioramaApp {
     const forceRowHtml = forceKind
       ? (() => {
         const isChar = forceKind === 'char';
-        const label = isChar ? '角色力度' : '玩家力度';
-        const autoLabel = isChar ? '依角色數值' : '依預設(5.0)';
+        const label = isChar ? i18n.t('dev_tools.force_char_label') : i18n.t('dev_tools.force_player_label');
+        const autoLabel = isChar ? i18n.t('dev_tools.force_char_auto') : i18n.t('dev_tools.force_player_auto');
         const overrideVal = isChar ? this.vitalTestOverride.charForce : this.vitalTestOverride.playerForce;
         const curForce = Number(overrideVal ?? (isChar ? tel.charForce : tel.playerForce) ?? 5.0).toFixed(1);
         return `
@@ -9632,8 +9687,41 @@ class DioramaApp {
     return Boolean(this.meta?.unlockedAchievements?.includes(achId));
   }
 
+  isAchievementRewardActive(achId) {
+    return this.hasAchievementUnlocked(achId) && !this.meta?.disabledAchievementRewards?.includes(achId);
+  }
+
   isFeatureUnlockedByAchievement(achId) {
-    return Boolean(this.devOptionsEnabled || this.hasAchievementUnlocked(achId));
+    return Boolean(this.devOptionsEnabled || this.isAchievementRewardActive(achId));
+  }
+
+  toggleAchievementReward(achId) {
+    if (!this.meta || !this.hasAchievementUnlocked(achId)) return;
+    if (!Array.isArray(this.meta.disabledAchievementRewards)) {
+      this.meta.disabledAchievementRewards = [];
+    }
+    const idx = this.meta.disabledAchievementRewards.indexOf(achId);
+    if (idx >= 0) {
+      this.meta.disabledAchievementRewards.splice(idx, 1);
+    } else {
+      this.meta.disabledAchievementRewards.push(achId);
+    }
+    StorageManager.saveMeta(this.meta);
+    this.renderAll();
+  }
+
+  resetSingleAchievement(achId) {
+    if (!this.meta || !achId) return;
+    this.meta.unlockedAchievements = (this.meta.unlockedAchievements || []).filter((id) => id !== achId);
+    if (Array.isArray(this.meta.disabledAchievementRewards)) {
+      this.meta.disabledAchievementRewards = this.meta.disabledAchievementRewards.filter((id) => id !== achId);
+    }
+    if (this.meta.achievementProgress && typeof this.meta.achievementProgress === 'object') {
+      if (achId === 'ach_observe_parts_10') this.meta.achievementProgress.observeParts = 0;
+      if (achId === 'ach_lewd_actions_5') this.meta.achievementProgress.lewdActions = 0;
+    }
+    StorageManager.saveMeta(this.meta);
+    this.renderAll();
   }
 
   showAchievementLockedDialog(achId, featureLabel) {
@@ -9654,14 +9742,14 @@ class DioramaApp {
 
   getAchievementBonusMysticStartPoints() {
     return (
-      (this.hasAchievementUnlocked('ach_survive_day1') ? 10 : 0) +
-      (this.hasAchievementUnlocked('ach_survive_week1') ? 10 : 0)
+      (this.isAchievementRewardActive('ach_survive_day1') ? 10 : 0) +
+      (this.isAchievementRewardActive('ach_survive_week1') ? 10 : 0)
     );
   }
 
   getAchievementTaskRewardBonus(scope) {
-    if (scope === 'daily') return this.hasAchievementUnlocked('ach_daily_tasks_all') ? 1 : 0;
-    if (scope === 'weekly') return this.hasAchievementUnlocked('ach_weekly_tasks_all') ? 10 : 0;
+    if (scope === 'daily') return this.isAchievementRewardActive('ach_daily_tasks_all') ? 1 : 0;
+    if (scope === 'weekly') return this.isAchievementRewardActive('ach_weekly_tasks_all') ? 10 : 0;
     return 0;
   }
 
@@ -9672,7 +9760,7 @@ class DioramaApp {
   }
 
   getAchievementLimitedDiscountBonusPct() {
-    return this.hasAchievementUnlocked('ach_buy_out_of_print') ? 10 : 0;
+    return this.isAchievementRewardActive('ach_buy_out_of_print') ? 10 : 0;
   }
 
   recordAchievementProgress(key, delta = 1) {
@@ -9716,7 +9804,13 @@ class DioramaApp {
 
     StorageManager.saveMeta(this.meta);
     soundFX.playUnlock();
-    this.showToast(`★ ${i18n.resolve(ach.name)}`);
+    const achName = i18n.resolve(ach.name);
+    const achReward = ach.rewardText ? i18n.resolve(ach.rewardText) : '';
+    this.showToast(
+      achReward
+        ? i18n.t('achievements_modal.unlock_toast', { name: achName, reward: achReward })
+        : i18n.t('achievements_modal.unlock_toast_no_reward', { name: achName })
+    );
   }
 
   formatLogEntry(displayLine, fullLine, isTyping = false) {

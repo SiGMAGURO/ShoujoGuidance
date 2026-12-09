@@ -234,7 +234,7 @@ export class CodexVisualEditor {
           ${i18n.t('collection_modal.btn_save_all', { count: pendingCount })}
         </button>
         <button id="btn-editor-discard-all" class="pixel-btn small danger" ${pendingCount === 0 ? 'disabled' : ''}>
-          取消全部
+          ${i18n.t('editor_ui.btn_discard_all')}
         </button>
         ${devMode ? `<button id="btn-editor-import-json" class="pixel-btn small secondary">${i18n.t('collection_modal.btn_import_json')}</button>` : ''}
       </div>
@@ -271,9 +271,9 @@ export class CodexVisualEditor {
     toolbar.querySelector('#btn-editor-discard-all')?.addEventListener('click', () => {
       soundFX.playClick();
       this.openConfirmSubModal({
-        title: '取消全部修改確認',
-        message: '確定要取消目前所有尚未保存的修改嗎？所有暫存變更將會被捨棄。',
-        confirmLabel: '確定取消',
+        title: i18n.t('editor_ui.confirm_discard_title'),
+        message: i18n.t('editor_ui.confirm_discard_msg'),
+        confirmLabel: i18n.t('editor_ui.confirm_discard_btn'),
         onConfirm: () => {
           soundFX.playCancel();
           this.drafts.scenes.clear();
@@ -289,7 +289,7 @@ export class CodexVisualEditor {
           this.drafts.templates = null;
           this._sharedWorkingTemplates = null;
           this.editingId = null;
-          this.showToast('已取消所有未保存修改');
+          this.showToast(i18n.t('editor_ui.toast_discarded_all'));
           this.render();
         }
       });
@@ -330,9 +330,9 @@ export class CodexVisualEditor {
   promptResetTabBuiltin(categoryKey, label) {
     soundFX.playClick();
     this.openConfirmSubModal({
-      title: `還原「${label}」內建預設`,
-      message: `確定要還原「${label}」的所有內建預設資料嗎？該分頁的本地新增、修改與刪除紀錄將會被清除（其他分頁不受影響）。`,
-      confirmLabel: '確定還原',
+      title: i18n.t('editor_ui.confirm_reset_tab_title', { label }),
+      message: i18n.t('editor_ui.confirm_reset_tab_msg', { label }),
+      confirmLabel: i18n.t('editor_ui.confirm_reset_tab_btn'),
       onConfirm: async () => {
         soundFX.playCancel();
         if (categoryKey === 'vocab') this.drafts.vocab = null;
@@ -380,12 +380,12 @@ export class CodexVisualEditor {
     const devMode = this.isDevMode();
     return `
       <div class="tab-bar">
-        <button class="pixel-tab ${this.activeTab === 'chars' ? 'active' : ''}" data-tab="chars">角色</button>
-        <button class="pixel-tab ${this.activeTab === 'scenes' ? 'active' : ''}" data-tab="scenes">場景</button>
-        ${devMode ? `<button class="pixel-tab ${this.activeTab === 'actions' ? 'active' : ''}" data-tab="actions">行動</button>` : ''}
-        <button class="pixel-tab ${this.activeTab === 'items' ? 'active' : ''}" data-tab="items">道具</button>
-        ${devMode ? `<button class="pixel-tab ${this.activeTab === 'vocab' ? 'active' : ''}" data-tab="vocab">詞彙</button>` : ''}
-        ${devMode ? `<button class="pixel-tab ${this.activeTab === 'templates' ? 'active' : ''}" data-tab="templates">定型文</button>` : ''}
+        <button class="pixel-tab ${this.activeTab === 'chars' ? 'active' : ''}" data-tab="chars">${i18n.t('editor_ui.tab_chars')}</button>
+        <button class="pixel-tab ${this.activeTab === 'scenes' ? 'active' : ''}" data-tab="scenes">${i18n.t('editor_ui.tab_scenes')}</button>
+        ${devMode ? `<button class="pixel-tab ${this.activeTab === 'actions' ? 'active' : ''}" data-tab="actions">${i18n.t('editor_ui.tab_actions')}</button>` : ''}
+        <button class="pixel-tab ${this.activeTab === 'items' ? 'active' : ''}" data-tab="items">${i18n.t('editor_ui.tab_items')}</button>
+        ${devMode ? `<button class="pixel-tab ${this.activeTab === 'vocab' ? 'active' : ''}" data-tab="vocab">${i18n.t('editor_ui.tab_vocab')}</button>` : ''}
+        ${devMode ? `<button class="pixel-tab ${this.activeTab === 'templates' ? 'active' : ''}" data-tab="templates">${i18n.t('editor_ui.tab_templates')}</button>` : ''}
       </div>
     `;
   }
@@ -428,10 +428,10 @@ export class CodexVisualEditor {
     );
 
     const tabMeta = {
-      chars: { dataKey: 'characters', label: '角色', map: charsMap },
-      scenes: { dataKey: 'scenes', label: '場景', map: scenesMap },
-      actions: { dataKey: 'actionCards', label: '行動', map: actionsMap },
-      items: { dataKey: 'itemCards', label: '道具', map: itemsMap }
+      chars: { dataKey: 'characters', label: i18n.t('editor_ui.tab_chars'), map: charsMap },
+      scenes: { dataKey: 'scenes', label: i18n.t('editor_ui.tab_scenes'), map: scenesMap },
+      actions: { dataKey: 'actionCards', label: i18n.t('editor_ui.tab_actions'), map: actionsMap },
+      items: { dataKey: 'itemCards', label: i18n.t('editor_ui.tab_items'), map: itemsMap }
     }[this.activeTab];
 
     const devMode = this.isDevMode();
@@ -467,12 +467,12 @@ export class CodexVisualEditor {
               <div class="codex-card-header">
                 <strong>${i18n.resolve(c.name)} (<code>${c.id}</code>)</strong>
                 <span class="source-tag ${c._source === 'local' || isDraft ? 'local' : 'builtin'}">
-                  ${isDraft ? '待保存修改' : i18n.t(`mod_modal.source_${c._source || 'builtin'}`)}
+                  ${isDraft ? i18n.t('editor_ui.badge_draft') : i18n.t(`mod_modal.source_${c._source || 'builtin'}`)}
                 </span>
               </div>
               <p class="codex-card-desc">${i18n.resolve(c.title)} — ${i18n.resolve(c.bio)}</p>
               <div class="codex-card-meta">
-                <span>${StorageManager.formatDisplayAge(st.age)}歲 / ${st.heightCm}cm / ${st.weightKg}kg</span>
+                <span>${i18n.t('editor_ui.char_stats_summary', { age: StorageManager.formatDisplayAge(st.age), height: st.heightCm, weight: st.weightKg })}</span>
               </div>
               ${renderEntryActions(c)}
             </div>`
@@ -489,13 +489,13 @@ export class CodexVisualEditor {
               <div class="codex-card-header">
                 <strong>${i18n.resolve(s.name)} (<code>${s.id}</code>)</strong>
                 <span class="source-tag ${s._source === 'local' || isDraft ? 'local' : 'builtin'}">
-                  ${isDraft ? '待保存修改' : i18n.t(`mod_modal.source_${s._source || 'builtin'}`)}
+                  ${isDraft ? i18n.t('editor_ui.badge_draft') : i18n.t(`mod_modal.source_${s._source || 'builtin'}`)}
                 </span>
               </div>
               <p class="codex-card-desc">${i18n.resolve(s.description)}</p>
               <div class="codex-card-meta">
-                <span>相連: ${(s.connectedScenes || []).join(', ') || '無'}</span>
-                <span>熱點: ${(s.hotspots || []).length} 個</span>
+                <span>${i18n.t('editor_ui.scene_connected', { val: (s.connectedScenes || []).join(', ') || i18n.t('editor_ui.none') })}</span>
+                <span>${i18n.t('editor_ui.scene_hotspots', { count: (s.hotspots || []).length })}</span>
               </div>
               ${renderEntryActions(s)}
             </div>`
@@ -504,9 +504,9 @@ export class CodexVisualEditor {
         .join('');
     } else if (this.activeTab === 'actions') {
       const actionCatDefs = [
-        { id: 'daily', label: '日常 (Daily)' },
-        { id: 'lewd', label: '色色 (Lewd)' },
-        { id: 'mystic', label: '神秘力量 (Mystic)' }
+        { id: 'daily', label: i18n.t('editor_ui.act_cat_daily') },
+        { id: 'lewd', label: i18n.t('editor_ui.act_cat_lewd') },
+        { id: 'mystic', label: i18n.t('editor_ui.act_cat_mystic') }
       ];
       const allActions = Array.from(actionsMap.values()).filter((a) => {
         if (this.actionFilterTargets === null) return true;
@@ -518,8 +518,8 @@ export class CodexVisualEditor {
           ([, pair]) => Array.isArray(pair) && (Number(pair[0]) > 0 || Number(pair[1]) > 0)
         );
         return entries.length > 0
-          ? entries.map(([bp, pair]) => `${i18n.getBodyPartName(bp)}(權${pair[0] || 0}/敏${pair[1] || 0})`).join('、')
-          : '無';
+          ? entries.map(([bp, pair]) => i18n.t('editor_ui.bp_weight_sens', { name: i18n.getBodyPartName(bp), w: pair[0] || 0, s: pair[1] || 0 })).join('、')
+          : i18n.t('editor_ui.none');
       };
       listHtml = actionCatDefs
         .map((g) => {
@@ -535,13 +535,13 @@ export class CodexVisualEditor {
                     <div class="codex-card-header">
                       <strong>${a.icon || '✦'} ${i18n.resolve(a.name)} (<code>${a.id}</code>)</strong>
                       <span class="source-tag ${a._source === 'local' || isDraft ? 'local' : 'builtin'}">
-                        ${isDraft ? '待保存修改' : i18n.t(`mod_modal.source_${a._source || 'builtin'}`)}
+                        ${isDraft ? i18n.t('editor_ui.badge_draft') : i18n.t(`mod_modal.source_${a._source || 'builtin'}`)}
                       </span>
                     </div>
                     <p class="codex-card-desc">${i18n.resolve(a.description)}</p>
                     <div class="codex-card-meta">
-                      <span>性質: ${g.label} / Lv.${a.level}</span>
-                      <span>目標部位: ${escapeHtml(formatBpLevels(a.bodyParts))}</span>
+                      <span>${i18n.t('editor_ui.act_nature', { cat: g.label, lv: a.level })}</span>
+                      <span>${i18n.t('editor_ui.act_target_parts', { parts: escapeHtml(formatBpLevels(a.bodyParts)) })}</span>
                     </div>
                     ${renderEntryActions(a)}
                   </div>
@@ -553,13 +553,13 @@ export class CodexVisualEditor {
             .join('');
           const groupEmptyHtml = `
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="modal-hint">尚無${g.label}</span>
+              <span class="modal-hint">${i18n.t('editor_ui.group_empty', { label: g.label })}</span>
               <button type="button" class="pixel-btn small secondary btn-insert-entry" data-after="" data-actcat="${g.id}" style="padding:1px 8px; font-size:0.7rem;">+</button>
             </div>`;
           return `
             <details class="vocab-accordion" data-sec="${secId}" ${isOpen ? 'open' : ''}>
               <summary class="vocab-accordion-summary">
-                <span>${g.label} · ${groupActions.length} 筆</span>
+                <span>${i18n.t('editor_ui.group_count', { label: g.label, count: groupActions.length })}</span>
                 <span>${isOpen ? '▾' : '▸'}</span>
               </summary>
               <div class="vocab-accordion-body">${groupCardsHtml || groupEmptyHtml}</div>
@@ -569,11 +569,11 @@ export class CodexVisualEditor {
     } else {
       const itemTypeDefs = devMode
         ? [
-            { id: 'costume', label: '服飾 (Costume)' },
-            { id: 'decor', label: '擺設 (Decor)' },
-            { id: 'toy', label: '玩具 (Toy)' }
+            { id: 'costume', label: i18n.t('editor_ui.item_type_costume') },
+            { id: 'decor', label: i18n.t('editor_ui.item_type_decor') },
+            { id: 'toy', label: i18n.t('editor_ui.item_type_toy') }
           ]
-        : [{ id: 'costume', label: '服飾 (Costume)' }];
+        : [{ id: 'costume', label: i18n.t('editor_ui.item_type_costume') }];
       const allItems = Array.from(itemsMap.values());
       listHtml = itemTypeDefs
         .map((g) => {
@@ -589,12 +589,12 @@ export class CodexVisualEditor {
                     <div class="codex-card-header">
                       <strong>${it.icon || '❖'} ${i18n.resolve(it.name)} (<code>${it.id}</code>)</strong>
                       <span class="source-tag ${it._source === 'local' || isDraft ? 'local' : 'builtin'}">
-                        ${isDraft ? '待保存修改' : i18n.t(`mod_modal.source_${it._source || 'builtin'}`)}
+                        ${isDraft ? i18n.t('editor_ui.badge_draft') : i18n.t(`mod_modal.source_${it._source || 'builtin'}`)}
                       </span>
                     </div>
                     <p class="codex-card-desc">${i18n.resolve(it.description)}</p>
                     <div class="codex-card-meta">
-                      <span>類型: ${g.label}${it.itemType === 'costume' && it.equipSlot ? ` (${it.equipSlot})` : ''}</span>
+                      <span>${i18n.t('editor_ui.item_type_meta', { type: g.label })}${it.itemType === 'costume' && it.equipSlot ? ` (${it.equipSlot})` : ''}</span>
                     </div>
                     ${renderEntryActions(it)}
                   </div>
@@ -606,13 +606,13 @@ export class CodexVisualEditor {
             .join('');
           const groupEmptyHtml = `
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="modal-hint">尚無${g.label}</span>
+              <span class="modal-hint">${i18n.t('editor_ui.group_empty', { label: g.label })}</span>
               <button type="button" class="pixel-btn small secondary btn-insert-entry" data-after="" data-itemtype="${g.id}" style="padding:1px 8px; font-size:0.7rem;">+</button>
             </div>`;
           return `
             <details class="vocab-accordion" data-sec="${secId}" ${isOpen ? 'open' : ''}>
               <summary class="vocab-accordion-summary">
-                <span>${g.label} · ${groupItems.length} 筆</span>
+                <span>${i18n.t('editor_ui.group_count', { label: g.label, count: groupItems.length })}</span>
                 <span>${isOpen ? '▾' : '▸'}</span>
               </summary>
               <div class="vocab-accordion-body">${groupCardsHtml || groupEmptyHtml}</div>
@@ -623,15 +623,15 @@ export class CodexVisualEditor {
 
     const emptyHtml = `
       <div style="display:flex; align-items:center; gap:8px; padding:8px;">
-        <span class="modal-hint">目前無${tabMeta.label}資料</span>
+        <span class="modal-hint">${i18n.t('editor_ui.list_empty', { label: tabMeta.label })}</span>
         <button type="button" class="pixel-btn small secondary btn-insert-entry" data-after="" style="padding:0 14px; min-height:14px; height:15px; font-size:0.68rem;">+</button>
       </div>`;
 
     const actFilterBtnHtml =
       this.activeTab === 'actions'
         ? `<button type="button" id="btn-act-filter-targets" class="pixel-btn small secondary">${this.actionFilterTargets === null
-          ? '目標篩選 (全部)'
-          : `目標篩選 (${this.actionFilterTargets.size}/${this.getAllTargetIds(['garment_styles']).length})`
+          ? i18n.t('editor_ui.filter_targets_all')
+          : i18n.t('editor_ui.filter_targets_count', { cur: this.actionFilterTargets.size, total: this.getAllTargetIds(['garment_styles']).length })
         }</button>`
         : '';
 
@@ -642,10 +642,10 @@ export class CodexVisualEditor {
 
     container.innerHTML = `
       <div class="editor-toolbar-row">
-        <span>${tabMeta.label}列表</span>
+        <span>${i18n.t('editor_ui.list_title', { label: tabMeta.label })}</span>
         <span style="display:inline-flex; gap:6px; flex-wrap:wrap;">
           ${actFilterBtnHtml}
-          <button type="button" class="pixel-btn small danger btn-reset-tab-builtin" data-cat="${tabMeta.dataKey}" data-label="${tabMeta.label}">還原內建預設</button>
+          <button type="button" class="pixel-btn small danger btn-reset-tab-builtin" data-cat="${tabMeta.dataKey}" data-label="${tabMeta.label}">${i18n.t('editor_ui.btn_reset_builtin')}</button>
           ${exportListBtnHtml}
         </span>
       </div>
@@ -659,7 +659,7 @@ export class CodexVisualEditor {
 
     container.querySelector('#btn-act-filter-targets')?.addEventListener('click', () => {
       soundFX.playClick();
-      this.openTargetFilterModal('依目標篩選行動', this.actionFilterTargets, (nextSet) => {
+      this.openTargetFilterModal(i18n.t('editor_ui.modal_filter_actions_title'), this.actionFilterTargets, (nextSet) => {
         this.actionFilterTargets = nextSet;
         this.renderListView(container);
       }, ['garment_styles']);
@@ -716,33 +716,33 @@ export class CodexVisualEditor {
     return [
       {
         catId: 'data',
-        catLabel: '角色與道具數據 ({data:...})',
+        catLabel: i18n.t('editor_modals.cat_data'),
         tokens: [
-          { tag: '{data:charName}', label: '{data:charName}（角色名稱）' },
-          { tag: '{data:otherChar}', label: '{data:otherChar}（依場景存在角色帶入）' },
-          { tag: '{data:age}', label: '{data:age}（年齡）' },
-          { tag: '{adj:skin}', label: '{adj:skin}（肌膚形容詞）' },
-          { tag: '{data:topItem}', label: '{data:topItem}（道具-上衣）' },
-          { tag: '{data:bottomItem}', label: '{data:bottomItem}（道具-下裝）' },
-          { tag: '{data:braItem}', label: '{data:braItem}（道具-內衣）' },
-          { tag: '{data:pantiesItem}', label: '{data:pantiesItem}（道具-內褲）' },
-          { tag: '{data:toyItem}', label: '{data:toyItem}（道具-玩具）' },
-          { tag: '{data:decorItem}', label: '{data:decorItem}（道具-擺設）' },
-          { tag: '{data:hotspotName}', label: '{data:hotspotName}（熱區名稱）' },
-          { tag: '{verb:$item_wear}', label: '{verb:$item_wear}（依服飾樣式穿上）' },
-          { tag: '{verb:$item_strip}', label: '{verb:$item_strip}（依服飾樣式脫下）' },
-          { tag: '{data:useMethod}', label: '{data:useMethod}（道具使用方式）' },
-          { tag: '{noun:hotspot_flat}', label: '{noun:hotspot_flat}（平面熱區）' },
-          { tag: '{noun:hotspot_upright}', label: '{noun:hotspot_upright}（直立熱區）' },
-          { tag: '{noun:hotspot_load}', label: '{noun:hotspot_load}（承重熱區）' }
+          { tag: '{data:charName}', label: i18n.t('editor_modals.tok_char_name') },
+          { tag: '{data:otherChar}', label: i18n.t('editor_modals.tok_other_char') },
+          { tag: '{data:age}', label: i18n.t('editor_modals.tok_age') },
+          { tag: '{adj:skin}', label: i18n.t('editor_modals.tok_skin') },
+          { tag: '{data:topItem}', label: i18n.t('editor_modals.tok_top_item') },
+          { tag: '{data:bottomItem}', label: i18n.t('editor_modals.tok_bottom_item') },
+          { tag: '{data:braItem}', label: i18n.t('editor_modals.tok_bra_item') },
+          { tag: '{data:pantiesItem}', label: i18n.t('editor_modals.tok_panties_item') },
+          { tag: '{data:toyItem}', label: i18n.t('editor_modals.tok_toy_item') },
+          { tag: '{data:decorItem}', label: i18n.t('editor_modals.tok_decor_item') },
+          { tag: '{data:hotspotName}', label: i18n.t('editor_modals.tok_hotspot_name') },
+          { tag: '{verb:$item_wear}', label: i18n.t('editor_modals.tok_item_wear') },
+          { tag: '{verb:$item_strip}', label: i18n.t('editor_modals.tok_item_strip') },
+          { tag: '{data:useMethod}', label: i18n.t('editor_modals.tok_use_method') },
+          { tag: '{noun:hotspot_flat}', label: i18n.t('editor_modals.tok_hs_flat') },
+          { tag: '{noun:hotspot_upright}', label: i18n.t('editor_modals.tok_hs_upright') },
+          { tag: '{noun:hotspot_load}', label: i18n.t('editor_modals.tok_hs_load') }
         ]
       },
       {
         catId: 'noun',
-        catLabel: '名詞標籤 ({noun:id})',
+        catLabel: i18n.t('editor_modals.cat_noun'),
         tokens: [
-          { tag: '{noun:$target}', label: '{noun:$target}（依行為帶入部位）' },
-          { tag: '{noun:$hotspot}', label: '{noun:$hotspot}（依場景帶入熱區）' },
+          { tag: '{noun:$target}', label: i18n.t('editor_modals.tok_noun_target') },
+          { tag: '{noun:$hotspot}', label: i18n.t('editor_modals.tok_noun_hotspot') },
           ...targetItems.map((it) => ({
             tag: `{noun:${it.id}}`,
             label: `{noun:${it.id}}（${i18n.resolve(it.label)}）`
@@ -751,9 +751,9 @@ export class CodexVisualEditor {
       },
       {
         catId: 'adj',
-        catLabel: '形容詞標籤 ({adj:id})',
+        catLabel: i18n.t('editor_modals.cat_adj'),
         tokens: [
-          { tag: '{adj:$target}', label: '{adj:$target}（依行為帶入部位）' },
+          { tag: '{adj:$target}', label: i18n.t('editor_modals.tok_adj_target') },
           ...targetItems.map((it) => ({
             tag: `{adj:${it.id}}`,
             label: `{adj:${it.id}}（${i18n.resolve(it.label)}）`
@@ -762,7 +762,7 @@ export class CodexVisualEditor {
       },
       {
         catId: 'adv',
-        catLabel: '副詞標籤 ({adv:id})',
+        catLabel: i18n.t('editor_modals.cat_adv'),
         tokens: targetItems.map((it) => ({
           tag: `{adv:${it.id}}`,
           label: `{adv:${it.id}}（${i18n.resolve(it.label)}）`
@@ -770,10 +770,10 @@ export class CodexVisualEditor {
       },
       {
         catId: 'verb',
-        catLabel: '動詞標籤 ({verb:id})',
+        catLabel: i18n.t('editor_modals.cat_verb'),
         tokens: [
-          { tag: '{verb:$target}', label: '{verb:$target}（依行為帶入部位）' },
-          { tag: '{verb:$hotspot}', label: '{verb:$hotspot}（依場景帶入熱區）' },
+          { tag: '{verb:$target}', label: i18n.t('editor_modals.tok_verb_target') },
+          { tag: '{verb:$hotspot}', label: i18n.t('editor_modals.tok_verb_hotspot') },
           ...targetItems.map((it) => ({
             tag: `{verb:${it.id}}`,
             label: `{verb:${it.id}}（${i18n.resolve(it.label)}）`
@@ -783,7 +783,7 @@ export class CodexVisualEditor {
     ];
   }
 
-  openConfirmSubModal({ title, message, confirmLabel = '確定', onConfirm }) {
+  openConfirmSubModal({ title, message, confirmLabel = i18n.t('editor_modals.confirm_default'), onConfirm }) {
     modalManager.openConfirm({
       title,
       message,
@@ -794,7 +794,7 @@ export class CodexVisualEditor {
   }
 
   formatConditionSummary(conds) {
-    if (!Array.isArray(conds) || conds.length === 0) return '無條件';
+    if (!Array.isArray(conds) || conds.length === 0) return i18n.t('editor_vocab.cond_none');
     const fieldMetaMap = new Map(gameData.getConditionFieldMeta().map((m) => [m.field, m]));
     return conds
       .map((c) => {
@@ -802,13 +802,13 @@ export class CodexVisualEditor {
         const opt = meta?.options?.find((o) => String(o.value) === String(c.value));
         return `${meta?.label || c.field}${c.op}${opt ? opt.label.split(' ')[0] : c.value}`;
       })
-      .join(' 和 ');
+      .join(i18n.t('editor_vocab.cond_and_join'));
   }
 
   /**
    * 共用條件列表彈窗（AND 判斷，供詞彙與行動共用）
    */
-  openConditionModal({ title, targetObj, emptyHint = '目前無條件。點下方「+ 新增條件」加入。', onUpdated }) {
+  openConditionModal({ title, targetObj, emptyHint = i18n.t('editor_modals.cond_empty_default'), onUpdated }) {
     const fieldMeta = gameData.getConditionFieldMeta();
     const fieldMap = new Map(fieldMeta.map((f) => [f.field, f]));
     const modal = modalManager.open({
@@ -853,7 +853,7 @@ export class CodexVisualEditor {
                 : `<input type="text" inputmode="numeric" class="pixel-input cond-val-input" data-idx="${idx}" value="${c.value ?? meta.defaultValue ?? 0}" style="width:88px;" />`;
               return `
                   <div class="vocab-slot-row" style="align-items:center; gap:6px;">
-                    ${idx > 0 ? '<span class="source-tag local">和</span>' : ''}
+                    ${idx > 0 ? `<span class="source-tag local">${i18n.t('editor_modals.cond_and_badge')}</span>` : ''}
                     <select class="pixel-select cond-field" data-idx="${idx}">${fieldOpts}</select>
                     <select class="pixel-select cond-op" data-idx="${idx}" style="width:68px;">${opOpts}</select>
                     ${valControlHtml}
@@ -865,8 +865,8 @@ export class CodexVisualEditor {
       modal.body.innerHTML = `
         <div class="vocab-slot-list">${rowsHtml}</div>
         <div style="margin-top:8px; display:flex; gap:8px; justify-content:space-between;">
-          <button type="button" id="btn-cond-add" class="pixel-btn small secondary">+ 新增條件</button>
-          <button type="button" id="btn-cond-done" class="pixel-btn small primary">完成</button>
+          <button type="button" id="btn-cond-add" class="pixel-btn small secondary">${i18n.t('editor_modals.cond_btn_add')}</button>
+          <button type="button" id="btn-cond-done" class="pixel-btn small primary">${i18n.t('editor_modals.cond_btn_done')}</button>
         </div>`;
 
       modal.body.querySelector('#btn-cond-done')?.addEventListener('click', () => {
@@ -939,9 +939,9 @@ export class CodexVisualEditor {
    */
   openVocabConditionModal(entry, onUpdated) {
     this.openConditionModal({
-      title: `條件列表（AND）— ${entry.text || '新詞彙'}`,
+      title: i18n.t('editor_modals.vocab_cond_title', { name: entry.text || i18n.t('editor_vocab.new_vocab_fallback') }),
       targetObj: entry,
-      emptyHint: '目前無條件（任何角色狀態皆可使用此詞）。點下方「+ 新增條件」加入。',
+      emptyHint: i18n.t('editor_modals.vocab_cond_empty'),
       onUpdated
     });
   }
@@ -1024,7 +1024,7 @@ export class CodexVisualEditor {
     const html = `
       ${sectionsHtml}
       <div style="margin-top:8px; display:flex; justify-content:flex-end;">
-        <button type="button" id="btn-tpl-tag-filter-done" class="pixel-btn small primary">套用篩選</button>
+        <button type="button" id="btn-tpl-tag-filter-done" class="pixel-btn small primary">${i18n.t('editor_modals.tpl_tag_apply')}</button>
       </div>`;
 
     let applied = false;
@@ -1038,7 +1038,7 @@ export class CodexVisualEditor {
     };
 
     const modal = modalManager.open({
-      title: '依標籤篩選定型文',
+      title: i18n.t('editor_modals.tpl_tag_filter_title'),
       type: 'editor_tpl_tag_filter',
       tags: ['compact', 'stacked', 'bulk-actions', 'top'],
       html,
@@ -1065,9 +1065,9 @@ export class CodexVisualEditor {
   openActionParentModal(card, actionsMap, onConfirm) {
     const selectedSet = new Set(Array.isArray(card.parentActions) ? card.parentActions : ['root']);
     const groups = [
-      { id: 'daily', label: '日常 (Daily)' },
-      { id: 'lewd', label: '色色 (Lewd)' },
-      { id: 'mystic', label: '神秘力量 (Mystic)' }
+      { id: 'daily', label: i18n.t('editor_ui.act_cat_daily') },
+      { id: 'lewd', label: i18n.t('editor_ui.act_cat_lewd') },
+      { id: 'mystic', label: i18n.t('editor_ui.act_cat_mystic') }
     ];
     const allOthers = Array.from(actionsMap.values()).filter((a) => a.id !== card.id);
     const groupHtml = groups
@@ -1100,12 +1100,12 @@ export class CodexVisualEditor {
       <div style="padding:6px 8px; border:1px solid rgba(56,32,16,0.25); background:rgba(255,250,240,0.65); margin-bottom:6px;">
         <label style="display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer;">
           <input type="checkbox" class="act-parent-chk" value="root" ${rootChecked} />
-          <span>根行動 (root) — 階段抽選與玩家干涉時出現</span>
+          <span>${i18n.t('editor_modals.parent_root_label')}</span>
         </label>
       </div>
       <div style="max-height:55vh; overflow-y:auto;">${groupHtml}</div>
       <div style="margin-top:8px; display:flex; justify-content:flex-end;">
-        <button type="button" id="btn-act-parent-done" class="pixel-btn small primary">確認</button>
+        <button type="button" id="btn-act-parent-done" class="pixel-btn small primary">${i18n.t('editor_vocab.btn_confirm')}</button>
       </div>`;
 
     let applied = false;
@@ -1119,7 +1119,7 @@ export class CodexVisualEditor {
     };
 
     const modal = modalManager.open({
-      title: `繼承行動 — ${i18n.resolve(card.name) || card.id}`,
+      title: i18n.t('editor_modals.parent_modal_title', { name: i18n.resolve(card.name) || card.id }),
       type: 'editor_act_parent',
       tags: ['compact', 'stacked', 'top'],
       html,
@@ -1135,9 +1135,9 @@ export class CodexVisualEditor {
 
   openActionChildModal(card, actionsMap, onConfirm) {
     const groups = [
-      { id: 'daily', label: '日常 (Daily)' },
-      { id: 'lewd', label: '色色 (Lewd)' },
-      { id: 'mystic', label: '神秘力量 (Mystic)' }
+      { id: 'daily', label: i18n.t('editor_ui.act_cat_daily') },
+      { id: 'lewd', label: i18n.t('editor_ui.act_cat_lewd') },
+      { id: 'mystic', label: i18n.t('editor_ui.act_cat_mystic') }
     ];
     const allOthers = Array.from(actionsMap.values()).filter((a) => a.id !== card.id);
     const groupHtml = groups
@@ -1169,7 +1169,7 @@ export class CodexVisualEditor {
     const html = `
       <div style="max-height:58vh; overflow-y:auto;">${groupHtml}</div>
       <div style="margin-top:8px; display:flex; justify-content:flex-end;">
-        <button type="button" id="btn-act-child-done" class="pixel-btn small primary">確認</button>
+        <button type="button" id="btn-act-child-done" class="pixel-btn small primary">${i18n.t('editor_vocab.btn_confirm')}</button>
       </div>`;
 
     let applied = false;
@@ -1201,7 +1201,7 @@ export class CodexVisualEditor {
     };
 
     const modal = modalManager.open({
-      title: `後續行動（將繼承此行動）— ${i18n.resolve(card.name) || card.id}`,
+      title: i18n.t('editor_modals.child_modal_title', { name: i18n.resolve(card.name) || card.id }),
       type: 'editor_act_child',
       tags: ['compact', 'stacked', 'top'],
       html,
@@ -1218,9 +1218,9 @@ export class CodexVisualEditor {
   openActionItemWhitelistModal(card, itemsMap, onConfirm) {
     const selectedSet = new Set(Array.isArray(card.itemWhitelist) ? card.itemWhitelist : []);
     const groups = [
-      { id: 'toy', label: '玩具 (Toy)', open: true },
-      { id: 'decor', label: '擺設 (Decor)', open: false },
-      { id: 'costume', label: '服飾 (Costume)', open: false }
+      { id: 'toy', label: i18n.t('editor_ui.item_type_toy'), open: true },
+      { id: 'decor', label: i18n.t('editor_ui.item_type_decor'), open: false },
+      { id: 'costume', label: i18n.t('editor_ui.item_type_costume'), open: false }
     ];
     const allItems = Array.from(itemsMap.values());
     const groupHtml = groups
@@ -1232,7 +1232,7 @@ export class CodexVisualEditor {
             const checked = selectedSet.has(item.id) ? 'checked' : '';
             const extra =
               item.itemType === 'toy'
-                ? ` <span style="opacity:0.7; font-size:0.78rem;">[尺寸:${Number(item.rodSize ?? 1)} / 刺激:${Number(item.stimulationWeight ?? 0)}]</span>`
+                ? ` <span style="opacity:0.7; font-size:0.78rem;">${i18n.t('editor_modals.wl_toy_meta', { rod: Number(item.rodSize ?? 1), stim: Number(item.stimulationWeight ?? 0) })}</span>`
                 : '';
             return `
               <label style="display:inline-flex; align-items:center; gap:4px; min-width:170px; margin:3px 6px;">
@@ -1254,12 +1254,12 @@ export class CodexVisualEditor {
 
     const html = `
       <div style="font-size:0.82rem; opacity:0.82; margin-bottom:6px;">
-        未勾選任何道具（白名單為空）時，代表所有角色擁有的玩具皆可使用；若勾選特定道具，則僅限從中抽選。
+        ${i18n.t('editor_modals.wl_hint')}
       </div>
-      <div style="max-height:55vh; overflow-y:auto;">${groupHtml || '<div style="padding:8px; opacity:0.7;">目前無可用道具</div>'}</div>
+      <div style="max-height:55vh; overflow-y:auto;">${groupHtml || `<div style="padding:8px; opacity:0.7;">${i18n.t('editor_modals.wl_no_items')}</div>`}</div>
       <div style="margin-top:8px; display:flex; justify-content:space-between; gap:8px;">
-        <button type="button" id="btn-act-item-wl-clear" class="pixel-btn small secondary">清空（全部可用）</button>
-        <button type="button" id="btn-act-item-wl-done" class="pixel-btn small primary">確認</button>
+        <button type="button" id="btn-act-item-wl-clear" class="pixel-btn small secondary">${i18n.t('editor_modals.wl_btn_clear')}</button>
+        <button type="button" id="btn-act-item-wl-done" class="pixel-btn small primary">${i18n.t('editor_vocab.btn_confirm')}</button>
       </div>`;
 
     let applied = false;
@@ -1275,7 +1275,7 @@ export class CodexVisualEditor {
     };
 
     const modal = modalManager.open({
-      title: `道具白名單 — ${i18n.resolve(card.name) || card.id}`,
+      title: i18n.t('editor_modals.wl_modal_title', { name: i18n.resolve(card.name) || card.id }),
       type: 'editor_act_item_whitelist',
       tags: ['compact', 'stacked', 'top'],
       html,
@@ -1315,7 +1315,7 @@ export class CodexVisualEditor {
     const html = `
       <details class="vocab-accordion" open>
         <summary class="vocab-accordion-summary">
-          <span>權重 (${ALL_BODYPARTS.length})</span>
+          <span>${i18n.t('editor_modals.bp_group_weight', { count: ALL_BODYPARTS.length })}</span>
           <span>▾</span>
         </summary>
         <div class="vocab-accordion-body" style="display:flex; flex-direction:column; gap:2px;">
@@ -1324,7 +1324,7 @@ export class CodexVisualEditor {
       </details>
       <details class="vocab-accordion" open>
         <summary class="vocab-accordion-summary">
-          <span>敏感度 (${ALL_BODYPARTS.length})</span>
+          <span>${i18n.t('editor_modals.bp_group_sens', { count: ALL_BODYPARTS.length })}</span>
           <span>▾</span>
         </summary>
         <div class="vocab-accordion-body" style="display:flex; flex-direction:column; gap:2px;">
@@ -1332,7 +1332,7 @@ export class CodexVisualEditor {
         </div>
       </details>
       <div style="margin-top:8px; display:flex; justify-content:flex-end;">
-        <button type="button" id="btn-act-bp-done" class="pixel-btn small primary">確認</button>
+        <button type="button" id="btn-act-bp-done" class="pixel-btn small primary">${i18n.t('editor_vocab.btn_confirm')}</button>
       </div>`;
 
     let applied = false;
@@ -1356,7 +1356,7 @@ export class CodexVisualEditor {
     };
 
     const modal = modalManager.open({
-      title: `部位等級（Lv0~4）— ${i18n.resolve(card.name) || card.id}`,
+      title: i18n.t('editor_modals.bp_modal_title', { name: i18n.resolve(card.name) || card.id }),
       type: 'editor_act_bp_levels',
       tags: ['compact', 'stacked', 'top'],
       html,
@@ -1464,7 +1464,7 @@ export class CodexVisualEditor {
       ${sectionsHtml}
       ${hideConfirm
         ? ''
-        : '<div style="margin-top:8px; display:flex; justify-content:flex-end;"><button type="button" id="btn-target-done" class="pixel-btn small primary">確認</button></div>'
+        : `<div style="margin-top:8px; display:flex; justify-content:flex-end;"><button type="button" id="btn-target-done" class="pixel-btn small primary">${i18n.t('editor_vocab.btn_confirm')}</button></div>`
       }
     `;
 
@@ -1570,15 +1570,15 @@ export class CodexVisualEditor {
 
     const modal = modalManager.open({
       title: isActionCard
-        ? `行動例句預覽 — ${i18n.resolve(target.name) || target.id}`
-        : '定型文範例預覽',
+        ? i18n.t('editor_vocab.pv_title_action', { name: i18n.resolve(target.name) || target.id })
+        : i18n.t('editor_vocab.pv_title_tpl'),
       type: 'editor_tpl_preview',
       tags: ['compact', 'stacked', 'top'],
       html: ''
     });
 
     const pickRand = (arr) => (arr.length > 0 ? arr[Math.floor(Math.random() * arr.length)] : null);
-    const fallbackChar = { id: 'char_sample', name: { 'zh-TW': '測試角色' }, initialStats: { age: 18 } };
+    const fallbackChar = { id: 'char_sample', name: this.makeLocalized(i18n.t('editor_vocab.pv_sample_char')), initialStats: { age: 18 } };
     const sel = {
       scene: pickRand(scenesList),
       charDef: pickRand(charsList) || fallbackChar,
@@ -1670,7 +1670,7 @@ export class CodexVisualEditor {
               targetBodyPart,
               phase: samplePhase
             })
-            : '（定型文內容為空）';
+            : i18n.t('editor_vocab.pv_empty_tpl');
           if (rawText && rendered && !/[。！？!?]$/.test(rendered)) {
             rendered = `${rendered}。`;
           }
@@ -1691,12 +1691,12 @@ export class CodexVisualEditor {
           const si = segs.length;
           segs.push({ ...t, orig: t.val, key: t.src ? `${t.src.pos}:${t.src.idx}` : '', targetId: t.src?.targetId || '' });
           const ro = t.src ? '' : ' readonly';
-          return `<input type="text" class="pv-seg pv-seg-${t.kind}${t.src ? '' : ' pv-ro'}" data-seg="${si}" value="${escapeAttr(t.val)}"${ro} title="${escapeAttr(`{${t.kind}:${t.key}}${t.src ? '' : '（非詞彙表來源，唯讀）'}`)}" style="width:${Math.max(1, t.val.length) * 1.05 + 0.9}em;" />`;
+          return `<input type="text" class="pv-seg pv-seg-${t.kind}${t.src ? '' : ' pv-ro'}" data-seg="${si}" value="${escapeAttr(t.val)}"${ro} title="${escapeAttr(`{${t.kind}:${t.key}}${t.src ? '' : i18n.t('editor_vocab.pv_readonly_hint')}`)}" style="width:${Math.max(1, t.val.length) * 1.05 + 0.9}em;" />`;
         });
       const sentenceHtml = bodyParts.join('');
-      const emptyMsg = isActionCard ? '（目前定型文清單無可搭配此場景之有效定型文）' : '（定型文內容為空）';
+      const emptyMsg = isActionCard ? i18n.t('editor_vocab.pv_empty_act') : i18n.t('editor_vocab.pv_empty_tpl');
 
-      const sceneLabel = scene ? i18n.resolve(scene.name) || scene.id : '（無可用場景）';
+      const sceneLabel = scene ? i18n.resolve(scene.name) || scene.id : i18n.t('editor_vocab.pv_no_scene');
       const optHtml = (list, curId, labelFn) =>
         list
           .map((o) => `<option value="${escapeAttr(o.id)}" ${o.id === curId ? 'selected' : ''}>${escapeHtml(labelFn(o))}</option>`)
@@ -1707,7 +1707,12 @@ export class CodexVisualEditor {
       const charPool = charsList.length ? charsList : [fallbackChar];
       const charOpts = optHtml(charPool, sel.charDef.id, (o) => {
         const st = o.initialStats || {};
-        return `${i18n.resolve(o.name) || o.id} (${StorageManager.formatDisplayAge(st.age)}歲 / ${gameData.getSkinToneLabel(st.skinTone)} / ${i18n.getBodyShapeZone(st.heightCm, st.weightKg)})`;
+        return i18n.t('editor_vocab.pv_char_opt', {
+          name: i18n.resolve(o.name) || o.id,
+          age: StorageManager.formatDisplayAge(st.age),
+          skin: gameData.getSkinToneLabel(st.skinTone),
+          shape: i18n.getBodyShapeZone(st.heightCm, st.weightKg)
+        });
       });
       const phaseOpts = [1, 2, 3, 4, 5, 6]
         .map((n) => `<option value="${n}" ${n === samplePhase ? 'selected' : ''}>P${n} ${escapeHtml(i18n.t(`phases.${n}`))}</option>`)
@@ -1715,23 +1720,23 @@ export class CodexVisualEditor {
 
       const warnHtml =
         missingHotspots.length > 0
-          ? `<p class="modal-hint" style="color:#b84a39; margin-top:6px;">註：目前場景「${escapeHtml(sceneLabel)}」不含 ${escapeHtml(missingHotspots.join('、'))} 熱區，正式遊戲中會自動遞選其他定型文。</p>`
+          ? `<p class="modal-hint" style="color:#b84a39; margin-top:6px;">${escapeHtml(i18n.t('editor_vocab.pv_missing_hs_warn', { scene: sceneLabel, hotspots: missingHotspots.join('、') }))}</p>`
           : '';
 
       modal.body.innerHTML = `
         <div class="codex-card-meta" style="margin-bottom:8px; display:flex; flex-wrap:wrap; gap:6px;">
-          <label>場景：<select class="pixel-select" id="pv-sel-scene" ${scenesList.length ? '' : 'disabled'}>${sceneOpts}</select></label>
-          <label>時段：<select class="pixel-select" id="pv-sel-phase">${phaseOpts}</select></label>
-          <label>角色：<select class="pixel-select" id="pv-sel-char">${charOpts}</select></label>
+          <label>${i18n.t('editor_vocab.pv_label_scene')}<select class="pixel-select" id="pv-sel-scene" ${scenesList.length ? '' : 'disabled'}>${sceneOpts}</select></label>
+          <label>${i18n.t('editor_vocab.pv_label_phase')}<select class="pixel-select" id="pv-sel-phase">${phaseOpts}</select></label>
+          <label>${i18n.t('editor_vocab.pv_label_char')}<select class="pixel-select" id="pv-sel-char">${charOpts}</select></label>
         </div>
         <div class="pv-sentence" style="padding:10px; padding-top:34px; position:relative; border:1px solid rgba(56,32,16,0.3); background:rgba(255,250,240,0.75); font-size:0.95rem; line-height:2;">
           ${sentenceHtml || escapeHtml(emptyMsg)}
         </div>
         ${warnHtml}
         <div style="margin-top:10px; display:flex; justify-content:flex-end; gap:8px;">
-          <button type="button" id="btn-tpl-preview-correct" class="pixel-btn small secondary" title="將修改的詞彙寫回來源詞彙（本地草稿，尚未儲存）">訂正</button>
+          <button type="button" id="btn-tpl-preview-correct" class="pixel-btn small secondary" title="${escapeAttr(i18n.t('editor_vocab.pv_correct_tip_ok'))}">${i18n.t('editor_vocab.pv_btn_correct')}</button>
           <button type="button" id="btn-tpl-preview-reroll" class="pixel-btn small secondary">💬</button>
-          <button type="button" id="btn-tpl-preview-close" class="pixel-btn small primary">關閉</button>
+          <button type="button" id="btn-tpl-preview-close" class="pixel-btn small primary">${i18n.t('editor_vocab.btn_close')}</button>
         </div>`;
 
       modal.body.querySelector('#pv-sel-scene')?.addEventListener('change', (e) => {
@@ -1785,8 +1790,8 @@ export class CodexVisualEditor {
         });
         if (correctBtn) {
           correctBtn.title = ok
-            ? '將修改的詞彙寫回來源詞彙（本地草稿，尚未儲存）'
-            : '注意：有詞彙的條件／目標不符合目前情境，仍可寫回草稿';
+            ? i18n.t('editor_vocab.pv_correct_tip_ok')
+            : i18n.t('editor_vocab.pv_correct_tip_warn');
         }
       };
 
@@ -1811,7 +1816,7 @@ export class CodexVisualEditor {
         const pos = virt.get(sg.key)?.pos || sg.key.split(':')[0];
         const e = getEntry(sg.key);
         if (removed.has(sg.key)) {
-          host.innerHTML = `<div class="pv-float-bar" style="left:${Math.round(inp.getBoundingClientRect().left)}px; top:${Math.round(inp.getBoundingClientRect().top - 30)}px;"><button type="button" class="pixel-btn small secondary" data-act="undo">↩ 復原移除</button></div>`;
+          host.innerHTML = `<div class="pv-float-bar" style="left:${Math.round(inp.getBoundingClientRect().left)}px; top:${Math.round(inp.getBoundingClientRect().top - 30)}px;"><button type="button" class="pixel-btn small secondary" data-act="undo">${i18n.t('editor_vocab.pv_btn_undo_rm')}</button></div>`;
           host.onmousedown = (ev) => ev.preventDefault();
           host.onclick = () => {
             removed.delete(sg.key);
@@ -1838,15 +1843,15 @@ export class CodexVisualEditor {
         const left = Math.round(r.left);
         host.innerHTML = `
           <div class="pv-float-bar" style="left:${left}px; top:${Math.round(r.top - 30)}px;">
-            <button type="button" class="pixel-btn small secondary" data-act="cond">條件(${(e?.conditions || []).length}):</button>
-            <button type="button" class="pixel-btn small secondary" data-act="tgt">目標(${(e?.targets || []).length}):</button>
-            <button type="button" class="pixel-btn small danger" data-act="rm" title="移除此詞彙（按「訂正」才會從草稿刪除）">-</button>
+            <button type="button" class="pixel-btn small secondary" data-act="cond">${i18n.t('editor_vocab.vocab_conds_btn', { count: (e?.conditions || []).length, val: '' })}</button>
+            <button type="button" class="pixel-btn small secondary" data-act="tgt">${i18n.t('editor_vocab.vocab_targets_btn', { count: (e?.targets || []).length, val: '' })}</button>
+            <button type="button" class="pixel-btn small danger" data-act="rm" title="${escapeAttr(i18n.t('editor_vocab.pv_btn_rm_tip'))}">-</button>
           </div>
           <div class="pv-float-list" style="left:${left}px; top:${Math.round(r.bottom + 2)}px;">
             ${cands
-            .map((c) => `<div class="pv-float-item ${c.k === sg.key ? 'active' : ''} ${c.condOk ? '' : 'pv-cond-mismatch'}" data-k="${escapeAttr(c.k)}" title="${c.condOk ? '' : '條件不符目前情境'}">${escapeHtml(c.text)}</div>`)
+            .map((c) => `<div class="pv-float-item ${c.k === sg.key ? 'active' : ''} ${c.condOk ? '' : 'pv-cond-mismatch'}" data-k="${escapeAttr(c.k)}" title="${c.condOk ? '' : escapeAttr(i18n.t('editor_vocab.pv_cond_mismatch'))}">${escapeHtml(c.text)}</div>`)
             .join('')}
-            <div class="pv-float-item pv-float-add" data-add="1">+ 新增詞彙</div>
+            <div class="pv-float-item pv-float-add" data-add="1">${i18n.t('editor_vocab.pv_btn_add_vocab')}</div>
           </div>`;
         host.onmousedown = (ev) => ev.preventDefault();
         host.onclick = (ev) => {
@@ -2005,7 +2010,7 @@ export class CodexVisualEditor {
   openVocabTargetModal(entry, onUpdated) {
     const targets = Array.isArray(entry.targets) ? entry.targets : (entry.targets = []);
     this.openTargetChecklistModal({
-      title: `目標列表（多選）— ${entry.text || '新詞彙'}`,
+      title: i18n.t('editor_vocab.modal_vocab_target_title', { name: entry.text || i18n.t('editor_vocab.new_vocab_fallback') }),
       selectedIds: targets,
       excludeCategoryIds: ['costume_states'],
       onConfirm: (checkedIds) => {
@@ -2022,19 +2027,19 @@ export class CodexVisualEditor {
     const selectedSet = new Set(selectedIds);
     const costumes = Array.from(itemsMap.values()).filter((it) => it?.itemType === 'costume');
     const slotLabels = {
-      top: '上衣 (top)',
-      bottom: '下裝 (bottom)',
-      bra: '內衣 (bra)',
-      panties: '內褲 (panties)'
+      top: i18n.t('editor_item.slot_fmt', { id: 'top', label: i18n.t('dev_tools.slot_top') }),
+      bottom: i18n.t('editor_item.slot_fmt', { id: 'bottom', label: i18n.t('dev_tools.slot_bottom') }),
+      bra: i18n.t('editor_item.slot_fmt', { id: 'bra', label: i18n.t('dev_tools.slot_bra') }),
+      panties: i18n.t('editor_item.slot_fmt', { id: 'panties', label: i18n.t('dev_tools.slot_panties') })
     };
 
     const rowsHtml =
       costumes.length === 0
-        ? '<p class="modal-hint">目前沒有任何服飾類道具。</p>'
+        ? `<p class="modal-hint">${i18n.t('editor_vocab.outfit_no_costumes')}</p>`
         : costumes
           .map((it) => {
             const checked = selectedSet.has(it.id) ? 'checked' : '';
-            const slotText = slotLabels[it.equipSlot] || it.equipSlot || '無層級';
+            const slotText = slotLabels[it.equipSlot] || it.equipSlot || i18n.t('editor_vocab.outfit_no_slot');
             return `
                 <label class="outfit-opt-label" style="display:flex; align-items:center; gap:8px; padding:4px 6px; border:1px solid rgba(56,32,16,0.2); margin-bottom:4px; background:rgba(255,250,240,0.45);">
                   <input type="checkbox" class="outfit-chk" value="${escapeAttr(it.id)}" data-slot="${escapeAttr(it.equipSlot || '')}" ${checked} />
@@ -2045,10 +2050,10 @@ export class CodexVisualEditor {
           .join('');
 
     const html = `
-      <p class="modal-hint" style="margin-bottom:8px;">勾選某件服裝後，相同穿戴層級（equipSlot）的其他服裝將自動禁用，直到取消勾選。</p>
+      <p class="modal-hint" style="margin-bottom:8px;">${i18n.t('editor_vocab.outfit_slot_hint')}</p>
       <div class="vocab-slot-list">${rowsHtml}</div>
       <div style="margin-top:8px; display:flex; justify-content:flex-end;">
-        <button type="button" id="btn-outfit-done" class="pixel-btn small primary">確認</button>
+        <button type="button" id="btn-outfit-done" class="pixel-btn small primary">${i18n.t('editor_vocab.btn_confirm')}</button>
       </div>`;
 
     let applied = false;
@@ -2148,45 +2153,45 @@ export class CodexVisualEditor {
     }
 
     const formatCondSummary = (conds) => {
-      if (!Array.isArray(conds) || conds.length === 0) return '無條件';
+      if (!Array.isArray(conds) || conds.length === 0) return i18n.t('editor_vocab.cond_none');
       return conds
         .map((c) => {
           const meta = fieldMetaMap.get(c.field);
           const opt = meta?.options?.find((o) => String(o.value) === String(c.value));
           return `${meta?.label || c.field}${c.op}${opt ? opt.label.split(' ')[0] : c.value}`;
         })
-        .join(' 和 ');
+        .join(i18n.t('editor_vocab.cond_and_join'));
     };
 
     const formatTargetSummary = (tIds) => {
-      if (!Array.isArray(tIds) || tIds.length === 0) return '選擇目標...';
+      if (!Array.isArray(tIds) || tIds.length === 0) return i18n.t('editor_vocab.target_select_hint');
       return tIds.map((id) => targetLabelMap.get(id) || id).join('、');
     };
 
     const posDefs = [
-      { id: 'noun', label: '名詞 (Noun)' },
-      { id: 'adjective', label: '形容詞 (Adjective)' },
-      { id: 'verb', label: '動詞 (Verb)' },
-      { id: 'adverb', label: '副詞 (Adverb)' }
+      { id: 'noun', label: i18n.t('editor_vocab.pos_noun') },
+      { id: 'adjective', label: i18n.t('editor_vocab.pos_adj') },
+      { id: 'verb', label: i18n.t('editor_vocab.pos_verb') },
+      { id: 'adverb', label: i18n.t('editor_vocab.pos_adv') }
     ];
 
     const allTargetCount = this.getAllTargetIds(['costume_states']).length;
     const vocabFilterLabel =
       this.vocabFilterTargets === null
-        ? '目標篩選 (全部)'
-        : `目標篩選 (${this.vocabFilterTargets.size}/${allTargetCount})`;
+        ? i18n.t('editor_ui.filter_targets_all')
+        : i18n.t('editor_ui.filter_targets_count', { cur: this.vocabFilterTargets.size, total: allTargetCount });
 
     container.innerHTML = `
       <div class="editor-toolbar-row">
-        <span>詞彙檔 (<code>default_vocab_zh-TW.json</code>) · 條件式四詞性詞庫</span>
+        <span>${i18n.t('editor_vocab.vocab_header')}</span>
         <span style="display:inline-flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="pixel-btn small danger btn-reset-tab-builtin" data-cat="vocab" data-label="詞彙">還原內建預設</button>
+          <button type="button" class="pixel-btn small danger btn-reset-tab-builtin" data-cat="vocab" data-label="${escapeAttr(i18n.t('editor_ui.tab_vocab'))}">${i18n.t('editor_ui.btn_reset_builtin')}</button>
           ${this.isDevMode() ? `<button id="btn-export-vocab" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>` : ''}
           <button type="button" id="btn-vocab-filter-targets" class="pixel-btn small secondary">${vocabFilterLabel}</button>
         </span>
       </div>
       <div style="margin-bottom:8px;">
-        <input type="search" id="ed-vocab-search" class="pixel-input" value="${escapeAttr(this.vocabSearchQuery)}" placeholder="搜尋詞彙文本關鍵字..." style="width:100%;" />
+        <input type="search" id="ed-vocab-search" class="pixel-input" value="${escapeAttr(this.vocabSearchQuery)}" placeholder="${escapeAttr(i18n.t('editor_vocab.vocab_search_ph'))}" style="width:100%;" />
       </div>
       <div id="vocab-list-host" class="vocab-editor-wrap"></div>
     `;
@@ -2224,12 +2229,12 @@ export class CodexVisualEditor {
               ({ entry, idx }) => `
               <div class="vocab-item-block" style="margin-bottom:2px;">
                 <div class="vocab-slot-row" style="flex-wrap:wrap; gap:5px; padding:5px 6px; background:rgba(255,250,240,0.45); border:1px solid rgba(56,32,16,0.2);">
-                  <input type="text" class="pixel-input vocab-entry-text" data-pos="${pos.id}" data-idx="${idx}" value="${escapeAttr(entry.text || '')}" placeholder="輸入詞彙文本" style="flex:1; min-width:120px;" />
+                  <input type="text" class="pixel-input vocab-entry-text" data-pos="${pos.id}" data-idx="${idx}" value="${escapeAttr(entry.text || '')}" placeholder="${escapeAttr(i18n.t('editor_vocab.vocab_text_ph'))}" style="flex:1; min-width:120px;" />
                   <button type="button" class="pixel-btn small secondary btn-vocab-conds" data-pos="${pos.id}" data-idx="${idx}">
-                    條件(${(entry.conditions || []).length})：${escapeHtml(formatCondSummary(entry.conditions))}
+                    ${i18n.t('editor_vocab.vocab_conds_btn', { count: (entry.conditions || []).length, val: escapeHtml(formatCondSummary(entry.conditions)) })}
                   </button>
                   <button type="button" class="pixel-btn small secondary btn-vocab-targets" data-pos="${pos.id}" data-idx="${idx}">
-                    目標(${(entry.targets || []).length})：${escapeHtml(formatTargetSummary(entry.targets))}
+                    ${i18n.t('editor_vocab.vocab_targets_btn', { count: (entry.targets || []).length, val: escapeHtml(formatTargetSummary(entry.targets)) })}
                   </button>
                   <button type="button" class="pixel-btn small danger btn-del-row btn-vocab-entry-del" data-pos="${pos.id}" data-idx="${idx}">-</button>
                 </div>
@@ -2241,13 +2246,13 @@ export class CodexVisualEditor {
             .join('');
           const emptyHtml = `
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="modal-hint">${rawList.length === 0 ? '尚無詞彙' : '無符合篩選條件的詞彙'}</span>
+              <span class="modal-hint">${rawList.length === 0 ? i18n.t('editor_vocab.vocab_empty') : i18n.t('editor_vocab.vocab_no_match')}</span>
               <button type="button" class="pixel-btn small secondary btn-vocab-entry-add" data-pos="${pos.id}" data-after="-1" style="padding:1px 8px; font-size:0.7rem;">+</button>
             </div>`;
           const countLabel =
             filteredList.length === rawList.length
-              ? `${rawList.length} 筆`
-              : `${filteredList.length} / ${rawList.length} 筆`;
+              ? i18n.t('editor_vocab.count_entries', { count: rawList.length })
+              : i18n.t('editor_vocab.count_filtered', { cur: filteredList.length, total: rawList.length });
           return `
             <details class="vocab-accordion" data-sec="${secId}" ${isOpen ? 'open' : ''}>
               <summary class="vocab-accordion-summary">
@@ -2351,7 +2356,7 @@ export class CodexVisualEditor {
 
     container.querySelector('#btn-vocab-filter-targets')?.addEventListener('click', () => {
       soundFX.playClick();
-      this.openTargetFilterModal('依目標篩選詞彙', this.vocabFilterTargets, (nextSet) => {
+      this.openTargetFilterModal(i18n.t('editor_vocab.modal_filter_vocab_title'), this.vocabFilterTargets, (nextSet) => {
         this.vocabFilterTargets = nextSet;
         this.renderVocabTab(container);
       }, ['costume_states']);
@@ -2397,7 +2402,7 @@ export class CodexVisualEditor {
     idx,
     headerHtml = '',
     disabled = false,
-    placeholder = '輸入定型文（結尾無須加句號，系統於組合末端自動加上；點擊下方標籤選擇器插入 {noun:id} / {adj:id} / {data:...}）'
+    placeholder = i18n.t('editor_action.placeholder_tpl')
   }) {
     return `
       <div class="vocab-template-slot" data-tplidx="${idx}" style="padding:7px; border:1px solid rgba(56,32,16,0.25); background:rgba(255,250,240,0.45);">
@@ -2426,11 +2431,11 @@ export class CodexVisualEditor {
       };
       host.innerHTML = `
         <div class="vocab-picker-bar">
-          <div class="vocab-picker-title">插入標籤：</div>
+          <div class="vocab-picker-title">${i18n.t('editor_vocab.picker_insert_label')}</div>
           <div class="vocab-picker-controls">
             <select class="pixel-select picker-cat-select">${catOptions}</select>
             <select class="pixel-select picker-token-select">${buildTokenOptions(this.pickerCategory)}</select>
-            <button type="button" class="pixel-btn small primary btn-insert-vocab-tag">＋ 插入</button>
+            <button type="button" class="pixel-btn small primary btn-insert-vocab-tag">${i18n.t('editor_vocab.picker_insert_btn')}</button>
           </div>
         </div>`;
       const catSel = host.querySelector('.picker-cat-select');
@@ -2476,20 +2481,20 @@ export class CodexVisualEditor {
     const allCatalogTags = pickerCatalog.flatMap((c) => c.tokens.map((t) => t.tag));
     const tplFilterLabel =
       this.templateFilterTags === null
-        ? '標籤篩選 (全部)'
-        : `標籤篩選 (${this.templateFilterTags.size}/${allCatalogTags.length})`;
+        ? i18n.t('editor_vocab.tpl_filter_all')
+        : i18n.t('editor_vocab.tpl_filter_count', { cur: this.templateFilterTags.size, total: allCatalogTags.length });
 
     container.innerHTML = `
       <div class="editor-toolbar-row">
-        <span>定型文檔 (<code>default_templates_zh-TW.json</code>)</span>
+        <span>${i18n.t('editor_vocab.tpl_header')}</span>
         <span style="display:inline-flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="pixel-btn small danger btn-reset-tab-builtin" data-cat="templates" data-label="定型文">還原內建預設</button>
+          <button type="button" class="pixel-btn small danger btn-reset-tab-builtin" data-cat="templates" data-label="${escapeAttr(i18n.t('editor_ui.tab_templates'))}">${i18n.t('editor_ui.btn_reset_builtin')}</button>
           ${this.isDevMode() ? `<button id="btn-export-templates" class="pixel-btn small primary">${i18n.t('collection_modal.btn_export_single')}</button>` : ''}
           <button type="button" id="btn-tpl-filter-tags" class="pixel-btn small secondary">${tplFilterLabel}</button>
         </span>
       </div>
       <div style="margin-bottom:8px;">
-        <input type="search" id="ed-tpl-search" class="pixel-input" value="${escapeAttr(this.templateSearchQuery)}" placeholder="搜尋定型文文本關鍵字..." style="width:100%;" />
+        <input type="search" id="ed-tpl-search" class="pixel-input" value="${escapeAttr(this.templateSearchQuery)}" placeholder="${escapeAttr(i18n.t('editor_vocab.tpl_search_ph'))}" style="width:100%;" />
       </div>
       <div id="tpl-list-host" class="vocab-editor-wrap"></div>
     `;
@@ -2549,7 +2554,7 @@ export class CodexVisualEditor {
 
         const emptyTplHtml = `
           <div style="display:flex; align-items:center; gap:8px;">
-            <span class="modal-hint">${groupAll.length === 0 ? '尚無定型文' : '無符合篩選條件的定型文'}</span>
+            <span class="modal-hint">${groupAll.length === 0 ? i18n.t('editor_vocab.tpl_empty') : i18n.t('editor_vocab.tpl_no_match')}</span>
             <button type="button" class="pixel-btn small secondary btn-tpl-add-group" data-group="${defaultType}" data-sec="${secId}" data-after="-1" style="padding:1px 8px; font-size:0.7rem;">+</button>
           </div>`;
 
@@ -2568,8 +2573,8 @@ export class CodexVisualEditor {
           </details>`;
       };
 
-      const obsSecHtml = buildGroupSection('observe', 'sec_tpl_observe_group', '觀察 (observe)', 'observe');
-      const actSecHtml = buildGroupSection('behavior', 'sec_tpl_behavior_group', '行為 (behavior)', 'behavior');
+      const obsSecHtml = buildGroupSection('observe', 'sec_tpl_observe_group', i18n.t('editor_vocab.tpl_group_observe'), 'observe');
+      const actSecHtml = buildGroupSection('behavior', 'sec_tpl_behavior_group', i18n.t('editor_vocab.tpl_group_behavior'), 'behavior');
       listHost.innerHTML = `${obsSecHtml}${actSecHtml}`;
 
       listHost.querySelectorAll('.vocab-accordion').forEach((det) => {
@@ -2677,9 +2682,9 @@ export class CodexVisualEditor {
       const id = `char_custom_${suffix}`;
       const newChar = {
         id,
-        name: { 'zh-TW': '新角色', 'ja-JP': '', 'en-US': '' },
-        title: { 'zh-TW': '箱庭訪客', 'ja-JP': '', 'en-US': '' },
-        bio: { 'zh-TW': '由可視化編輯器建立的角色。', 'ja-JP': '', 'en-US': '' },
+        name: this.makeLocalized(i18n.t('editor_vocab.new_char_name')),
+        title: this.makeLocalized(i18n.t('editor_vocab.new_char_title')),
+        bio: this.makeLocalized(i18n.t('editor_vocab.new_char_bio')),
         initialStats: {
           age: 18,
           heightCm: 160,
@@ -2729,8 +2734,8 @@ export class CodexVisualEditor {
       const id = `scene_custom_${suffix}`;
       const newScene = {
         id,
-        name: { 'zh-TW': '新箱庭場景', 'ja-JP': '', 'en-US': '' },
-        description: { 'zh-TW': '靜謐的箱庭空間。', 'ja-JP': '', 'en-US': '' },
+        name: this.makeLocalized(i18n.t('editor_vocab.new_scene_name')),
+        description: this.makeLocalized(i18n.t('editor_vocab.new_scene_desc')),
         ambientColor: '#d9b98b',
         maxCharacters: 3,
         connectedScenes: ['scene_hall'],
@@ -2746,8 +2751,8 @@ export class CodexVisualEditor {
       const actType = normalizeActionCategory(presetActionCat);
       const newAct = {
         id,
-        name: { 'zh-TW': '新行動', 'ja-JP': '', 'en-US': '' },
-        description: { 'zh-TW': '自訂行動。', 'ja-JP': '', 'en-US': '' },
+        name: this.makeLocalized(i18n.t('editor_vocab.new_act_name')),
+        description: this.makeLocalized(i18n.t('editor_vocab.new_act_desc')),
         actionType: actType,
         level: 1,
         bodyParts: { vagina: [2, 1] },
@@ -2765,8 +2770,8 @@ export class CodexVisualEditor {
       const newItem = isCostume
         ? {
           id,
-          name: { 'zh-TW': '新道具', 'ja-JP': '', 'en-US': '' },
-          description: { 'zh-TW': '自訂服飾道具。', 'ja-JP': '', 'en-US': '' },
+          name: this.makeLocalized(i18n.t('editor_vocab.new_item_name')),
+          description: this.makeLocalized(i18n.t('editor_vocab.new_costume_desc')),
           itemType: 'costume',
           equipSlot: 'top',
           garmentStyle: 'button_front',
@@ -2775,8 +2780,8 @@ export class CodexVisualEditor {
         }
         : {
           id,
-          name: { 'zh-TW': '新道具', 'ja-JP': '', 'en-US': '' },
-          description: { 'zh-TW': '自訂道具。', 'ja-JP': '', 'en-US': '' },
+          name: this.makeLocalized(i18n.t('editor_vocab.new_item_name')),
+          description: this.makeLocalized(i18n.t('editor_vocab.new_item_desc')),
           itemType: presetItemType === 'toy' ? 'toy' : 'decor',
           unlockCondition: { type: 'default' },
           _source: 'local'
@@ -2824,11 +2829,12 @@ export class CodexVisualEditor {
     StorageManager.downloadJson(isActions ? 'actions.json' : 'items.json', arr);
   }
 
-  makeLocalized(zhText, existing) {
+  makeLocalized(text, existing) {
+    const lang = i18n.currentLang || 'zh-TW';
     if (existing && typeof existing === 'object') {
-      return { ...existing, 'zh-TW': zhText };
+      return { ...existing, [lang]: text };
     }
-    return { 'zh-TW': zhText, 'ja-JP': '', 'en-US': '' };
+    return { 'zh-TW': '', 'ja-JP': '', 'en-US': '', [lang]: text };
   }
 
   getEditableClone(id, baseMap, draftMap) {
@@ -2895,7 +2901,7 @@ export class CodexVisualEditor {
       const hasCurrent = Boolean(currentId) && actionsMap.has(currentId);
       const fallbackOpt =
         currentId && !hasCurrent
-          ? `<option value="${escapeAttr(currentId)}" selected>${escapeHtml(currentId)} (未定義)</option>`
+          ? `<option value="${escapeAttr(currentId)}" selected>${i18n.t('editor_char.opt_undefined_action', { id: escapeHtml(currentId) })}</option>`
           : '';
       const opts = Array.from(actionsMap.values())
         .map(
@@ -2903,14 +2909,14 @@ export class CodexVisualEditor {
             `<option value="${a.id}" ${a.id === currentId ? 'selected' : ''}>${i18n.resolve(a.name)} (${a.id})</option>`
         )
         .join('');
-      return `<option value="">── 從已有行動選擇 ──</option>${fallbackOpt}${opts}`;
+      return `<option value="">${i18n.t('editor_char.opt_select_action')}</option>${fallbackOpt}${opts}`;
     };
 
     const buildItemDropdownOptions = (currentId) => {
       const hasCurrent = Boolean(currentId) && itemsMap.has(currentId) && itemsMap.get(currentId)?.itemType !== 'decor';
       const fallbackOpt =
         currentId && !hasCurrent
-          ? `<option value="${escapeAttr(currentId)}" selected>${escapeHtml(currentId)} (未定義/已移除)</option>`
+          ? `<option value="${escapeAttr(currentId)}" selected>${i18n.t('editor_char.opt_undefined_item', { id: escapeHtml(currentId) })}</option>`
           : '';
       const opts = Array.from(itemsMap.values())
         .filter((it) => it.itemType !== 'decor')
@@ -2919,7 +2925,7 @@ export class CodexVisualEditor {
             `<option value="${it.id}" ${it.id === currentId ? 'selected' : ''}>${i18n.resolve(it.name)} (${it.id})</option>`
         )
         .join('');
-      return `<option value="">── 從已有道具選擇 ──</option>${fallbackOpt}${opts}`;
+      return `<option value="">${i18n.t('editor_char.opt_select_item')}</option>${fallbackOpt}${opts}`;
     };
 
     const resolveEditorSlotDefault = (slot) => {
@@ -2958,15 +2964,16 @@ export class CodexVisualEditor {
 
     const curEdEquipped = getEditorEquipped();
     const costumeSlotsMeta = [
-      { slot: 'top', label: '上衣' },
-      { slot: 'bra', label: '內衣' },
-      { slot: 'bottom', label: '下裝' },
-      { slot: 'panties', label: '內褲' }
+      { slot: 'top', label: i18n.t('dev_tools.slot_top') },
+      { slot: 'bra', label: i18n.t('dev_tools.slot_bra') },
+      { slot: 'bottom', label: i18n.t('dev_tools.slot_bottom') },
+      { slot: 'panties', label: i18n.t('dev_tools.slot_panties') }
     ];
     const editorCostumeBtnsHtml = costumeSlotsMeta
       .map(({ slot, label }) => {
         const worn = Boolean(curEdEquipped[slot]);
-        return `<button type="button" class="pixel-btn small ${worn ? 'primary' : 'secondary'} btn-ed-char-costume" data-slot="${slot}">${label}：${worn ? '穿著' : '未穿著'}</button>`;
+        const stateStr = worn ? i18n.t('dev_tools.costume_worn') : i18n.t('dev_tools.costume_unworn');
+        return `<button type="button" class="pixel-btn small ${worn ? 'primary' : 'secondary'} btn-ed-char-costume" data-slot="${slot}">${i18n.t('dev_tools.costume_status', { slot: label, state: stateStr })}</button>`;
       })
       .join('');
 
@@ -3011,13 +3018,13 @@ export class CodexVisualEditor {
         const secondRowHtml = showOrgasm
           ? `
         <div class="tuple-row" style="margin-top:4px; gap:6px; flex-wrap:wrap;">
-          <span style="font-size:0.78rem; font-weight:700;">高潮</span>
+          <span style="font-size:0.78rem; font-weight:700;">${i18n.t('editor_char.lbl_orgasm')}</span>
           <input type="number" step="1" min="0" class="pixel-input used-o" data-idx="${idx}" value="${orgasmCount}" style="width:68px;" />
-          <span style="font-size:0.78rem; font-weight:700;">次</span>
+          <span style="font-size:0.78rem; font-weight:700;">${i18n.t('editor_char.lbl_times')}</span>
           ${showCum
-            ? `<span style="font-size:0.78rem; font-weight:700; margin-left:6px;">中出</span>
+            ? `<span style="font-size:0.78rem; font-weight:700; margin-left:6px;">${i18n.t('editor_char.lbl_creampie')}</span>
                  <input type="number" step="1" min="0" class="pixel-input used-cum" data-idx="${idx}" value="${cumCount}" style="width:68px;" />
-                 <span style="font-size:0.78rem; font-weight:700;">次</span>`
+                 <span style="font-size:0.78rem; font-weight:700;">${i18n.t('editor_char.lbl_times')}</span>`
             : ''
           }
         </div>`
@@ -3028,12 +3035,12 @@ export class CodexVisualEditor {
           <select class="pixel-select used-select" data-idx="${idx}" style="flex:1; min-width:140px;">
             ${buildActionDropdownOptions(actId)}
           </select>
-          <span style="font-size:0.78rem; font-weight:700;">使用</span>
+          <span style="font-size:0.78rem; font-weight:700;">${i18n.t('editor_char.lbl_use')}</span>
           <input type="number" step="1" min="0" class="pixel-input used-c" data-idx="${idx}" value="${useCount}" style="width:64px;" />
-          <span style="font-size:0.78rem; font-weight:700;">次</span>
-          <span style="font-size:0.78rem; font-weight:700;">干涉</span>
+          <span style="font-size:0.78rem; font-weight:700;">${i18n.t('editor_char.lbl_times')}</span>
+          <span style="font-size:0.78rem; font-weight:700;">${i18n.t('editor_char.lbl_intervene')}</span>
           <input type="number" step="1" min="0" class="pixel-input used-i" data-idx="${idx}" value="${interveneCount}" style="width:64px;" />
-          <span style="font-size:0.78rem; font-weight:700;">次</span>
+          <span style="font-size:0.78rem; font-weight:700;">${i18n.t('editor_char.lbl_times')}</span>
           <button type="button" class="pixel-btn small danger btn-del-row btn-del-used" data-idx="${idx}">×</button>
         </div>
         ${secondRowHtml}
@@ -3048,9 +3055,9 @@ export class CodexVisualEditor {
         const itemDef = itemsMap.get(itemId);
         const isCostume = itemDef?.itemType === 'costume';
         const weightCtrlHtml = isCostume
-          ? `<div class="modal-hint" style="margin-top:4px; font-size:0.75rem;">權重：依套裝權重</div>`
+          ? `<div class="modal-hint" style="margin-top:4px; font-size:0.75rem;">${i18n.t('editor_char.outfit_weight_hint')}</div>`
           : `<div class="editor-field" style="margin-top:4px;">
-              <label>權重 - <span class="owned-w-val" data-idx="${idx}">${Number(weight ?? 1).toFixed(1)}</span></label>
+              <label>${i18n.t('editor_char.label_weight_val', { val: `<span class="owned-w-val" data-idx="${idx}">${Number(weight ?? 1).toFixed(1)}</span>` })}</label>
               <input type="range" step="0.1" min="0" max="10" class="pixel-range owned-w" data-idx="${idx}" value="${weight ?? 1.0}" />
             </div>`;
         return `
@@ -3101,13 +3108,13 @@ export class CodexVisualEditor {
       <div class="tuple-card-row">
         <div class="tuple-row" style="align-items:center;">
           <button type="button" class="pixel-btn small secondary btn-edit-outfit" data-idx="${idx}" style="flex:1; display:inline-flex; justify-content:space-between; align-items:center;">
-            <span>編輯組合 ${idx + 1} (${(outfit.items || []).length}件)</span>
+            <span>${i18n.t('editor_char.btn_edit_outfit', { num: idx + 1, count: (outfit.items || []).length })}</span>
             ${removeSpan}
           </button>
         </div>
         ${outfitItemNames
             ? `<div class="modal-hint" style="margin-top:3px; font-size:0.75rem;">${escapeHtml(outfitItemNames)}</div>`
-            : '<div class="modal-hint" style="margin-top:3px; font-size:0.75rem;">尚未選擇服裝</div>'
+            : `<div class="modal-hint" style="margin-top:3px; font-size:0.75rem;">${i18n.t('editor_char.outfit_empty_hint')}</div>`
           }
         <div class="phase-weight-grid cols-2" style="margin-top:6px;">${outfitPwInputs}</div>
       </div>`;
@@ -3130,122 +3137,122 @@ export class CodexVisualEditor {
 
       <div class="editor-form">
         <div class="editor-section">
-          <div class="editor-section-title">角色檔案</div>
+          <div class="editor-section-title">${i18n.t('editor_char.sec_profile')}</div>
           <div class="editor-field">
-            <label>角色 ID (id)</label>
+            <label>${i18n.t('editor_char.label_char_id')}</label>
             <input type="text" id="ed-char-id" class="pixel-input" value="${char.id}" />
           </div>
           <div class="editor-grid-2">
             <div class="editor-field">
-              <label>姓名 (zh-TW)</label>
+              <label>${i18n.t('editor_char.label_char_name')}</label>
               <input type="text" id="ed-char-name" class="pixel-input" value="${i18n.resolve(char.name)}" />
             </div>
             <div class="editor-field">
-              <label>年齡 - <span id="lbl-ed-char-age-preview">${StorageManager.formatDisplayAge(st.age ?? 16)} 歲</span></label>
+              <label>${i18n.t('editor_char.label_char_age', { age: `<span id="lbl-ed-char-age-preview">${StorageManager.formatDisplayAge(st.age ?? 16)}</span>` })}</label>
               <input type="range" min="8" max="28" step="1" id="ed-char-age" class="pixel-range" value="${st.age ?? 16}" />
             </div>
           </div>
           <div class="editor-field">
-            <label>頭銜 (title)</label>
+            <label>${i18n.t('editor_char.label_char_title')}</label>
             <input type="text" id="ed-char-title" class="pixel-input" value="${i18n.resolve(char.title)}" />
           </div>
           <div class="editor-field">
-            <label>背景介紹 (bio)</label>
+            <label>${i18n.t('editor_char.label_char_bio')}</label>
             <textarea id="ed-char-bio" class="pixel-textarea">${i18n.resolve(char.bio)}</textarea>
           </div>
         </div>
 
         <div class="editor-section">
           <div class="editor-section-title">
-            <span>特質象限</span>
-            <button type="button" id="btn-reroll-traits" class="pixel-btn small secondary">隨機</button>
+            <span>${i18n.t('editor_char.sec_traits')}</span>
+            <button type="button" id="btn-reroll-traits" class="pixel-btn small secondary">${i18n.t('editor_char.btn_random')}</button>
           </div>
           <div class="quadrant-trio-grid">
             <div class="quadrant-card">
               <div class="quadrant-pad-stage">
-                <span class="quadrant-axis-ext top">坦率</span>
-                <span class="quadrant-axis-ext left">弱氣</span>
+                <span class="quadrant-axis-ext top">${i18n.t('dev_tools.trait_personality_top')}</span>
+                <span class="quadrant-axis-ext left">${i18n.t('dev_tools.trait_personality_left')}</span>
                 <div id="char-personality-pad" class="xy-pad-box compact-pad">
                   <div class="xy-axis-h"></div>
                   <div class="xy-axis-v"></div>
                   <div id="char-personality-reticle" class="xy-reticle" style="left:${pPos.left}%; top:${pPos.top}%;"></div>
                 </div>
-                <span class="quadrant-axis-ext right">強勢</span>
-                <span class="quadrant-axis-ext bottom">掩飾</span>
+                <span class="quadrant-axis-ext right">${i18n.t('dev_tools.trait_personality_right')}</span>
+                <span class="quadrant-axis-ext bottom">${i18n.t('dev_tools.trait_personality_bottom')}</span>
               </div>
               <div id="char-personality-readout" class="quadrant-sub-readout">
-                情緒表現：${i18n.getPersonalityEmotionAdverb([px, py])}
+                ${i18n.t('dev_tools.trait_personality_readout', { val: i18n.getPersonalityEmotionAdverb([px, py]) })}
               </div>
             </div>
 
             <div class="quadrant-card">
               <div class="quadrant-pad-stage">
-                <span class="quadrant-axis-ext top">外向</span>
-                <span class="quadrant-axis-ext left">嗜睡</span>
+                <span class="quadrant-axis-ext top">${i18n.t('dev_tools.trait_lifestyle_top')}</span>
+                <span class="quadrant-axis-ext left">${i18n.t('dev_tools.trait_lifestyle_left')}</span>
                 <div id="char-lifestyle-pad" class="xy-pad-box compact-pad">
                   <div class="xy-axis-h"></div>
                   <div class="xy-axis-v"></div>
                   <div id="char-lifestyle-reticle" class="xy-reticle" style="left:${lPos.left}%; top:${lPos.top}%;"></div>
                 </div>
-                <span class="quadrant-axis-ext right">夜貓</span>
-                <span class="quadrant-axis-ext bottom">內向</span>
+                <span class="quadrant-axis-ext right">${i18n.t('dev_tools.trait_lifestyle_right')}</span>
+                <span class="quadrant-axis-ext bottom">${i18n.t('dev_tools.trait_lifestyle_bottom')}</span>
               </div>
-              <div class="quadrant-sub-readout">生活作息</div>
+              <div class="quadrant-sub-readout">${i18n.t('dev_tools.trait_lifestyle_readout')}</div>
             </div>
 
             <div class="quadrant-card">
               <div class="quadrant-pad-stage">
-                <span class="quadrant-axis-ext top">敏感</span>
-                <span class="quadrant-axis-ext left">純潔</span>
+                <span class="quadrant-axis-ext top">${i18n.t('dev_tools.trait_libido_top')}</span>
+                <span class="quadrant-axis-ext left">${i18n.t('dev_tools.trait_libido_left')}</span>
                 <div id="char-libido-pad" class="xy-pad-box compact-pad">
                   <div class="xy-axis-h"></div>
                   <div class="xy-axis-v"></div>
                   <div id="char-libido-reticle" class="xy-reticle" style="left:${bPos.left}%; top:${bPos.top}%;"></div>
                 </div>
-                <span class="quadrant-axis-ext right">淫亂</span>
-                <span class="quadrant-axis-ext bottom">冷感</span>
+                <span class="quadrant-axis-ext right">${i18n.t('dev_tools.trait_libido_right')}</span>
+                <span class="quadrant-axis-ext bottom">${i18n.t('dev_tools.trait_libido_bottom')}</span>
               </div>
-              <div class="quadrant-sub-readout">情慾體質</div>
+              <div class="quadrant-sub-readout">${i18n.t('dev_tools.trait_libido_readout')}</div>
             </div>
           </div>
         </div>
 
         <div class="editor-section">
           <div class="editor-section-title">
-            <span>外觀數據</span>
-            <button type="button" id="btn-ed-rand-body" class="pixel-btn small secondary">隨機</button>
+            <span>${i18n.t('editor_char.sec_appearance')}</span>
+            <button type="button" id="btn-ed-rand-body" class="pixel-btn small secondary">${i18n.t('editor_char.btn_random')}</button>
           </div>
           <div class="editor-grid-2">
             <div class="editor-field">
-              <label>身高 - <span id="lbl-ed-char-height-preview">${st.heightCm ?? 160} cm</span></label>
+              <label>${i18n.t('editor_char.label_height', { val: `<span id="lbl-ed-char-height-preview">${st.heightCm ?? 160}</span>` })}</label>
               <input type="range" min="80" max="200" step="1" id="ed-char-height" class="pixel-range" value="${st.heightCm ?? 160}" />
             </div>
             <div class="editor-field">
-              <label>體重 - <span id="lbl-ed-char-weight-preview">${st.weightKg ?? 48} kg</span></label>
+              <label>${i18n.t('editor_char.label_weight', { val: `<span id="lbl-ed-char-weight-preview">${st.weightKg ?? 48}</span>` })}</label>
               <input type="range" min="10" max="90" step="1" id="ed-char-weight" class="pixel-range" value="${st.weightKg ?? 48}" />
             </div>
           </div>
           <div class="editor-grid-2">
-            ${buildStageSlider('skinTone', '膚色', 'ed-char-skin', 0, 3, gameData.normalizeSkinTone(st.skinTone))}
-            ${buildStageSlider('breastSize', '乳房尺寸', 'ed-char-breast', 0, 4, st.breastSize)}
-            ${buildStageSlider('nippleAppearance', '乳頭外觀', 'ed-char-nipple', -1, 3, st.nippleAppearance)}
-            ${buildStageSlider('labiaAppearance', '陰唇外觀', 'ed-char-labia', 0, 3, st.labiaAppearance)}
+            ${buildStageSlider('skinTone', i18n.t('data_enum.cond_skin_tone'), 'ed-char-skin', 0, 3, gameData.normalizeSkinTone(st.skinTone))}
+            ${buildStageSlider('breastSize', i18n.t('data_enum.cond_breast_size'), 'ed-char-breast', 0, 4, st.breastSize)}
+            ${buildStageSlider('nippleAppearance', i18n.t('data_enum.cond_nipple_app'), 'ed-char-nipple', -1, 3, st.nippleAppearance)}
+            ${buildStageSlider('labiaAppearance', i18n.t('data_enum.cond_labia_app'), 'ed-char-labia', 0, 3, st.labiaAppearance)}
             <div class="editor-field">
-              <label>髮色 (hairColor)</label>
+              <label>${i18n.t('editor_char.label_hair_color')}</label>
               <div class="color-input-wrap">
                 <input type="color" id="ed-char-haircolor-picker" value="${st.hairColor || '#e6d2b5'}" />
                 <input type="text" id="ed-char-haircolor" class="pixel-input" value="${st.hairColor || '#e6d2b5'}" />
               </div>
             </div>
             <div class="editor-field">
-              <label>瞳色 (eyeColor)</label>
+              <label>${i18n.t('editor_char.label_eye_color')}</label>
               <div class="color-input-wrap">
                 <input type="color" id="ed-char-eyecolor-picker" value="${st.eyeColor || '#4a709c'}" />
                 <input type="text" id="ed-char-eyecolor" class="pixel-input" value="${st.eyeColor || '#4a709c'}" />
               </div>
             </div>
             <div class="editor-field">
-              <label>唇色 (lipColor)</label>
+              <label>${i18n.t('editor_char.label_lip_color')}</label>
               <div class="color-input-wrap">
                 <input type="color" id="ed-char-lipcolor-picker" value="${st.lipColor || '#e08588'}" />
                 <input type="text" id="ed-char-lipcolor" class="pixel-input" value="${st.lipColor || '#e08588'}" />
@@ -3256,12 +3263,12 @@ export class CodexVisualEditor {
 
         <details class="vocab-accordion char-accordion" data-sec="used" ${this.expandedCharSections.has('used') ? 'open' : ''}>
           <summary class="vocab-accordion-summary">
-            <span>已用行動</span>
+            <span>${i18n.t('editor_char.sec_used_actions')}</span>
             <span>(${(st.usedActions || []).length}) ▾</span>
           </summary>
           <div class="vocab-accordion-body" style="display:flex; flex-direction:column; gap:6px;">
             <div style="display:flex; justify-content:flex-end;">
-              <button type="button" id="btn-add-used" class="pixel-btn small secondary">+ 新增</button>
+              <button type="button" id="btn-add-used" class="pixel-btn small secondary">${i18n.t('editor_char.btn_add_row')}</button>
             </div>
             <div class="pack-check-list">${usedRows}</div>
           </div>
@@ -3269,12 +3276,12 @@ export class CodexVisualEditor {
 
         <details class="vocab-accordion char-accordion" data-sec="owned" ${this.expandedCharSections.has('owned') ? 'open' : ''}>
           <summary class="vocab-accordion-summary">
-            <span>擁有道具</span>
+            <span>${i18n.t('editor_char.sec_owned_items')}</span>
             <span>(${(st.ownedItems || []).length}) ▾</span>
           </summary>
           <div class="vocab-accordion-body" style="display:flex; flex-direction:column; gap:6px;">
             <div style="display:flex; justify-content:flex-end;">
-              <button type="button" id="btn-add-owned" class="pixel-btn small secondary">+ 新增</button>
+              <button type="button" id="btn-add-owned" class="pixel-btn small secondary">${i18n.t('editor_char.btn_add_row')}</button>
             </div>
             <div class="pack-check-list">${ownedRows}</div>
           </div>
@@ -3282,12 +3289,12 @@ export class CodexVisualEditor {
 
         <details class="vocab-accordion char-accordion" data-sec="outfits" ${this.expandedCharSections.has('outfits') ? 'open' : ''}>
           <summary class="vocab-accordion-summary">
-            <span>套裝組合</span>
+            <span>${i18n.t('editor_char.sec_outfits')}</span>
             <span>(${(st.outfits || []).length}) ▾</span>
           </summary>
           <div class="vocab-accordion-body" style="display:flex; flex-direction:column; gap:6px;">
             <div style="display:flex; justify-content:flex-end;">
-              <button type="button" id="btn-add-outfit" class="pixel-btn small secondary" ${st.outfits.length >= 4 ? 'disabled' : ''}>+ 新增</button>
+              <button type="button" id="btn-add-outfit" class="pixel-btn small secondary" ${st.outfits.length >= 4 ? 'disabled' : ''}>${i18n.t('editor_char.btn_add_row')}</button>
             </div>
             <div class="pack-check-list">${outfitRows}</div>
           </div>
@@ -3297,61 +3304,61 @@ export class CodexVisualEditor {
         ? `
         <details class="vocab-accordion char-accordion detail-stats-accordion" data-sec="details" data-locked="true" ${this.expandedCharSections.has('details') ? 'open' : ''}>
           <summary class="vocab-accordion-summary">
-            <span>詳細數據</span>
+            <span>${i18n.t('editor_char.sec_details')}</span>
             <span>(${7 + ALL_EVENTS.length + derivedBodyParts.length}) ▾</span>
           </summary>
           <div class="vocab-accordion-body" style="display:flex; flex-direction:column; gap:10px;">
-            <div class="editor-section-title">等級與次數</div>
+            <div class="editor-section-title">${i18n.t('editor_char.sec_levels_counts')}</div>
             <div class="editor-grid-2">
               <div class="editor-field">
-                <label>干涉難度 (dominanceLevel: 1~99)</label>
+                <label>${i18n.t('editor_char.label_dominance_lv')}</label>
                 <input type="number" min="1" max="99" id="ed-char-domlv" class="pixel-input" value="${st.dominanceLevel ?? 1}" ${roAttr} />
               </div>
               <div class="editor-field">
-                <label>行動等級 (actionLevel: 1~99)</label>
+                <label>${i18n.t('editor_char.label_action_lv')}</label>
                 <input type="number" min="1" max="99" id="ed-char-actlv" class="pixel-input" value="${st.actionLevel ?? 1}" ${roAttr} />
               </div>
               <div class="editor-field">
-                <label>行動熟練度 (actionExp: 0~<span id="ed-char-actexp-max">${Math.max(0, getActionLevelMaxExp(st.actionLevel ?? 1) - 1)}</span>)</label>
+                <label>${i18n.t('editor_char.label_action_exp', { max: `<span id="ed-char-actexp-max">${Math.max(0, getActionLevelMaxExp(st.actionLevel ?? 1) - 1)}</span>` })}</label>
                 <input type="number" min="0" max="${Math.max(0, getActionLevelMaxExp(st.actionLevel ?? 1) - 1)}" id="ed-char-actexp" class="pixel-input" value="${Math.max(0, Math.round(Number(st.actionExp ?? 0)))}" ${roAttr} />
               </div>
               <div class="editor-field">
-                <label>處女膜 (1.0~0.0)：<span id="lbl-hymen-preview">${i18n.getHymenStageTerm(st.hymen ?? 0)}</span></label>
+                <label>${i18n.t('editor_char.label_hymen', { val: `<span id="lbl-hymen-preview">${i18n.getHymenStageTerm(st.hymen ?? 0)}</span>` })}</label>
                 <input type="number" step="0.05" min="0" max="1" id="ed-char-hymen" class="pixel-input" value="${st.hymen ?? 1.0}" ${roAttr} />
               </div>
               <div class="editor-field">
-                <label>陰道狀態 (vaginaState: 0~4)</label>
-                <input type="text" id="ed-char-vaginastate" class="pixel-input" value="${fieldMetaMap.get('vaginaState')?.options?.find((o) => Number(o.value) === Number(st.vaginaState ?? 0))?.label || '乾燥'}" ${roAttr} />
+                <label>${i18n.t('editor_char.label_vagina_state')}</label>
+                <input type="text" id="ed-char-vaginastate" class="pixel-input" value="${fieldMetaMap.get('vaginaState')?.options?.find((o) => Number(o.value) === Number(st.vaginaState ?? 0))?.label || i18n.t('data_enum.cond_vagina_0')}" ${roAttr} />
               </div>
               <div class="editor-field">
-                <label>異常察覺度 (awareness: 0~100)</label>
+                <label>${i18n.t('editor_char.label_awareness')}</label>
                 <input type="number" min="0" max="100" id="ed-char-awareness" class="pixel-input" value="${st.awareness ?? 0}" ${roAttr} />
               </div>
             </div>
 
-            <div class="editor-section-title">接受度與倍率</div>
+            <div class="editor-section-title">${i18n.t('editor_char.sec_acceptance_rate')}</div>
             <div class="editor-grid-2">
               <div class="editor-field">
-                <label>察覺倍率 (awarenessRate: 0.1~3.0)</label>
+                <label>${i18n.t('editor_char.label_awareness_rate')}</label>
                 <input type="number" step="0.05" min="0.1" max="3.0" id="ed-char-awarenessrate" class="pixel-input" value="${derivedAwarenessRate}" ${roAttr} />
               </div>
               <div class="editor-field">
-                <label>心理接受度 (acceptance: -100~100)</label>
+                <label>${i18n.t('editor_char.label_acceptance')}</label>
                 <input type="number" min="-100" max="100" id="ed-char-acceptance" class="pixel-input" value="${derivedAcceptance}" ${roAttr} />
               </div>
             </div>
 
-            <div class="editor-section-title">初始著衣狀態（點擊切換，影響開局）</div>
+            <div class="editor-section-title">${i18n.t('editor_char.sec_init_costume')}</div>
             <div class="editor-grid-2" id="ed-char-costume-toggles">
               ${editorCostumeBtnsHtml}
             </div>
 
-            <div class="editor-section-title">事件活動權重 (0.0 ~ 10.0)</div>
+            <div class="editor-section-title">${i18n.t('editor_char.sec_event_weights')}</div>
             <div style="overflow-x:auto;">
               <table class="bodypart-table">
                 <thead>
                   <tr>
-                    <th>事件</th>
+                    <th>${i18n.t('editor_char.th_event')}</th>
                     ${[1, 2, 3, 4, 5, 6].map((p) => `<th>P${p} ${i18n.t(`phases.${p}`)}</th>`).join('')}
                   </tr>
                 </thead>
@@ -3359,13 +3366,13 @@ export class CodexVisualEditor {
               </table>
             </div>
 
-            <div class="editor-section-title">部位權重與敏感度 (0.0 ~ 10.0)</div>
+            <div class="editor-section-title">${i18n.t('editor_char.sec_bodyparts')}</div>
             <table class="bodypart-table">
               <thead>
                 <tr>
-                  <th>部位</th>
-                  <th>權重 (0.0~10.0)</th>
-                  <th>敏感度 (0.0~10.0)</th>
+                  <th>${i18n.t('editor_char.th_bodypart')}</th>
+                  <th>${i18n.t('editor_char.th_weight')}</th>
+                  <th>${i18n.t('editor_char.th_sensitivity')}</th>
                 </tr>
               </thead>
               <tbody>${bodyPartRows}</tbody>
@@ -3425,7 +3432,7 @@ export class CodexVisualEditor {
 
       const vsEl = /** @type {HTMLInputElement | null} */ (container.querySelector('#ed-char-vaginastate'));
       if (vsEl) {
-        const vsLabel = fieldMetaMap.get('vaginaState')?.options?.find((o) => Number(o.value) === Number(st.vaginaState ?? 0))?.label || '乾燥';
+        const vsLabel = fieldMetaMap.get('vaginaState')?.options?.find((o) => Number(o.value) === Number(st.vaginaState ?? 0))?.label || i18n.t('data_enum.cond_vagina_0');
         vsEl.value = vsLabel;
       }
       const hymenPreview = container.querySelector('#lbl-hymen-preview');
@@ -3480,11 +3487,11 @@ export class CodexVisualEditor {
 
       const readout = container.querySelector('#char-personality-readout');
       if (readout) {
-        readout.textContent = `情緒表現：${i18n.getPersonalityEmotionAdverb(st.personality)}`;
+        readout.textContent = i18n.t('dev_tools.trait_personality_readout', { val: i18n.getPersonalityEmotionAdverb(st.personality) });
       }
 
       const ageLbl = container.querySelector('#lbl-ed-char-age-preview');
-      if (ageLbl) ageLbl.textContent = `${StorageManager.formatDisplayAge(st.age)} 歲`;
+      if (ageLbl) ageLbl.textContent = StorageManager.formatDisplayAge(st.age);
       const heightLbl = container.querySelector('#lbl-ed-char-height-preview');
       if (heightLbl) heightLbl.textContent = `${st.heightCm} cm`;
       const weightLbl = container.querySelector('#lbl-ed-char-weight-preview');
@@ -3555,7 +3562,7 @@ export class CodexVisualEditor {
 
       const vsEl = /** @type {HTMLInputElement | null} */ (container.querySelector('#ed-char-vaginastate'));
       if (vsEl) {
-        const vsLabel = fieldMetaMap.get('vaginaState')?.options?.find((o) => Number(o.value) === Number(st.vaginaState ?? 0))?.label || '乾燥';
+        const vsLabel = fieldMetaMap.get('vaginaState')?.options?.find((o) => Number(o.value) === Number(st.vaginaState ?? 0))?.label || i18n.t('data_enum.cond_vagina_0');
         vsEl.value = vsLabel;
       }
       const hymenPreview = container.querySelector('#lbl-hymen-preview');
@@ -3612,7 +3619,8 @@ export class CodexVisualEditor {
         st.equippedCostumes = { ...curEq, [slot]: nextVal };
         const worn = Boolean(nextVal);
         const slotLabel = costumeSlotsMeta.find((m) => m.slot === slot)?.label || slot;
-        btn.textContent = `${slotLabel}：${worn ? '穿著' : '未穿著'}`;
+        const stateStr = worn ? i18n.t('dev_tools.costume_worn') : i18n.t('dev_tools.costume_unworn');
+        btn.textContent = i18n.t('dev_tools.costume_status', { slot: slotLabel, state: stateStr });
         btn.classList.toggle('primary', worn);
         btn.classList.toggle('secondary', !worn);
         applyDerivedToDom();
@@ -3799,7 +3807,7 @@ export class CodexVisualEditor {
         const idx = Number(/** @type {HTMLElement} */(btn).dataset.idx);
         const outfit = st.outfits[idx];
         if (!outfit) return;
-        this.openOutfitCostumeModal(`編輯組合 ${idx + 1}`, outfit.items || [], itemsMap, (nextItems) => {
+        this.openOutfitCostumeModal(i18n.t('editor_char.modal_edit_outfit_title', { num: idx + 1 }), outfit.items || [], itemsMap, (nextItems) => {
           outfit.items = nextItems;
           this.drafts.characters.set(char.id, char);
           this.render();
@@ -3836,8 +3844,8 @@ export class CodexVisualEditor {
     if (hasWhitelist) scene.characterWhitelist = wlList;
     const formatWlPhases = (phases) => {
       const list = Array.isArray(phases) ? phases : [];
-      if (list.length === 6) return '全時段';
-      if (list.length === 0) return '無時段';
+      if (list.length === 6) return i18n.t('editor_scene.wl_all_phases');
+      if (list.length === 0) return i18n.t('editor_scene.wl_no_phases');
       return list.map((p) => `P${p}`).join(',');
     };
     const charDropdownOptions = Array.from(charsMap.values())
@@ -3853,13 +3861,13 @@ export class CodexVisualEditor {
             return `
               <div class="vocab-slot-row">
                 <input type="text" class="pixel-input" value="${escapeAttr(`${cname} (${cid})`)}" readonly />
-                <button type="button" class="pixel-btn small secondary btn-edit-wl-phases" data-idx="${idx}">編輯時段 (${formatWlPhases(entry.phases)})</button>
+                <button type="button" class="pixel-btn small secondary btn-edit-wl-phases" data-idx="${idx}">${i18n.t('editor_scene.btn_edit_wl_phases', { val: formatWlPhases(entry.phases) })}</button>
                 <button type="button" class="pixel-btn small danger btn-del-row btn-del-wl-char" data-idx="${idx}">×</button>
               </div>`;
           })
           .join('')
-        : `<p class="modal-hint">已啟用白名單且目前為空（禁止所有角色進入）。</p>`
-      : `<p class="modal-hint">目前未設定白名單（預設允許所有角色進入）；選擇下方角色加入即可啟用白名單限制。</p>`;
+        : `<p class="modal-hint">${i18n.t('editor_scene.wl_empty_hint')}</p>`
+      : `<p class="modal-hint">${i18n.t('editor_scene.wl_unset_hint')}</p>`;
 
     const hsTargetLabelMap = new Map();
     const hsEventIdSet = new Set();
@@ -3885,7 +3893,7 @@ export class CodexVisualEditor {
             return `${label}(Lv${lv})`;
           })
           .join('、')
-        : '未指定類型';
+        : i18n.t('editor_scene.hs_no_types');
 
     const hsRows = (scene.hotspots || [])
       .map((hs, idx) => {
@@ -3895,47 +3903,47 @@ export class CodexVisualEditor {
         return `
       <div class="editor-section">
         <div class="editor-section-title">
-          <span>熱區 #${idx + 1} (${hs.id})</span>
-          <button type="button" class="pixel-btn small danger btn-del-hs" data-idx="${idx}">刪除熱區</button>
+          <span>${i18n.t('editor_scene.hs_title', { num: idx + 1, id: hs.id })}</span>
+          <button type="button" class="pixel-btn small danger btn-del-hs" data-idx="${idx}">${i18n.t('editor_scene.btn_del_hs')}</button>
         </div>
         <div class="xy-pad-wrapper">
           <div class="xy-pad-box scene-ratio hs-xy-pad" data-idx="${idx}">
             <div class="xy-axis-h"></div>
             <div class="xy-axis-v"></div>
-            <span class="xy-axis-label top">Y: 0% (頂)</span>
-            <span class="xy-axis-label bottom">Y: 100% (底)</span>
+            <span class="xy-axis-label top">${i18n.t('editor_scene.axis_top')}</span>
+            <span class="xy-axis-label bottom">${i18n.t('editor_scene.axis_bottom')}</span>
             <span class="xy-axis-label left">X: 0%</span>
             <span class="xy-axis-label right">X: 100%</span>
             <div class="xy-reticle hs-reticle" data-idx="${idx}" style="left:${hx}%; top:${hy}%;"></div>
           </div>
-          <div class="xy-readout">拖曳準星調整熱區於箱庭畫面的位置 (0% ~ 100%)</div>
+          <div class="xy-readout">${i18n.t('editor_scene.xy_hint')}</div>
         </div>
         <div class="editor-grid-2">
           <div class="editor-field">
-            <label>熱區 ID</label>
+            <label>${i18n.t('editor_scene.label_hs_id')}</label>
             <input type="text" class="pixel-input hs-id" data-idx="${idx}" value="${hs.id}" />
           </div>
           <div class="editor-field">
-            <label>熱區名稱 (zh-TW)</label>
+            <label>${i18n.t('editor_scene.label_hs_name')}</label>
             <input type="text" class="pixel-input hs-name" data-idx="${idx}" value="${i18n.resolve(hs.name)}" />
           </div>
           <div class="editor-field">
-            <label>座標 X (0~100%)</label>
+            <label>${i18n.t('editor_scene.label_hs_x')}</label>
             <input type="number" min="0" max="100" class="pixel-input hs-x" data-idx="${idx}" value="${hx}" />
           </div>
           <div class="editor-field">
-            <label>座標 Y (0~100%)</label>
+            <label>${i18n.t('editor_scene.label_hs_y')}</label>
             <input type="number" min="0" max="100" class="pixel-input hs-y" data-idx="${idx}" value="${hy}" />
           </div>
         </div>
         <div class="editor-field">
-          <label>觀察描述文本 (observeText)</label>
+          <label>${i18n.t('editor_scene.label_hs_obs')}</label>
           <input type="text" class="pixel-input hs-obs" data-idx="${idx}" value="${i18n.resolve(hs.observeText)}" />
         </div>
         <div class="editor-field">
-          <label>熱區目標類型 (供定型文動態引用)</label>
+          <label>${i18n.t('editor_scene.label_hs_targets')}</label>
           <button type="button" class="pixel-btn small secondary btn-hs-targets" data-idx="${idx}">
-            編輯類型 (${hsTargetCount})：${escapeHtml(formatHsTargets(hs.targetTypes, hs.eventLevels))}
+            ${i18n.t('editor_scene.btn_hs_targets', { count: hsTargetCount, val: escapeHtml(formatHsTargets(hs.targetTypes, hs.eventLevels)) })}
           </button>
         </div>
       </div>
@@ -3946,7 +3954,7 @@ export class CodexVisualEditor {
       .join('');
     const hsEmptyHtml = `
       <div style="display:flex; align-items:center; gap:8px;">
-        <span class="modal-hint">尚無熱區</span>
+        <span class="modal-hint">${i18n.t('editor_scene.hs_empty')}</span>
         <button type="button" class="pixel-btn small secondary btn-add-hs" data-after="-1" style="padding:1px 8px; font-size:0.7rem;">+</button>
       </div>`;
 
@@ -3957,35 +3965,35 @@ export class CodexVisualEditor {
       </div>
       <div class="editor-form">
         <div class="editor-section">
-          <div class="editor-section-title">場景基本設定</div>
+          <div class="editor-section-title">${i18n.t('editor_scene.sec_basic')}</div>
           <div class="editor-grid-2">
             <div class="editor-field">
-              <label>場景 ID (id)</label>
+              <label>${i18n.t('editor_scene.label_scene_id')}</label>
               <input type="text" id="ed-scene-id" class="pixel-input" value="${scene.id}" />
             </div>
             <div class="editor-field">
-              <label>場景名稱 (zh-TW)</label>
+              <label>${i18n.t('editor_scene.label_scene_name')}</label>
               <input type="text" id="ed-scene-name" class="pixel-input" value="${i18n.resolve(scene.name)}" />
             </div>
           </div>
           <div class="editor-field">
-            <label>環境描述 (description)</label>
+            <label>${i18n.t('editor_scene.label_scene_desc')}</label>
             <textarea id="ed-scene-desc" class="pixel-textarea">${i18n.resolve(scene.description)}</textarea>
           </div>
           <div class="editor-grid-2">
             <div class="editor-field">
-              <label>環境色調 (ambientColor)</label>
+              <label>${i18n.t('editor_scene.label_ambient_color')}</label>
               <div class="color-input-wrap">
                 <input type="color" id="ed-scene-color-picker" value="${scene.ambientColor || '#d9b98b'}" />
                 <input type="text" id="ed-scene-color" class="pixel-input" value="${scene.ambientColor || '#d9b98b'}" />
               </div>
             </div>
             <div class="editor-field">
-              <label>連通場景 ID (逗號分隔)</label>
+              <label>${i18n.t('editor_scene.label_connected')}</label>
               <input type="text" id="ed-scene-conn" class="pixel-input" value="${(scene.connectedScenes || []).join(', ')}" />
             </div>
             <div class="editor-field">
-              <label>角色人數上限 (maxCharacters，>=1)</label>
+              <label>${i18n.t('editor_scene.label_max_chars')}</label>
               <input type="number" min="1" max="99" id="ed-scene-maxchars" class="pixel-input" value="${scene.maxCharacters ?? 3}" />
             </div>
           </div>
@@ -3993,22 +4001,22 @@ export class CodexVisualEditor {
 
         <div class="editor-section">
           <div class="editor-section-title">
-            <span>角色白名單 (characterWhitelist)</span>
-            ${hasWhitelist ? `<button type="button" id="btn-clear-wl" class="pixel-btn small secondary">重設為不限</button>` : ''}
+            <span>${i18n.t('editor_scene.sec_whitelist')}</span>
+            ${hasWhitelist ? `<button type="button" id="btn-clear-wl" class="pixel-btn small secondary">${i18n.t('editor_scene.btn_clear_wl')}</button>` : ''}
           </div>
           <div class="vocab-slot-list">${wlRowsHtml}</div>
           <div class="vocab-picker-controls" style="margin-top:6px;">
             <select id="ed-scene-wl-select" class="pixel-select">
-              <option value="">── 選擇角色加入白名單 ──</option>
+              <option value="">${i18n.t('editor_scene.opt_select_wl_char')}</option>
               ${charDropdownOptions}
             </select>
-            <button type="button" id="btn-add-wl-char" class="pixel-btn small primary">＋ 加入</button>
+            <button type="button" id="btn-add-wl-char" class="pixel-btn small primary">${i18n.t('editor_scene.btn_add_wl_char')}</button>
           </div>
         </div>
 
         <div class="editor-section">
           <div class="editor-section-title">
-            <span>可點擊觀察熱區 (Hotspots)</span>
+            <span>${i18n.t('editor_scene.sec_hotspots')}</span>
           </div>
           <div class="pack-check-list">${hsRows || hsEmptyHtml}</div>
         </div>
@@ -4129,13 +4137,13 @@ export class CodexVisualEditor {
         const c = charsMap.get(entry.charId);
         const cname = c ? i18n.resolve(c.name) : entry.charId;
         this.openPhaseChecklistModal({
-          title: `白名單允許時段 — ${cname}`,
+          title: i18n.t('editor_scene.modal_wl_phases_title', { name: cname }),
           selectedPhases: entry.phases,
           onChange: (nextPhases) => {
             entry.phases = nextPhases;
             scene.characterWhitelist = normWl;
             this.drafts.scenes.set(scene.id, scene);
-            /** @type {HTMLElement} */ (btn).textContent = `編輯時段 (${formatWlPhases(nextPhases)})`;
+            /** @type {HTMLElement} */ (btn).textContent = i18n.t('editor_scene.btn_edit_wl_phases', { val: formatWlPhases(nextPhases) });
           }
         });
       });
@@ -4161,10 +4169,10 @@ export class CodexVisualEditor {
         const afterIdx = Number(/** @type {HTMLElement} */(btn).dataset.after ?? -1);
         const newHs = {
           id: `hs_new_${scene.hotspots.length + 1}`,
-          name: { 'zh-TW': '新物件熱區', 'ja-JP': '', 'en-US': '' },
+          name: this.makeLocalized(i18n.t('editor_scene.new_hs_name')),
           x: 50,
           y: 50,
-          observeText: { 'zh-TW': '仔細觀察此處。', 'ja-JP': '', 'en-US': '' },
+          observeText: this.makeLocalized(i18n.t('editor_scene.new_hs_obs')),
           targetTypes: []
         };
         if (afterIdx >= 0 && afterIdx < scene.hotspots.length) {
@@ -4185,7 +4193,7 @@ export class CodexVisualEditor {
         const hs = scene.hotspots[idx];
         if (!hs) return;
         this.openTargetChecklistModal({
-          title: `熱區目標類型 — ${i18n.resolve(hs.name) || hs.id}`,
+          title: i18n.t('editor_scene.modal_hs_targets_title', { name: i18n.resolve(hs.name) || hs.id }),
           selectedIds: hs.targetTypes || [],
           onlyCategoryIds: ['hotspots', 'events'],
           levelCategoryIds: ['events'],
@@ -4257,17 +4265,17 @@ export class CodexVisualEditor {
       );
       return entries.length > 0
         ? entries
-          .map(([bp, pair]) => `${i18n.getBodyPartName(bp)}(權${pair[0] || 0}/敏${pair[1] || 0})`)
+          .map(([bp, pair]) => i18n.t('editor_ui.bp_weight_sens', { name: i18n.getBodyPartName(bp), w: pair[0] || 0, s: pair[1] || 0 }))
           .join('、')
-        : '未設定 (Lv0)';
+        : i18n.t('editor_action.part_lv0');
     };
 
     const formatParentActions = () => {
       const list = Array.isArray(card.parentActions) ? card.parentActions : [];
-      if (list.length === 0) return '無（永不出現）';
+      if (list.length === 0) return i18n.t('editor_action.parents_none');
       return list
         .map((pid) => {
-          if (pid === 'root') return '根行動';
+          if (pid === 'root') return i18n.t('editor_action.parents_root');
           const pDef = actionsMap.get(pid);
           return pDef ? i18n.resolve(pDef.name) : pid;
         })
@@ -4278,7 +4286,7 @@ export class CodexVisualEditor {
       const children = Array.from(actionsMap.values()).filter(
         (a) => a.id !== card.id && Array.isArray(a.parentActions) && a.parentActions.includes(card.id)
       );
-      if (children.length === 0) return '無（終點）';
+      if (children.length === 0) return i18n.t('editor_action.children_none');
       return children.map((c) => i18n.resolve(c.name) || c.id).join('、');
     };
 
@@ -4296,7 +4304,7 @@ export class CodexVisualEditor {
     const formatTplOptionLabel = (t, tid) => {
       const textStr = String(t.text || '');
       const preview = textStr.slice(0, 24) + (textStr.length > 24 ? '...' : '');
-      const typeTag = t.type === 'behavior' ? '行為' : '觀察';
+      const typeTag = t.type === 'behavior' ? i18n.t('editor_action.tpl_type_behavior') : i18n.t('editor_action.tpl_type_observe');
       return `[${typeTag}] ${preview} (${tid})`;
     };
 
@@ -4304,7 +4312,7 @@ export class CodexVisualEditor {
       const hasCur = Boolean(currentTplId) && tplMap.has(currentTplId);
       const fallback =
         currentTplId && !hasCur
-          ? `<option value="${escapeAttr(currentTplId)}" selected>${escapeHtml(currentTplId)} (未定義)</option>`
+          ? `<option value="${escapeAttr(currentTplId)}" selected>${i18n.t('editor_action.opt_undefined_tpl', { id: escapeHtml(currentTplId) })}</option>`
           : '';
       const opts = tplList
         .map((t, idx) => {
@@ -4312,7 +4320,7 @@ export class CodexVisualEditor {
           return `<option value="${escapeAttr(tid)}" ${tid === currentTplId ? 'selected' : ''}>${escapeHtml(formatTplOptionLabel(t, tid))}</option>`;
         })
         .join('');
-      return `<option value="">── 選擇定型文 ──</option>${fallback}${opts}`;
+      return `<option value="">${i18n.t('editor_action.opt_select_tpl')}</option>${fallback}${opts}`;
     };
 
     const tplRowsHtml = (card.templates || [])
@@ -4324,7 +4332,7 @@ export class CodexVisualEditor {
           <select class="pixel-select act-tpl-select" data-idx="${idx}" style="flex:1;">
             ${buildTplDropdownOptions(tplId)}
           </select>
-          <button type="button" class="pixel-btn small secondary btn-act-tpl-preview" data-idx="${idx}" title="預覽此定型文">💬</button>
+          <button type="button" class="pixel-btn small secondary btn-act-tpl-preview" data-idx="${idx}" title="${escapeAttr(i18n.t('editor_action.title_preview_tpl'))}">💬</button>
           <button type="button" class="pixel-btn small danger btn-del-row btn-del-act-tpl" data-idx="${idx}">×</button>
         </div>
         <div style="margin-top:6px;">
@@ -4334,12 +4342,12 @@ export class CodexVisualEditor {
           idx,
           disabled: !tplObj,
           placeholder: tplObj
-            ? '輸入定型文（結尾無須加句號，系統於組合末端自動加上；點擊下方標籤選擇器插入 {noun:id} / {adj:id} / {data:...}）'
-            : '（找不到對應的定型文 ID，請先從上方選單選擇）'
+            ? i18n.t('editor_action.placeholder_tpl')
+            : i18n.t('editor_action.placeholder_tpl_missing')
         })}
         </div>
         <div class="editor-field" style="margin-top:4px;">
-          <label>權重 - <span class="act-tpl-w-val" data-idx="${idx}">${Number(weight ?? 1).toFixed(1)}</span></label>
+          <label>${i18n.t('editor_char.label_weight_val', { val: `<span class="act-tpl-w-val" data-idx="${idx}">${Number(weight ?? 1).toFixed(1)}</span>` })}</label>
           <input type="range" step="0.1" min="0" max="10" class="pixel-range act-tpl-w" data-idx="${idx}" value="${weight ?? 1}" />
         </div>
       </div>`;
@@ -4347,12 +4355,16 @@ export class CodexVisualEditor {
       .join('');
 
     const costumeSlotsMeta = [
-      { slot: 'top', label: '上衣' },
-      { slot: 'bottom', label: '下裝' },
-      { slot: 'bra', label: '內衣' },
-      { slot: 'panties', label: '內褲' }
+      { slot: 'top', label: i18n.t('dev_tools.slot_top') },
+      { slot: 'bottom', label: i18n.t('dev_tools.slot_bottom') },
+      { slot: 'bra', label: i18n.t('dev_tools.slot_bra') },
+      { slot: 'panties', label: i18n.t('dev_tools.slot_panties') }
     ];
-    const costumeModeText = (mode) => (mode === 'wear' ? '穿上' : mode === 'strip' ? '脫下' : '不變');
+    const costumeModeText = (mode) => (
+      mode === 'wear' ? i18n.t('editor_action.costume_wear')
+        : mode === 'strip' ? i18n.t('editor_action.costume_strip')
+          : i18n.t('editor_action.costume_keep')
+    );
     const costumeModeBtnCls = (mode) => (mode === 'wear' ? 'primary' : mode === 'strip' ? 'danger' : 'secondary');
     const costumeChangesHtml = costumeSlotsMeta
       .map(({ slot, label }) => {
@@ -4374,41 +4386,41 @@ export class CodexVisualEditor {
       </div>
       <div class="editor-form">
         <div class="editor-section">
-          <div class="editor-section-title">行動靜態細項</div>
+          <div class="editor-section-title">${i18n.t('editor_action.sec_static')}</div>
           <div class="editor-grid-2">
             <div class="editor-field">
-              <label>行動 ID (id)</label>
+              <label>${i18n.t('editor_action.label_id')}</label>
               <input type="text" id="ed-act-id" class="pixel-input" value="${card.id}" />
             </div>
             <div class="editor-field">
-              <label>名稱 (zh-TW)</label>
+              <label>${i18n.t('editor_action.label_name')}</label>
               <input type="text" id="ed-act-name" class="pixel-input" value="${i18n.resolve(card.name)}" />
             </div>
           </div>
           <div class="editor-field">
-            <label>效果描述 (description)</label>
+            <label>${i18n.t('editor_action.label_desc')}</label>
             <textarea id="ed-act-desc" class="pixel-textarea">${i18n.resolve(card.description)}</textarea>
           </div>
           <div class="editor-grid-2">
             <div class="editor-field">
-              <label>行動性質 (actionType)</label>
+              <label>${i18n.t('editor_action.label_type')}</label>
               <select id="ed-act-type" class="pixel-select">
-                <option value="daily" ${card.actionType === 'daily' ? 'selected' : ''}>daily (日常)</option>
-                <option value="lewd" ${card.actionType === 'lewd' ? 'selected' : ''}>lewd (色色)</option>
-                <option value="mystic" ${card.actionType === 'mystic' ? 'selected' : ''}>mystic (神秘力量)</option>
+                <option value="daily" ${card.actionType === 'daily' ? 'selected' : ''}>${i18n.t('editor_ui.act_cat_daily')}</option>
+                <option value="lewd" ${card.actionType === 'lewd' ? 'selected' : ''}>${i18n.t('editor_ui.act_cat_lewd')}</option>
+                <option value="mystic" ${card.actionType === 'mystic' ? 'selected' : ''}>${i18n.t('editor_ui.act_cat_mystic')}</option>
               </select>
             </div>
             <div class="editor-field">
-              <label>行動等級 (1~99)</label>
+              <label>${i18n.t('editor_action.label_level')}</label>
               <input type="number" min="1" max="99" id="ed-act-level" class="pixel-input" value="${card.level ?? 1}" />
             </div>
           </div>
           <div class="editor-field">
-            <label>行動權重 (spawnWeight，預設 1.0；&lt; 1 為低權重保底／放棄行動) - <span id="ed-act-spawn-weight-val">${Number(card.spawnWeight ?? 1).toFixed(2)}</span></label>
+            <label>${i18n.t('editor_action.label_spawn_weight', { val: `<span id="ed-act-spawn-weight-val">${Number(card.spawnWeight ?? 1).toFixed(2)}</span>` })}</label>
             <input type="range" step="0.05" min="0.05" max="10" id="ed-act-spawn-weight" class="pixel-range" value="${Number(card.spawnWeight ?? 1)}" />
           </div>
           <div class="editor-field">
-            <label>關鍵字 (keywords)</label>
+            <label>${i18n.t('editor_action.label_keywords')}</label>
             <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center; padding:4px 0;">
               ${kwChipsHtml}
               <button type="button" id="btn-act-kw-add" class="pixel-btn small secondary">+</button>
@@ -4416,50 +4428,53 @@ export class CodexVisualEditor {
           </div>
           <div class="editor-grid-2">
             <div class="editor-field">
-              <label>繼承行動 (parentActions)</label>
+              <label>${i18n.t('editor_action.label_parents')}</label>
               <button type="button" id="btn-act-parents" class="pixel-btn small secondary">
-                設定繼承：${escapeHtml(formatParentActions())}
+                ${i18n.t('editor_action.btn_parents', { val: escapeHtml(formatParentActions()) })}
               </button>
             </div>
             <div class="editor-field">
-              <label>後續行動（繼承此行動）</label>
+              <label>${i18n.t('editor_action.label_children')}</label>
               <button type="button" id="btn-act-children" class="pixel-btn small secondary">
-                設定後續：${escapeHtml(formatChildActions())}
+                ${i18n.t('editor_action.btn_children', { val: escapeHtml(formatChildActions()) })}
               </button>
             </div>
           </div>
           <div class="editor-field">
-            <label>部位等級（Lv0~4）</label>
+            <label>${i18n.t('editor_action.label_part_levels')}</label>
             <button type="button" id="btn-act-bp-levels" class="pixel-btn small secondary">
-              設定部位等級：${escapeHtml(formatPartLevels(card.bodyParts))}
+              ${i18n.t('editor_action.btn_part_levels', { val: escapeHtml(formatPartLevels(card.bodyParts)) })}
             </button>
           </div>
           <div class="editor-grid-2">
             <div class="editor-field">
-              <label>前置條件 (conditions)</label>
+              <label>${i18n.t('editor_action.label_conds')}</label>
               <button type="button" id="btn-act-conds" class="pixel-btn small secondary">
-                條件(${(card.conditions || []).length})：${escapeHtml(this.formatConditionSummary(card.conditions))}
+                ${i18n.t('editor_action.btn_conds', { count: (card.conditions || []).length, val: escapeHtml(this.formatConditionSummary(card.conditions)) })}
               </button>
             </div>
             <div class="editor-field">
-              <label>道具白名單 (itemWhitelist)</label>
+              <label>${i18n.t('editor_action.label_whitelist')}</label>
               <button type="button" id="btn-act-item-whitelist" class="pixel-btn small secondary">
                 ${Array.isArray(card.itemWhitelist) && card.itemWhitelist.length > 0
-        ? `限定 (${card.itemWhitelist.length})：${escapeHtml(
-          card.itemWhitelist
-            .map((iid) => {
-              const it = this.drafts.itemCards.get(iid);
-              return it ? i18n.resolve(it.name) : iid;
-            })
-            .join('、')
-        )}`
-        : '全部可用（白名單為空）'
+        ? i18n.t('editor_action.whitelist_limited', {
+          count: card.itemWhitelist.length,
+          val: escapeHtml(
+            card.itemWhitelist
+              .map((iid) => {
+                const it = this.drafts.itemCards.get(iid);
+                return it ? i18n.resolve(it.name) : iid;
+              })
+              .join('、')
+          )
+        })
+        : i18n.t('editor_action.whitelist_all')
       }
               </button>
             </div>
           </div>
           <div class="editor-field">
-            <label>服裝變化</label>
+            <label>${i18n.t('editor_action.label_costume_changes')}</label>
             <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px;">
               ${costumeChangesHtml}
             </div>
@@ -4468,13 +4483,13 @@ export class CodexVisualEditor {
 
         <details class="vocab-accordion char-accordion" data-sec="act_templates" ${this.expandedCharSections.has('act_templates') ? 'open' : ''}>
           <summary class="vocab-accordion-summary">
-            <span>定型文清單</span>
+            <span>${i18n.t('editor_action.sec_templates')}</span>
             <span>(${(card.templates || []).length}) ▾</span>
           </summary>
           <div class="vocab-accordion-body" style="display:flex; flex-direction:column; gap:6px;">
             <div style="display:flex; justify-content:flex-end; gap:6px;">
-              <button type="button" id="btn-preview-act-tpl-combo" class="pixel-btn small secondary" title="隨機生成例句">💬</button>
-              <button type="button" id="btn-add-act-tpl" class="pixel-btn small secondary">+ 新增</button>
+              <button type="button" id="btn-preview-act-tpl-combo" class="pixel-btn small secondary" title="${escapeAttr(i18n.t('editor_action.title_preview_combo'))}">💬</button>
+              <button type="button" id="btn-add-act-tpl" class="pixel-btn small secondary">${i18n.t('editor_char.btn_add_row')}</button>
             </div>
             <div class="pack-check-list" id="act-tpl-list-host">${tplRowsHtml}</div>
           </div>
@@ -4558,7 +4573,7 @@ export class CodexVisualEditor {
       soundFX.playClick();
       syncFromForm();
       this.openTargetChecklistModal({
-        title: `選擇行動關鍵字（多選）— ${i18n.resolve(card.name) || card.id}`,
+        title: i18n.t('editor_action.modal_kw_title', { name: i18n.resolve(card.name) || card.id }),
         selectedIds: card.keywords || [],
         excludeIds: ['observe_action'],
         excludeCategoryIds: ['garment_styles'],
@@ -4591,9 +4606,9 @@ export class CodexVisualEditor {
       soundFX.playClick();
       syncFromForm();
       this.openConditionModal({
-        title: `行動前置條件（AND）— ${i18n.resolve(card.name) || card.id}`,
+        title: i18n.t('editor_action.modal_cond_title', { name: i18n.resolve(card.name) || card.id }),
         targetObj: card,
-        emptyHint: '目前無前置條件（符合事件／熱區即可抽出）。點下方「+ 新增條件」加入。',
+        emptyHint: i18n.t('editor_action.modal_cond_empty'),
         onUpdated: () => {
           this.drafts.actionCards.set(card.id, card);
           this.render();
@@ -4762,19 +4777,19 @@ export class CodexVisualEditor {
         .filter((a) => a.id !== 'root')
         .map((a) => `<option value="${escapeAttr(a.id)}" ${a.id === curActId ? 'selected' : ''}>${escapeHtml(i18n.resolve(a.name))} (${escapeHtml(a.id)})</option>`)
         .join('');
-      return `<option value="">── 選擇行動 ──</option>${fallback}${opts}`;
+      return `<option value="">${i18n.t('editor_item.opt_select_action')}</option>${fallback}${opts}`;
     };
 
     const hsTypeLabelMap = {
-      hotspot_load: '承重熱區',
-      hotspot_flat: '平面熱區',
-      hotspot_upright: '直立熱區'
+      hotspot_load: i18n.t('editor_item.hs_load'),
+      hotspot_flat: i18n.t('editor_item.hs_flat'),
+      hotspot_upright: i18n.t('editor_item.hs_upright')
     };
     const allowedHsArr = Array.isArray(item.allowedHotspotTypes) ? item.allowedHotspotTypes : [];
     const allowedHsSummary =
       allowedHsArr.length > 0
         ? allowedHsArr.map((t) => hsTypeLabelMap[t] || t).join('、')
-        : '未指定';
+        : i18n.t('editor_item.hs_none');
     const td = item.traitDelta || {};
     const pDelta = Array.isArray(td.personality) ? td.personality : [0, 0];
     const lDelta = Array.isArray(td.lifestyle) ? td.lifestyle : [0, 0];
@@ -4797,7 +4812,7 @@ export class CodexVisualEditor {
               <button type="button" class="pixel-btn small danger btn-del-decor-act" data-idx="${idx}">×</button>
             </div>
             <div class="editor-field" style="margin-top:4px;">
-              <label>權重 - <span class="decor-act-w-val" data-idx="${idx}">${Number(w ?? 1).toFixed(1)}</span></label>
+              <label>${i18n.t('editor_char.label_weight_val', { val: `<span class="decor-act-w-val" data-idx="${idx}">${Number(w ?? 1).toFixed(1)}</span>` })}</label>
               <input type="range" step="0.1" min="0.1" max="10" class="pixel-range decor-act-w" data-idx="${idx}" value="${Number(w ?? 1)}" />
             </div>
           </div>`
@@ -4814,44 +4829,44 @@ export class CodexVisualEditor {
       </div>
       <div class="editor-form">
         <div class="editor-section">
-          <div class="editor-section-title">道具靜態細項</div>
+          <div class="editor-section-title">${i18n.t('editor_item.sec_static')}</div>
           <div class="editor-grid-2">
             <div class="editor-field">
-              <label>道具 ID (id)</label>
+              <label>${i18n.t('editor_item.label_id')}</label>
               <input type="text" id="ed-item-id" class="pixel-input" value="${item.id}" />
             </div>
             <div class="editor-field">
-              <label>名稱 (zh-TW)</label>
+              <label>${i18n.t('editor_action.label_name')}</label>
               <input type="text" id="ed-item-name" class="pixel-input" value="${i18n.resolve(item.name)}" />
             </div>
           </div>
           <div class="editor-field">
-            <label>描述與效果說明 (description)</label>
+            <label>${i18n.t('editor_item.label_desc')}</label>
             <textarea id="ed-item-desc" class="pixel-textarea">${i18n.resolve(item.description)}</textarea>
           </div>
           <div class="editor-field">
-            <label>道具性質 (itemType)</label>
+            <label>${i18n.t('editor_item.label_type')}</label>
             <select id="ed-item-type" class="pixel-select" ${this.isDevMode() ? '' : 'disabled'}>
-              <option value="costume" ${item.itemType === 'costume' ? 'selected' : ''}>costume (服飾)</option>
-              <option value="decor" ${item.itemType === 'decor' ? 'selected' : ''}>decor (擺設)</option>
-              <option value="toy" ${item.itemType === 'toy' ? 'selected' : ''}>toy (玩具)</option>
+              <option value="costume" ${item.itemType === 'costume' ? 'selected' : ''}>${i18n.t('editor_ui.item_type_costume')}</option>
+              <option value="decor" ${item.itemType === 'decor' ? 'selected' : ''}>${i18n.t('editor_ui.item_type_decor')}</option>
+              <option value="toy" ${item.itemType === 'toy' ? 'selected' : ''}>${i18n.t('editor_ui.item_type_toy')}</option>
             </select>
           </div>
           <div id="ed-item-costume-fields" class="editor-grid-2" style="${item.itemType === 'costume' ? '' : 'display:none;'}">
             <div class="editor-field">
-              <label>穿戴部位 (equipSlot)</label>
+              <label>${i18n.t('editor_item.label_slot')}</label>
               <select id="ed-item-slot" class="pixel-select">
-                <option value="" ${!item.equipSlot ? 'selected' : ''}>— 無穿戴部位 —</option>
-                <option value="top" ${item.equipSlot === 'top' ? 'selected' : ''}>top (上衣)</option>
-                <option value="bottom" ${item.equipSlot === 'bottom' ? 'selected' : ''}>bottom (下裝)</option>
-                <option value="bra" ${item.equipSlot === 'bra' ? 'selected' : ''}>bra (內衣)</option>
-                <option value="panties" ${item.equipSlot === 'panties' ? 'selected' : ''}>panties (內褲)</option>
+                <option value="" ${!item.equipSlot ? 'selected' : ''}>${i18n.t('editor_item.slot_none')}</option>
+                <option value="top" ${item.equipSlot === 'top' ? 'selected' : ''}>${i18n.t('editor_item.slot_fmt', { id: 'top', label: i18n.t('dev_tools.slot_top') })}</option>
+                <option value="bottom" ${item.equipSlot === 'bottom' ? 'selected' : ''}>${i18n.t('editor_item.slot_fmt', { id: 'bottom', label: i18n.t('dev_tools.slot_bottom') })}</option>
+                <option value="bra" ${item.equipSlot === 'bra' ? 'selected' : ''}>${i18n.t('editor_item.slot_fmt', { id: 'bra', label: i18n.t('dev_tools.slot_bra') })}</option>
+                <option value="panties" ${item.equipSlot === 'panties' ? 'selected' : ''}>${i18n.t('editor_item.slot_fmt', { id: 'panties', label: i18n.t('dev_tools.slot_panties') })}</option>
               </select>
             </div>
             <div class="editor-field">
-              <label>服飾樣式 (garmentStyle)</label>
+              <label>${i18n.t('editor_item.label_garment_style')}</label>
               <select id="ed-item-style" class="pixel-select">
-                ${GARMENT_STYLES.map(
+                ${gameData.getGarmentStyles().map(
       (s) =>
         `<option value="${s.id}" ${(item.garmentStyle || 'elastic_waist') === s.id ? 'selected' : ''}>${s.label}</option>`
     ).join('')}
@@ -4860,120 +4875,120 @@ export class CodexVisualEditor {
           </div>
           <div id="ed-item-toy-fields" class="editor-grid-2" style="${item.itemType === 'toy' ? '' : 'display:none;'}">
             <div class="editor-field">
-              <label>棒狀尺寸 (rodSize: 1.0 ~ 5.0，影響體感視覺外觀)</label>
+              <label>${i18n.t('editor_item.label_rod_size')}</label>
               <input id="ed-item-rod-size" class="pixel-input" type="number" min="1.0" max="5.0" step="0.1" value="${Math.min(5, Math.max(1, Number(item.rodSize ?? 1))).toFixed(1)}" />
             </div>
             <div class="editor-field">
-              <label>刺激權重 (stimulationWeight: 0.0 ~ 10.0，影響興奮程度增加)</label>
+              <label>${i18n.t('editor_item.label_stim_weight')}</label>
               <input id="ed-item-stim-weight" class="pixel-input" type="number" min="0.0" max="10.0" step="0.1" value="${Math.min(10, Math.max(0, Number(item.stimulationWeight ?? 0))).toFixed(1)}" />
             </div>
           </div>
           <div id="ed-item-placeable-fields" style="${isPlaceable ? 'display:flex; flex-direction:column; gap:7px;' : 'display:none;'}">
             <div class="editor-grid-2">
               <div class="editor-field">
-                <label>稀有度 (rarity: Lv0~3)</label>
+                <label>${i18n.t('editor_item.label_rarity')}</label>
                 <select id="ed-item-rarity" class="pixel-select">
-                  <option value="0" ${Number(item.rarity ?? 0) === 0 ? 'selected' : ''}>Lv0 常見</option>
-                  <option value="1" ${Number(item.rarity ?? 0) === 1 ? 'selected' : ''}>Lv1 罕見</option>
-                  <option value="2" ${Number(item.rarity ?? 0) === 2 ? 'selected' : ''}>Lv2 稀有</option>
-                  <option value="3" ${Number(item.rarity ?? 0) === 3 ? 'selected' : ''}>Lv3 絕版</option>
+                  <option value="0" ${Number(item.rarity ?? 0) === 0 ? 'selected' : ''}>${i18n.t('editor_item.rarity_0')}</option>
+                  <option value="1" ${Number(item.rarity ?? 0) === 1 ? 'selected' : ''}>${i18n.t('editor_item.rarity_1')}</option>
+                  <option value="2" ${Number(item.rarity ?? 0) === 2 ? 'selected' : ''}>${i18n.t('editor_item.rarity_2')}</option>
+                  <option value="3" ${Number(item.rarity ?? 0) === 3 ? 'selected' : ''}>${i18n.t('editor_item.rarity_3')}</option>
                 </select>
               </div>
               <div class="editor-field">
-                <label>價格 (price: 1 以上)</label>
+                <label>${i18n.t('editor_item.label_price')}</label>
                 <input id="ed-item-price" class="pixel-input" type="number" min="1" step="1" value="${Math.max(1, Math.round(Number(item.price ?? 1)))}" />
               </div>
             </div>
             <div class="editor-field">
-              <label>可放入熱區類型（點擊彈窗篩選）</label>
+              <label>${i18n.t('editor_item.label_hs_types')}</label>
               <button type="button" id="btn-item-hstypes" class="pixel-btn small secondary">
-                編輯熱區類型 (${allowedHsArr.length})：${escapeHtml(allowedHsSummary)}
+                ${i18n.t('editor_item.btn_hs_types', { count: allowedHsArr.length, val: escapeHtml(allowedHsSummary) })}
               </button>
             </div>
           </div>
           <div id="ed-item-decor-fields" style="${isDecor ? 'display:flex; flex-direction:column; gap:7px;' : 'display:none;'}">
             <div class="editor-field">
-              <label>影響範圍</label>
-              <button type="button" id="btn-decor-scope" class="pixel-btn small ${item.scope === 'scene' ? 'primary' : 'secondary'}">影響範圍：${item.scope === 'scene' ? '場景' : '熱區'}</button>
+              <label>${i18n.t('editor_item.label_scope')}</label>
+              <button type="button" id="btn-decor-scope" class="pixel-btn small ${item.scope === 'scene' ? 'primary' : 'secondary'}">${i18n.t('editor_item.btn_scope', { val: item.scope === 'scene' ? i18n.t('editor_item.scope_scene') : i18n.t('editor_item.scope_hotspot') })}</button>
             </div>
             <div class="editor-grid-2">
               <div class="editor-field">
-                <label>觸發次數 (0 = 無限次)</label>
+                <label>${i18n.t('editor_item.label_triggers')}</label>
                 <input id="ed-decor-triggers" class="pixel-input" type="number" min="0" step="1" value="${Math.max(0, Math.round(Number(item.triggerCount ?? 1)))}" />
               </div>
               <div class="editor-field">
-                <label>持續階段 (0 = 不限階段)</label>
+                <label>${i18n.t('editor_item.label_duration')}</label>
                 <input id="ed-decor-duration" class="pixel-input" type="number" min="0" step="1" value="${Math.max(0, Math.round(Number(item.durationPhases ?? 1)))}" />
               </div>
             </div>
             <div class="editor-section-title">
-              <span>特質變化（與角色加法，預設 0, 0）</span>
-              <button type="button" id="btn-reset-decor-traits" class="pixel-btn small secondary">歸零</button>
+              <span>${i18n.t('editor_item.sec_trait_delta')}</span>
+              <button type="button" id="btn-reset-decor-traits" class="pixel-btn small secondary">${i18n.t('editor_item.btn_zero')}</button>
             </div>
             <div class="quadrant-trio-grid">
               <div class="quadrant-card">
                 <div class="quadrant-pad-stage">
-                  <span class="quadrant-axis-ext top">坦率</span>
-                  <span class="quadrant-axis-ext left">弱氣</span>
+                  <span class="quadrant-axis-ext top">${i18n.t('dev_tools.trait_personality_top')}</span>
+                  <span class="quadrant-axis-ext left">${i18n.t('dev_tools.trait_personality_left')}</span>
                   <div id="decor-personality-pad" class="xy-pad-box compact-pad">
                     <div class="xy-axis-h"></div>
                     <div class="xy-axis-v"></div>
                     <div id="decor-personality-reticle" class="xy-reticle" style="left:${pPos.left}%; top:${pPos.top}%;"></div>
                   </div>
-                  <span class="quadrant-axis-ext right">強勢</span>
-                  <span class="quadrant-axis-ext bottom">掩飾</span>
+                  <span class="quadrant-axis-ext right">${i18n.t('dev_tools.trait_personality_right')}</span>
+                  <span class="quadrant-axis-ext bottom">${i18n.t('dev_tools.trait_personality_bottom')}</span>
                 </div>
                 <div id="decor-personality-readout" class="quadrant-sub-readout">
-                  性格 (${Number(pDelta[0]).toFixed(2)}, ${Number(pDelta[1]).toFixed(2)})
+                  ${i18n.t('editor_item.axis_personality')} (${Number(pDelta[0]).toFixed(2)}, ${Number(pDelta[1]).toFixed(2)})
                 </div>
               </div>
               <div class="quadrant-card">
                 <div class="quadrant-pad-stage">
-                  <span class="quadrant-axis-ext top">外向</span>
-                  <span class="quadrant-axis-ext left">嗜睡</span>
+                  <span class="quadrant-axis-ext top">${i18n.t('dev_tools.trait_lifestyle_top')}</span>
+                  <span class="quadrant-axis-ext left">${i18n.t('dev_tools.trait_lifestyle_left')}</span>
                   <div id="decor-lifestyle-pad" class="xy-pad-box compact-pad">
                     <div class="xy-axis-h"></div>
                     <div class="xy-axis-v"></div>
                     <div id="decor-lifestyle-reticle" class="xy-reticle" style="left:${lPos.left}%; top:${lPos.top}%;"></div>
                   </div>
-                  <span class="quadrant-axis-ext right">夜貓</span>
-                  <span class="quadrant-axis-ext bottom">內向</span>
+                  <span class="quadrant-axis-ext right">${i18n.t('dev_tools.trait_lifestyle_right')}</span>
+                  <span class="quadrant-axis-ext bottom">${i18n.t('dev_tools.trait_lifestyle_bottom')}</span>
                 </div>
                 <div id="decor-lifestyle-readout" class="quadrant-sub-readout">
-                  作息 (${Number(lDelta[0]).toFixed(2)}, ${Number(lDelta[1]).toFixed(2)})
+                  ${i18n.t('editor_item.axis_lifestyle')} (${Number(lDelta[0]).toFixed(2)}, ${Number(lDelta[1]).toFixed(2)})
                 </div>
               </div>
               <div class="quadrant-card">
                 <div class="quadrant-pad-stage">
-                  <span class="quadrant-axis-ext top">敏感</span>
-                  <span class="quadrant-axis-ext left">純潔</span>
+                  <span class="quadrant-axis-ext top">${i18n.t('dev_tools.trait_libido_top')}</span>
+                  <span class="quadrant-axis-ext left">${i18n.t('dev_tools.trait_libido_left')}</span>
                   <div id="decor-libido-pad" class="xy-pad-box compact-pad">
                     <div class="xy-axis-h"></div>
                     <div class="xy-axis-v"></div>
                     <div id="decor-libido-reticle" class="xy-reticle" style="left:${dPos.left}%; top:${dPos.top}%;"></div>
                   </div>
-                  <span class="quadrant-axis-ext right">淫亂</span>
-                  <span class="quadrant-axis-ext bottom">冷感</span>
+                  <span class="quadrant-axis-ext right">${i18n.t('dev_tools.trait_libido_right')}</span>
+                  <span class="quadrant-axis-ext bottom">${i18n.t('dev_tools.trait_libido_bottom')}</span>
                 </div>
                 <div id="decor-libido-readout" class="quadrant-sub-readout">
-                  情慾 (${Number(dDelta[0]).toFixed(2)}, ${Number(dDelta[1]).toFixed(2)})
+                  ${i18n.t('editor_item.axis_libido')} (${Number(dDelta[0]).toFixed(2)}, ${Number(dDelta[1]).toFixed(2)})
                 </div>
               </div>
             </div>
             <div class="editor-grid-2">
-              <div class="editor-field"><label>熟練度變化 [+-]</label><input id="ed-decor-exp-flat" class="pixel-input" type="number" step="1" value="${Math.round(Number(item.expDeltaFlat ?? 0))}" /></div>
-              <div class="editor-field"><label>熟練度變化 [+-]%</label><input id="ed-decor-exp-pct" class="pixel-input" type="number" step="1" value="${Math.round(Number(item.expDeltaPct ?? 0))}" /></div>
-              <div class="editor-field"><label>察覺度變化 [+-]</label><input id="ed-decor-aw-flat" class="pixel-input" type="number" step="1" value="${Math.round(Number(item.awarenessDeltaFlat ?? 0))}" /></div>
-              <div class="editor-field"><label>察覺度變化 [+-]%</label><input id="ed-decor-aw-pct" class="pixel-input" type="number" step="1" value="${Math.round(Number(item.awarenessDeltaPct ?? 0))}" /></div>
+              <div class="editor-field"><label>${i18n.t('editor_item.label_exp_flat')}</label><input id="ed-decor-exp-flat" class="pixel-input" type="number" step="1" value="${Math.round(Number(item.expDeltaFlat ?? 0))}" /></div>
+              <div class="editor-field"><label>${i18n.t('editor_item.label_exp_pct')}</label><input id="ed-decor-exp-pct" class="pixel-input" type="number" step="1" value="${Math.round(Number(item.expDeltaPct ?? 0))}" /></div>
+              <div class="editor-field"><label>${i18n.t('editor_item.label_aw_flat')}</label><input id="ed-decor-aw-flat" class="pixel-input" type="number" step="1" value="${Math.round(Number(item.awarenessDeltaFlat ?? 0))}" /></div>
+              <div class="editor-field"><label>${i18n.t('editor_item.label_aw_pct')}</label><input id="ed-decor-aw-pct" class="pixel-input" type="number" step="1" value="${Math.round(Number(item.awarenessDeltaPct ?? 0))}" /></div>
             </div>
             <details class="vocab-accordion char-accordion" data-sec="decor_actions" ${this.expandedCharSections.has('decor_actions') ? 'open' : ''}>
               <summary class="vocab-accordion-summary">
-                <span>行動清單</span>
+                <span>${i18n.t('editor_item.sec_actions')}</span>
                 <span>(${(item.actionList || []).length}) ▾</span>
               </summary>
               <div class="vocab-accordion-body">
                 ${actionRowsHtml}
-                <button type="button" id="btn-add-decor-act" class="pixel-btn small secondary full-width">+ 新增行動</button>
+                <button type="button" id="btn-add-decor-act" class="pixel-btn small secondary full-width">${i18n.t('editor_item.btn_add_action')}</button>
               </div>
             </details>
           </div>
@@ -5073,7 +5088,7 @@ export class CodexVisualEditor {
       soundFX.playClick();
       syncFromForm();
       this.openTargetChecklistModal({
-        title: `可放入熱區類型 — ${i18n.resolve(item.name) || item.id}`,
+        title: i18n.t('editor_item.modal_hs_types_title', { name: i18n.resolve(item.name) || item.id }),
         selectedIds: item.allowedHotspotTypes || [],
         onlyCategoryIds: ['hotspots'],
         onConfirm: (nextIds) => {
@@ -5107,9 +5122,9 @@ export class CodexVisualEditor {
       });
     };
 
-    bindDecorQuadrantPad('#decor-personality-pad', '#decor-personality-reticle', '#decor-personality-readout', '性格', 'personality');
-    bindDecorQuadrantPad('#decor-lifestyle-pad', '#decor-lifestyle-reticle', '#decor-lifestyle-readout', '作息', 'lifestyle');
-    bindDecorQuadrantPad('#decor-libido-pad', '#decor-libido-reticle', '#decor-libido-readout', '情慾', 'libido');
+    bindDecorQuadrantPad('#decor-personality-pad', '#decor-personality-reticle', '#decor-personality-readout', i18n.t('editor_item.axis_personality'), 'personality');
+    bindDecorQuadrantPad('#decor-lifestyle-pad', '#decor-lifestyle-reticle', '#decor-lifestyle-readout', i18n.t('editor_item.axis_lifestyle'), 'lifestyle');
+    bindDecorQuadrantPad('#decor-libido-pad', '#decor-libido-reticle', '#decor-libido-readout', i18n.t('editor_item.axis_libido'), 'libido');
 
     container.querySelector('#btn-reset-decor-traits')?.addEventListener('click', () => {
       soundFX.playClick();

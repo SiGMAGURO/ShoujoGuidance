@@ -827,13 +827,13 @@ export function deriveCharacterStatsFromQuadrants(st, actionCardsMap = null) {
 }
 
 export const GARMENT_STYLES = [
-  { id: 'button_front', label: '前開排扣式 (button_front)' },
-  { id: 'ribbon_tie', label: '緞帶綁結式 (ribbon_tie)' },
-  { id: 'pullover', label: '套頭／套穿式 (pullover)' },
-  { id: 'elastic_waist', label: '鬆緊／抽繩褲裙式 (elastic_waist)' },
-  { id: 'zipper', label: '拉鍊式 (zipper)' },
-  { id: 'back_clasp', label: '背後搭扣式 (back_clasp)' },
-  { id: 'front_clasp', label: '前扣式 (front_clasp)' }
+  { id: 'button_front', label: 'button_front' },
+  { id: 'ribbon_tie', label: 'ribbon_tie' },
+  { id: 'pullover', label: 'pullover' },
+  { id: 'elastic_waist', label: 'elastic_waist' },
+  { id: 'zipper', label: 'zipper' },
+  { id: 'back_clasp', label: 'back_clasp' },
+  { id: 'front_clasp', label: 'front_clasp' }
 ];
 
 export const GARMENT_STYLE_SET = new Set(GARMENT_STYLES.map((s) => s.id));
@@ -862,6 +862,24 @@ export class DataLoader {
   vocab = this.getEmptyVocab();
   targets = { id: 'default_targets', categories: [] };
   templates = this.getEmptyTemplates();
+  /** @type {((key: string, params?: Record<string, any>) => string) | null} */
+  _t = null;
+
+  t(key, fallback = '', params = undefined) {
+    if (typeof this._t === 'function') {
+      const res = this._t(key, params);
+      if (res && res !== key) return res;
+    }
+    if (!params) return fallback || key;
+    return String(fallback || key).replace(/\{([^}]+)\}/g, (m, k) => (k in params ? String(params[k]) : m));
+  }
+
+  getGarmentStyles() {
+    return GARMENT_STYLES.map((s) => ({
+      id: s.id,
+      label: this.t(`data_enum.garment_style_${s.id}`, s.id)
+    }));
+  }
 
   getEmptyVocab() {
     return {
@@ -973,88 +991,72 @@ export class DataLoader {
     return [
       {
         field: 'ageStage',
-        label: '年齡區段',
+        label: this.t('data_enum.cond_age_stage', 'ageStage'),
         type: 'int',
         options: [
-          { value: 0, label: '0 - 年幼 (<14)' },
-          { value: 1, label: '1 - 青澀 (14~17)' },
-          { value: 2, label: '2 - 妙齡 (18~24)' },
-          { value: 3, label: '3 - 成熟 (25+)' }
+          { value: 0, label: this.t('data_enum.cond_age_0', '0 (<14)') },
+          { value: 1, label: this.t('data_enum.cond_age_1', '1 (14~17)') },
+          { value: 2, label: this.t('data_enum.cond_age_2', '2 (18~24)') },
+          { value: 3, label: this.t('data_enum.cond_age_3', '3 (25+)') }
         ]
       },
       {
         field: 'skinTone',
-        label: '膚色階級',
+        label: this.t('data_enum.cond_skin_tone', 'skinTone'),
         type: 'int',
-        options: [
-          { value: 0, label: '0 - 白皙' },
-          { value: 1, label: '1 - 粉潤' },
-          { value: 2, label: '2 - 麥色' },
-          { value: 3, label: '3 - 黝黑' }
-        ]
+        options: [0, 1, 2, 3].map((v) => ({
+          value: v,
+          label: `${v} - ${this.getSkinToneLabel(v)}`
+        }))
       },
       {
         field: 'breastSize',
-        label: '乳房尺寸',
+        label: this.t('data_enum.cond_breast_size', 'breastSize'),
         type: 'int',
-        options: [
-          { value: 0, label: '0 - 平坦' },
-          { value: 1, label: '1 - 偏小' },
-          { value: 2, label: '2 - 適中' },
-          { value: 3, label: '3 - 豐滿' },
-          { value: 4, label: '4 - 巨乳' }
-        ]
+        options: [0, 1, 2, 3, 4].map((v) => ({
+          value: v,
+          label: this.t(`data_enum.cond_breast_${v}`, String(v))
+        }))
       },
       {
         field: 'nippleAppearance',
-        label: '乳頭外觀',
+        label: this.t('data_enum.cond_nipple_app', 'nippleAppearance'),
         type: 'int',
-        options: [
-          { value: -1, label: '-1 - 陷沒乳頭' },
-          { value: 0, label: '0 - 粉嫩小巧' },
-          { value: 1, label: '1 - 飽滿紅潤' },
-          { value: 2, label: '2 - 挺立敏銳' },
-          { value: 3, label: '3 - 深色肥大' }
-        ]
+        options: [-1, 0, 1, 2, 3].map((v) => ({
+          value: v,
+          label: this.t(`data_enum.cond_nipple_${v}`, String(v))
+        }))
       },
       {
         field: 'labiaAppearance',
-        label: '陰唇外觀',
+        label: this.t('data_enum.cond_labia_app', 'labiaAppearance'),
         type: 'int',
-        options: [
-          { value: 0, label: '0 - 一線天' },
-          { value: 1, label: '1 - 緊緻微露' },
-          { value: 2, label: '2 - 柔嫩外翻' },
-          { value: 3, label: '3 - 飽滿深色' }
-        ]
+        options: [0, 1, 2, 3].map((v) => ({
+          value: v,
+          label: this.t(`data_enum.cond_labia_${v}`, String(v))
+        }))
       },
       {
         field: 'vaginaState',
-        label: '小穴狀態',
+        label: this.t('data_enum.cond_vagina_state', 'vaginaState'),
         type: 'int',
-        options: [
-          { value: 0, label: '0 - 乾燥' },
-          { value: 1, label: '1 - 溼潤' },
-          { value: 2, label: '2 - 流水' },
-          { value: 3, label: '3 - 氾濫' },
-          { value: 4, label: '4 - 噴濺' }
-        ]
+        options: [0, 1, 2, 3, 4].map((v) => ({
+          value: v,
+          label: this.t(`data_enum.cond_vagina_${v}`, String(v))
+        }))
       },
       {
         field: 'hymenStage',
-        label: '處女膜階段',
+        label: this.t('data_enum.cond_hymen_stage', 'hymenStage'),
         type: 'int',
-        options: [
-          { value: 0, label: '0 - 已貫穿' },
-          { value: 1, label: '1 - 撕裂' },
-          { value: 2, label: '2 - 撐薄' },
-          { value: 3, label: '3 - 邊緣蹭白' },
-          { value: 4, label: '4 - 完整無損' }
-        ]
+        options: [0, 1, 2, 3, 4].map((v) => ({
+          value: v,
+          label: this.t(`data_enum.cond_hymen_${v}`, String(v))
+        }))
       },
       {
         field: 'personalityZoneX',
-        label: '性格分區X',
+        label: this.t('data_enum.cond_personality_x', 'personalityZoneX'),
         type: 'enum',
         options: this.getPersonalityAxisDefs().xBands.map((b) => ({
           value: b.id,
@@ -1063,7 +1065,7 @@ export class DataLoader {
       },
       {
         field: 'personalityZoneY',
-        label: '性格分區Y',
+        label: this.t('data_enum.cond_personality_y', 'personalityZoneY'),
         type: 'enum',
         options: this.getPersonalityAxisDefs().yBands.map((b) => ({
           value: b.id,
@@ -1072,7 +1074,7 @@ export class DataLoader {
       },
       {
         field: 'bodyShapeZone',
-        label: '身材九宮格',
+        label: this.t('data_enum.cond_body_shape', 'bodyShapeZone'),
         type: 'enum',
         options: this.getBodyShapeZoneDefs().map((z) => ({
           value: z.id,
@@ -1081,7 +1083,7 @@ export class DataLoader {
       },
       {
         field: 'awareness',
-        label: '異常察覺度 (0~100)',
+        label: this.t('data_enum.cond_awareness', 'awareness (0~100)'),
         type: 'int',
         min: 0,
         max: 100,
@@ -1089,7 +1091,7 @@ export class DataLoader {
       },
       {
         field: 'acceptance',
-        label: '心理接受度 (-100~100)',
+        label: this.t('data_enum.cond_acceptance', 'acceptance (-100~100)'),
         type: 'int',
         min: -100,
         max: 100,
@@ -1097,7 +1099,7 @@ export class DataLoader {
       },
       {
         field: 'sourceForce',
-        label: '來源力度 (0~10)',
+        label: this.t('data_enum.cond_source_force', 'sourceForce (0~10)'),
         type: 'int',
         min: 0,
         max: 10,
@@ -1105,35 +1107,34 @@ export class DataLoader {
       },
       {
         field: 'phase',
-        label: '時間階段 (1~6)',
+        label: this.t('data_enum.cond_phase', 'phase (1~6)'),
         type: 'int',
-        options: [
-          { value: 1, label: '1 - 清晨' },
-          { value: 2, label: '2 - 上午' },
-          { value: 3, label: '3 - 午後' },
-          { value: 4, label: '4 - 黃昏' },
-          { value: 5, label: '5 - 夜晚' },
-          { value: 6, label: '6 - 深夜' }
-        ]
+        options: [1, 2, 3, 4, 5, 6].map((p) => ({
+          value: p,
+          label: this.t(`data_enum.cond_phase_${p}`, String(p))
+        }))
       },
       {
         field: 'costumeState',
-        label: '服飾狀態',
+        label: this.t('data_enum.cond_costume_state', 'costumeState'),
         type: 'enum',
         options: [
-          { value: 'costume_top_worn', label: '上衣-穿著' },
-          { value: 'costume_top_none', label: '上衣-無穿著' },
-          { value: 'costume_bottom_worn', label: '下裝-穿著' },
-          { value: 'costume_bottom_none', label: '下裝-無穿著' },
-          { value: 'costume_bra_worn', label: '內衣-穿著' },
-          { value: 'costume_bra_none', label: '內衣-無穿著' },
-          { value: 'costume_panties_worn', label: '內褲-穿著' },
-          { value: 'costume_panties_none', label: '內褲-無穿著' }
-        ]
+          'costume_top_worn',
+          'costume_top_none',
+          'costume_bottom_worn',
+          'costume_bottom_none',
+          'costume_bra_worn',
+          'costume_bra_none',
+          'costume_panties_worn',
+          'costume_panties_none'
+        ].map((v) => ({
+          value: v,
+          label: this.t(`data_enum.cond_${v}`, v)
+        }))
       },
       {
         field: 'sceneCharCount',
-        label: '場景人數 (1~20)',
+        label: this.t('data_enum.cond_scene_char_count', 'sceneCharCount (1~20)'),
         type: 'int',
         min: 1,
         max: 20,
@@ -1141,7 +1142,9 @@ export class DataLoader {
       },
       ...EVENT_IDS.map((ev) => ({
         field: `hotspotLv:${ev}`,
-        label: `熱區-${this.getVocabTerm('events', ev) || ev}lv (0~4)`,
+        label: this.t('data_enum.cond_hotspot_lv', `hotspotLv:${ev} (0~4)`, {
+          event: this.getVocabTerm('events', ev) || ev
+        }),
         type: 'int',
         min: 0,
         max: 4,
@@ -1155,14 +1158,14 @@ export class DataLoader {
    */
   getBodyShapeZoneDefs() {
     const heightBands = [
-      { id: 'short', name: '嬌小', desc: '80~147cm', sampleH: 130 },
-      { id: 'medium', name: '適中', desc: '148~162cm', sampleH: 155 },
-      { id: 'tall', name: '高䠷', desc: '163~200cm', sampleH: 170 }
+      { id: 'short', name: this.t('data_enum.body_height_short', 'short'), desc: '80~147cm', sampleH: 130 },
+      { id: 'medium', name: this.t('data_enum.body_height_medium', 'medium'), desc: '148~162cm', sampleH: 155 },
+      { id: 'tall', name: this.t('data_enum.body_height_tall', 'tall'), desc: '163~200cm', sampleH: 170 }
     ];
     const bmiBands = [
-      { id: 'slim', name: '輕盈', desc: 'BMI<18.0', sampleBmi: 16.5 },
-      { id: 'balanced', name: '勻稱', desc: '18.0<=BMI<22.0', sampleBmi: 20.0 },
-      { id: 'plump', name: '豐腴', desc: 'BMI>=22.0', sampleBmi: 24.0 }
+      { id: 'slim', name: this.t('data_enum.body_bmi_slim', 'slim'), desc: 'BMI<18.0', sampleBmi: 16.5 },
+      { id: 'balanced', name: this.t('data_enum.body_bmi_balanced', 'balanced'), desc: '18.0<=BMI<22.0', sampleBmi: 20.0 },
+      { id: 'plump', name: this.t('data_enum.body_bmi_plump', 'plump'), desc: 'BMI>=22.0', sampleBmi: 24.0 }
     ];
 
     const zones = [];
@@ -1189,14 +1192,14 @@ export class DataLoader {
   getPersonalityAxisDefs() {
     return {
       xBands: [
-        { id: 'weak', name: '弱氣', min: -1.0, max: -0.25, sample: -0.65 },
-        { id: 'mid', name: '平和', min: -0.4, max: 0.4, sample: 0 },
-        { id: 'strong', name: '強氣', min: 0.25, max: 1.0, sample: 0.65 }
+        { id: 'weak', name: this.t('data_enum.pers_x_weak', 'weak'), min: -1.0, max: -0.25, sample: -0.65 },
+        { id: 'mid', name: this.t('data_enum.pers_x_mid', 'mid'), min: -0.4, max: 0.4, sample: 0 },
+        { id: 'strong', name: this.t('data_enum.pers_x_strong', 'strong'), min: 0.25, max: 1.0, sample: 0.65 }
       ],
       yBands: [
-        { id: 'hide', name: '掩飾', min: -1.0, max: -0.25, sample: -0.65 },
-        { id: 'neutral', name: '自然', min: -0.4, max: 0.4, sample: 0 },
-        { id: 'frank', name: '坦率', min: 0.25, max: 1.0, sample: 0.65 }
+        { id: 'hide', name: this.t('data_enum.pers_y_hide', 'hide'), min: -1.0, max: -0.25, sample: -0.65 },
+        { id: 'neutral', name: this.t('data_enum.pers_y_neutral', 'neutral'), min: -0.4, max: 0.4, sample: 0 },
+        { id: 'frank', name: this.t('data_enum.pers_y_frank', 'frank'), min: 0.25, max: 1.0, sample: 0.65 }
       ]
     };
   }
@@ -1558,7 +1561,8 @@ export class DataLoader {
 
   getSkinToneLabel(val) {
     const idx = this.normalizeSkinTone(val);
-    return ['白皙', '粉潤', '麥色', '黝黑'][idx] || '粉潤';
+    const fallbacks = ['白皙', '粉潤', '麥色', '黝黑'];
+    return this.t(`data_enum.skin_tone_${idx}`, fallbacks[idx] || '粉潤');
   }
 
   /**
@@ -1605,19 +1609,11 @@ export class DataLoader {
         if (typeof hit.label === 'string') return hit.label;
         return hit.label['zh-TW'] || Object.values(hit.label).find(Boolean) || String(key);
       }
-      const eventDefaults = {
-        sleep: '睡眠',
-        meal: '用餐',
-        wash: '盥洗',
-        outing: '外出',
-        social: '社交',
-        lewd: '色色'
-      };
       const arr = this.vocab?.events?.[String(key)];
       if (Array.isArray(arr) && arr.length > 0) {
         return random ? arr[Math.floor(Math.random() * arr.length)] : arr[0];
       }
-      return eventDefaults[String(key)] || String(key);
+      return this.t(`data_enum.event_${key}`, String(key));
     }
     const catMap = this.vocab?.[category];
     const arr = catMap?.[String(key)];

@@ -146,6 +146,7 @@ export class StorageManager {
         'item_cloth_elena_pj_bottom'
       ],
       unlockedAchievements: [],
+      disabledAchievementRewards: [],
       achievementProgress: {
         observeParts: 0,
         lewdActions: 0
@@ -531,6 +532,7 @@ export class StorageManager {
           new Set([...def.unlockedItemCards, ...(parsed.unlockedItemCards || [])])
         ),
         unlockedAchievements: Array.from(new Set([...(parsed.unlockedAchievements || [])])),
+        disabledAchievementRewards: Array.from(new Set([...(parsed.disabledAchievementRewards || [])])),
         achievementProgress: {
           ...def.achievementProgress,
           ...(parsed.achievementProgress && typeof parsed.achievementProgress === 'object' ? parsed.achievementProgress : {})
@@ -601,6 +603,7 @@ export class StorageManager {
     const next = {
       ...base,
       unlockedAchievements: [],
+      disabledAchievementRewards: [],
       achievementProgress: {
         observeParts: 0,
         lewdActions: 0

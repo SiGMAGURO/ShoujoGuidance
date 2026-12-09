@@ -832,12 +832,13 @@ export class I18nManager {
     const resolveDataField = (key) => {
       if (key === 'charName' || key === '角色名稱') return this.resolve(charDef?.name);
       if (key === 'otherChar' || key === '在場其他角色') {
+        const fallbackOther = this.t('narrative_fallbacks.other_char');
         const others = Array.isArray(resolvedCtx.otherChars) ? resolvedCtx.otherChars : [];
         if (others.length > 0) {
           const picked = others[Math.floor(this.rand() * others.length)];
-          return typeof picked === 'string' ? picked : this.resolve(picked?.name) || '旁人';
+          return typeof picked === 'string' ? picked : this.resolve(picked?.name) || fallbackOther;
         }
-        return '旁人';
+        return fallbackOther;
       }
       if (key === 'age' || key === '年齡') return StorageManager.formatDisplayAge(stats?.age);
       if (key === 'skinTone' || key === '膚色') return gameData.getSkinToneLabel(stats?.skinTone);
@@ -845,47 +846,47 @@ export class I18nManager {
         if (resolvedCtx.topItemName) return resolvedCtx.topItemName;
         const topId = stats?.equippedCostumes?.top;
         const topCard = topId ? gameData.itemCards?.get(topId) : null;
-        return (topCard ? this.resolve(topCard.name) : '') || '上衣';
+        return (topCard ? this.resolve(topCard.name) : '') || this.t('narrative_fallbacks.top_item');
       }
       if (key === 'bottomItem' || key === '道具-下裝') {
         if (resolvedCtx.bottomItemName) return resolvedCtx.bottomItemName;
         const bottomId = stats?.equippedCostumes?.bottom;
         const bottomCard = bottomId ? gameData.itemCards?.get(bottomId) : null;
-        return (bottomCard ? this.resolve(bottomCard.name) : '') || '下裝';
+        return (bottomCard ? this.resolve(bottomCard.name) : '') || this.t('narrative_fallbacks.bottom_item');
       }
       if (key === 'braItem' || key === '道具-內衣') {
         if (resolvedCtx.braItemName) return resolvedCtx.braItemName;
         const braId = stats?.equippedCostumes?.bra;
         const braCard = braId ? gameData.itemCards?.get(braId) : null;
-        return (braCard ? this.resolve(braCard.name) : '') || '內衣';
+        return (braCard ? this.resolve(braCard.name) : '') || this.t('narrative_fallbacks.bra_item');
       }
       if (key === 'pantiesItem' || key === '道具-內褲') {
         if (resolvedCtx.pantiesItemName) return resolvedCtx.pantiesItemName;
         const pantiesId = stats?.equippedCostumes?.panties;
         const pantiesCard = pantiesId ? gameData.itemCards?.get(pantiesId) : null;
-        return (pantiesCard ? this.resolve(pantiesCard.name) : '') || '內褲';
+        return (pantiesCard ? this.resolve(pantiesCard.name) : '') || this.t('narrative_fallbacks.panties_item');
       }
       if (key === 'toyItem' || key === '道具-玩具' || key === '玩具名稱') {
         return (
           resolvedCtx.toyItemName ||
           this.pickConditionalVocab('noun', 'masturbation_insert', stats, resolvedCtx) ||
-          '手指'
+          this.t('narrative_fallbacks.toy_item')
         );
       }
       if (key === 'decorItem' || key === '道具-擺設') {
-        return resolvedCtx.decorItemName || '擺設';
+        return resolvedCtx.decorItemName || this.t('narrative_fallbacks.decor_item');
       }
       if (key === 'hotspotName' || key === '熱區名稱') {
         return (
           resolvedCtx.decorHotspotName ||
           (resolvedCtx.hotspot ? this.resolve(resolvedCtx.hotspot.name) : '') ||
-          '附近'
+          this.t('narrative_fallbacks.hotspot_name')
         );
       }
       if (key === 'stripMethod' || key === '道具脫下方式') {
-        return resolvedCtx.stripMethod || this.pickConditionalVocab('verb', '$item_strip', stats, resolvedCtx) || '褪下';
+        return resolvedCtx.stripMethod || this.pickConditionalVocab('verb', '$item_strip', stats, resolvedCtx) || this.t('narrative_fallbacks.strip_method');
       }
-      if (key === 'useMethod' || key === '道具使用方式') return resolvedCtx.useMethod || '前後抽送';
+      if (key === 'useMethod' || key === '道具使用方式') return resolvedCtx.useMethod || this.t('narrative_fallbacks.use_method');
       return '';
     };
 
@@ -979,3 +980,4 @@ export class I18nManager {
 }
 
 export const i18n = new I18nManager();
+gameData._t = (key, params) => i18n.t(key, params);

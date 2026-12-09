@@ -1843,9 +1843,49 @@ body {
 .codex-card-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   font-size: 0.84rem;
   gap: 6px;
+}
+
+.codex-card.ach-card {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ach-card-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.codex-card-status-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ach-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.ach-card-actions .pixel-btn.small {
+  padding: 2px 6px;
+  font-size: 0.7rem;
+}
+
+.ach-toggle-reward-btn.is-disabled-reward {
+  background: #d8c6a6;
+  color: var(--text-muted);
 }
 
 .save-slot-time,
@@ -2012,6 +2052,8 @@ body {
   padding: 7px 14px;
   font-size: 0.8rem;
   font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-line;
   pointer-events: none;
 }
 

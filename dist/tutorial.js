@@ -470,7 +470,7 @@ export class TutorialController {
       // 41: 任選一張干涉行動卡
       {
         id: '41_pick_intervene_card',
-        targets: () => qAll('.intervene-hand-card'),
+        targets: () => elArr(q('.intervene-hand-grid')),
         passiveTargets: () => elArr(consoleFrame()),
         hintKey: 'tutorial.hint_pick_intervene_card',
         continueEnabled: false
