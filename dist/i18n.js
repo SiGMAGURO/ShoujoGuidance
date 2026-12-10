@@ -263,6 +263,8 @@ export class I18nManager {
             ];
           })(),
       sceneCharCount: Math.max(1, Math.round(Number(context?.sceneCharCount ?? 1))),
+      prevPhaseKeyword: Array.isArray(context?.prevPhaseKeywords) ? context.prevPhaseKeywords : [],
+      prevPhaseActionId: Array.isArray(context?.prevPhaseActionIds) ? context.prevPhaseActionIds : [],
       personalityX: (stats?.personality?.[0] ?? 0) >= 0 ? 1 : 0,
       personalityY: (stats?.personality?.[1] ?? 0) >= 0 ? 1 : 0
     };
@@ -285,6 +287,7 @@ export class I18nManager {
       const expected = cond.value;
       if (Array.isArray(actual)) {
         if (cond.op === '=') return actual.map(String).includes(String(expected));
+        if (cond.op === '!=') return !actual.map(String).includes(String(expected));
         return false;
       }
       if (cond.op === '=') return String(actual) === String(expected) || Number(actual) === Number(expected);

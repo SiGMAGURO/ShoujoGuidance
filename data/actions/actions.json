@@ -607,6 +607,11 @@
         "field": "phase",
         "op": "<=",
         "value": 4
+      },
+      {
+        "field": "prevPhaseKeyword",
+        "op": "!=",
+        "value": "sleep"
       }
     ]
   },
@@ -649,6 +654,11 @@
         "field": "phase",
         "op": ">=",
         "value": 5
+      },
+      {
+        "field": "prevPhaseKeyword",
+        "op": "!=",
+        "value": "sleep"
       }
     ]
   },
@@ -676,6 +686,7 @@
       "act_sleep_prepare",
       "act_sleep_cuddle"
     ],
+    "allowContinueFromPrevPhase": true,
     "templates": [
       [
         "tpl_act_sleep_deep_1",
@@ -961,6 +972,11 @@
         "field": "hotspotLv:wash",
         "op": ">=",
         "value": 3
+      },
+      {
+        "field": "prevPhaseKeyword",
+        "op": "!=",
+        "value": "wash"
       }
     ]
   },
@@ -1276,7 +1292,8 @@
         1,
         0
       ]
-    }
+    },
+    "allowContinueFromPrevPhase": true
   },
   {
     "id": "act_bath_wash_upper",
@@ -1358,7 +1375,8 @@
         1,
         0
       ]
-    }
+    },
+    "allowContinueFromPrevPhase": true
   },
   {
     "id": "act_bath_wash_lower",
@@ -1445,7 +1463,8 @@
         1,
         0
       ]
-    }
+    },
+    "allowContinueFromPrevPhase": true
   },
   {
     "id": "act_bath_explore_vagina",
@@ -1559,7 +1578,8 @@
       "bottom": "wear",
       "bra": "wear",
       "panties": "wear"
-    }
+    },
+    "allowContinueFromPrevPhase": true
   },
   {
     "id": "act_daily_dress_upper",
@@ -1699,7 +1719,14 @@
     ],
     "unlockCondition": {
       "type": "default"
-    }
+    },
+    "conditions": [
+      {
+        "field": "prevPhaseKeyword",
+        "op": "!=",
+        "value": "meal"
+      }
+    ]
   },
   {
     "id": "act_meal_eat",
@@ -1735,7 +1762,8 @@
     ],
     "unlockCondition": {
       "type": "default"
-    }
+    },
+    "allowContinueFromPrevPhase": true
   },
   {
     "id": "act_meal_chat",
@@ -1784,7 +1812,8 @@
         "op": ">=",
         "value": 1
       }
-    ]
+    ],
+    "allowContinueFromPrevPhase": true
   },
   {
     "id": "act_outing_prepare",
@@ -1819,7 +1848,17 @@
     ],
     "unlockCondition": {
       "type": "default"
-    }
+    },
+    "nextPhaseEventBias": {
+      "outing": 3.5
+    },
+    "conditions": [
+      {
+        "field": "prevPhaseKeyword",
+        "op": "!=",
+        "value": "outing"
+      }
+    ]
   },
   {
     "id": "act_outing_stroll",
@@ -1862,7 +1901,8 @@
     ],
     "unlockCondition": {
       "type": "default"
-    }
+    },
+    "allowContinueFromPrevPhase": true
   },
   {
     "id": "act_outing_together",
@@ -1910,7 +1950,8 @@
         "op": ">=",
         "value": 1
       }
-    ]
+    ],
+    "allowContinueFromPrevPhase": true
   },
   {
     "id": "act_social_greet",
@@ -3574,6 +3615,7 @@
     "level": 14,
     "keywords": [
       "mystic_force",
+      "lewd",
       "chest"
     ],
     "parentActions": [
@@ -3615,6 +3657,7 @@
     "level": 22,
     "keywords": [
       "mystic_force",
+      "lewd",
       "nipple",
       "chest"
     ],
@@ -3790,6 +3833,7 @@
     "level": 42,
     "keywords": [
       "mystic_force",
+      "lewd",
       "paizuri_action",
       "chest",
       "penis"
@@ -4070,6 +4114,7 @@
     "level": 16,
     "keywords": [
       "mystic_force",
+      "lewd",
       "thigh",
       "hips"
     ],
@@ -4116,6 +4161,7 @@
     "level": 18,
     "keywords": [
       "mystic_force",
+      "lewd",
       "masturbation_rub",
       "vagina"
     ],
@@ -4170,6 +4216,7 @@
     "level": 24,
     "keywords": [
       "mystic_force",
+      "lewd",
       "vagina",
       "labia_appearance"
     ],
@@ -4234,6 +4281,7 @@
     "level": 26,
     "keywords": [
       "mystic_force",
+      "lewd",
       "masturbation_rub",
       "vagina"
     ],
@@ -4530,6 +4578,7 @@
     "level": 44,
     "keywords": [
       "mystic_force",
+      "lewd",
       "oral_action",
       "mouth",
       "penis"
@@ -4760,6 +4809,7 @@
     "level": 50,
     "keywords": [
       "mystic_force",
+      "lewd",
       "intercrural_action",
       "thigh",
       "vagina",
@@ -5049,6 +5099,7 @@
     "level": 52,
     "keywords": [
       "mystic_force",
+      "lewd",
       "vagina"
     ],
     "parentActions": [
@@ -5361,6 +5412,7 @@
     "level": 60,
     "keywords": [
       "mystic_force",
+      "lewd",
       "vagina",
       "penis",
       "hymen"
@@ -6380,6 +6432,11 @@
         "field": "hotspotLv:wash",
         "op": ">=",
         "value": 1
+      },
+      {
+        "field": "prevPhaseActionId",
+        "op": "!=",
+        "value": "act_daily_toilet"
       }
     ]
   },
@@ -6708,5 +6765,214 @@
       "type": "default"
     },
     "conditions": []
+  },
+  {
+    "id": "act_after_bath_relax",
+    "name": {
+      "zh-TW": "浴後小憩",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "剛洗完澡後帶著體溫餘熱擦拭身體與放鬆歇息。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "sleep",
+      "skin",
+      "chest",
+      "hotspot_flat"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_after_bath_relax_1",
+        1.1
+      ],
+      [
+        "tpl_act_after_bath_relax_2",
+        1.0
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "prevPhaseKeyword",
+        "op": "=",
+        "value": "wash"
+      }
+    ],
+    "nextPhaseEventBias": {
+      "sleep": 1.5
+    }
+  },
+  {
+    "id": "act_after_bath_touch",
+    "name": {
+      "zh-TW": "浴後潮熱撫慰",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "趁著沐浴後的熱氣與微濕肌膚，忍不住撫摸自己敏感部位。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "lewd",
+    "level": 6,
+    "keywords": [
+      "lewd",
+      "masturbation_rub",
+      "nipple",
+      "vagina"
+    ],
+    "bodyParts": {
+      "nipple": [
+        2,
+        2
+      ],
+      "vagina": [
+        2,
+        2
+      ]
+    },
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_after_bath_touch_1",
+        1.1
+      ],
+      [
+        "tpl_act_after_bath_touch_2",
+        1.0
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "prevPhaseKeyword",
+        "op": "=",
+        "value": "wash"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_top_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bra_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_bottom_none"
+      },
+      {
+        "field": "costumeState",
+        "op": "=",
+        "value": "costume_panties_none"
+      }
+    ]
+  },
+  {
+    "id": "act_climax_afterglow_rest",
+    "name": {
+      "zh-TW": "高潮餘韻喘息",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "經歷劇烈高潮後的下一個階段，雙腿發軟且仍殘留喘息與迷離感。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "sleep",
+      "lewd",
+      "thigh",
+      "mouth",
+      "hotspot_flat"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_climax_afterglow_rest_1",
+        1.1
+      ],
+      [
+        "tpl_act_climax_afterglow_rest_2",
+        1.0
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "prevPhaseKeyword",
+        "op": "=",
+        "value": "climax_state"
+      }
+    ]
+  },
+  {
+    "id": "act_climax_tidy_clothes",
+    "name": {
+      "zh-TW": "事後整理衣物",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "description": {
+      "zh-TW": "高潮後掩飾潮紅並整理凌亂衣角與儀容。",
+      "ja-JP": "",
+      "en-US": ""
+    },
+    "actionType": "daily",
+    "level": 1,
+    "keywords": [
+      "social",
+      "meal",
+      "wash"
+    ],
+    "parentActions": [
+      "root"
+    ],
+    "templates": [
+      [
+        "tpl_act_climax_tidy_clothes_1",
+        1.1
+      ],
+      [
+        "tpl_act_climax_tidy_clothes_2",
+        1.0
+      ]
+    ],
+    "unlockCondition": {
+      "type": "default"
+    },
+    "conditions": [
+      {
+        "field": "prevPhaseKeyword",
+        "op": "=",
+        "value": "climax_state"
+      }
+    ]
   }
 ]

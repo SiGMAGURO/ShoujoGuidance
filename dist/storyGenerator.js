@@ -25,6 +25,8 @@ function createStoryRng(seed) {
 export function getStoryGoalPresets() {
   const goals = Array.from(gameData.actionCards.values()).filter((card) => {
     if (!card || !card.id) return false;
+    if (card.actionType === 'daily') return false;
+    if (Array.isArray(card.conditions) && card.conditions.some((c) => c?.field === 'prevPhaseKeyword')) return false;
     const kws = Array.isArray(card.keywords) ? card.keywords : [];
     return (
       kws.includes('climax_state') ||

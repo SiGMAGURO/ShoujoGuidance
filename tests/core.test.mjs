@@ -23,7 +23,18 @@ const {
   computeAwarenessDecay,
   getActionLevelMaxExp,
   computeActionExpGain,
-  applyActionExpProgress
+  computeImmoralAwarenessExpBonus,
+  computeIntervenePersonalityModifier,
+  computeInterveneLibidoSleepScale,
+  classifyExhibitionActionScope,
+  computeExhibitionSpawnMultiplier,
+  computeActionWitnessShockScale,
+  computeWitnessReactionOutcome,
+  updateRecentPartFocusWindow,
+  doesActionCardMatchFocusPart,
+  applyActionExpProgress,
+  computeOutingWearMultiplier,
+  computeDressRecoveryWeightMultiplier
 } = await import('../dist/dataLoader.js');
 const { I18nManager } = await import('../dist/i18n.js');
 const { computeForceMapLayout } = await import('../dist/mapLayout.js');
@@ -1192,6 +1203,129 @@ test('StoryGenerator: builds multi-act appreciation story and highlights impact 
   assert.ok(steps.some((s) => s.isClimax), 'should reach climax step');
   const impactHtml = formatImpactStoryHtml('小穴在高潮中劇烈痙攣');
   assert.ok(impactHtml.includes('impact-part') && impactHtml.includes('impact-climax'));
+});
+
+test('CostumeWeights: computeDressRecoveryWeightMultiplier favors modest bare chars & computeOutingWearMultiplier penalizes bare modest chars', () => {
+  const dressTopCard = { id: 'act_daily_dress_upper', costumeChanges: { top: 'wear', bra: 'wear' } };
+  const fullWear = { top: 't1', bottom: 'b1', bra: 'br1', panties: 'p1' };
+  const topless = { top: null, bottom: 'b1', bra: null, panties: 'p1' };
+
+  assert.equal(computeDressRecoveryWeightMultiplier(dressTopCard, fullWear, [0, -1], [-1, 0]), 1);
+  const modestBoost = computeDressRecoveryWeightMultiplier(dressTopCard, topless, [0, -1], [-1, 0]);
+  const lewdBoost = computeDressRecoveryWeightMultiplier(dressTopCard, topless, [0, 1], [1, 0]);
+  assert.ok(modestBoost > lewdBoost && modestBoost >= 3.5, `expected modestBoost (${modestBoost}) > lewdBoost (${lewdBoost})`);
+
+  const fullOuting = computeOutingWearMultiplier(fullWear, [0, -1], [-1, 0]);
+  const bareModestOuting = computeOutingWearMultiplier({ top: null, bottom: null, bra: null, panties: null }, [0, -1], [-1, 0]);
+  const bareLewdOuting = computeOutingWearMultiplier({ top: null, bottom: null, bra: null, panties: null }, [0, 1], [1, 0]);
+  assert.equal(fullOuting, 1);
+  assert.ok(bareModestOuting < 0.1 && bareLewdOuting > 1, `expected bareModestOuting=${bareModestOuting}, bareLewdOuting=${bareLewdOuting}`);
+});
+
+test('ActionContinuity: prevPhaseKeyword supports = and != operators in matchesVocabConditions', () => {
+  const i18n = new I18nManager();
+  const condNotSleep = [{ field: 'prevPhaseKeyword', op: '!=', value: 'sleep' }];
+  const condIsSleep = [{ field: 'prevPhaseKeyword', op: '=', value: 'sleep' }];
+
+  assert.equal(i18n.matchesVocabConditions(condNotSleep, {}, { prevPhaseKeywords: [] }), true);
+  assert.equal(i18n.matchesVocabConditions(condNotSleep, {}, { prevPhaseKeywords: ['sleep'] }), false);
+  assert.equal(i18n.matchesVocabConditions(condIsSleep, {}, { prevPhaseKeywords: ['sleep', 'chest'] }), true);
+  assert.equal(i18n.matchesVocabConditions(condIsSleep, {}, { prevPhaseKeywords: ['outing'] }), false);
+});
+
+test('ImmoralBonus: computeImmoralAwarenessExpBonus grants overflow over 50% awareness', () => {
+  assert.deepEqual(computeImmoralAwarenessExpBonus(50, 20), { totalGain: 20, bonusPct: 0 });
+  assert.deepEqual(computeImmoralAwarenessExpBonus(75, 20), { totalGain: 25, bonusPct: 25 });
+  assert.deepEqual(computeImmoralAwarenessExpBonus(100, 20), { totalGain: 30, bonusPct: 50 });
+});
+
+test('PersonalityCurve: computeIntervenePersonalityModifier applies exponential curve for mystic and lewd', () => {
+  assert.equal(computeIntervenePersonalityModifier([-1, 0], 'daily'), 0);
+  assert.equal(computeIntervenePersonalityModifier([0, 0], 'mystic'), 0);
+  const weakMid = computeIntervenePersonalityModifier([-0.5, 0], 'mystic');
+  const weakMax = computeIntervenePersonalityModifier([-1, 0], 'mystic');
+  const strongMax = computeIntervenePersonalityModifier([1, 0], 'mystic');
+  assert.ok(weakMid > 0 && weakMax > weakMid * 2.5, `expected exponential growth: mid=${weakMid}, max=${weakMax}`);
+  assert.equal(weakMax, 0.18);
+  assert.equal(strongMax, -0.18);
+  assert.equal(computeIntervenePersonalityModifier([1, 0], 'lewd'), -0.1);
+});
+
+test('SleepLibidoScale: computeInterveneLibidoSleepScale scales pure/lewd across awake and sleeping', () => {
+  assert.equal(computeInterveneLibidoSleepScale([-1, 0], 'daily', false), 1);
+  assert.equal(computeInterveneLibidoSleepScale([-1, 0], 'mystic', false), 0.35);
+  assert.equal(computeInterveneLibidoSleepScale([0, 0], 'mystic', false), 1);
+  assert.equal(computeInterveneLibidoSleepScale([1, 0], 'mystic', false), 1.35);
+  assert.equal(computeInterveneLibidoSleepScale([-1, 0], 'mystic', true), 1.25);
+  assert.equal(computeInterveneLibidoSleepScale([1, 0], 'mystic', true), 1.4);
+});
+
+test('WitnessChain: orthogonal social/outdoor multipliers, shock scale, and continuous quadrant outcome', () => {
+  const socialLewdCard = {
+    id: 'custom_social_lewd',
+    actionType: 'lewd',
+    level: 30,
+    keywords: ['lewd', 'chest'],
+    conditions: [{ field: 'sceneCharCount', op: '>=', value: 2 }]
+  };
+  const outdoorLewdCard = {
+    id: 'custom_outdoor_lewd',
+    actionType: 'lewd',
+    level: 24,
+    keywords: ['lewd', 'outing'],
+    conditions: [{ field: 'hotspotLv:outing', op: '>=', value: 2 }]
+  };
+
+  assert.deepEqual(classifyExhibitionActionScope(socialLewdCard), { isSocialPublic: true, isOutdoor: false });
+  assert.deepEqual(classifyExhibitionActionScope(outdoorLewdCard), { isSocialPublic: false, isOutdoor: true });
+
+  // 內向(lifestyle[1]=-1)但坦率淫亂(personality[1]=1, libido[0]=1) -> 野外露出依然高倍率，社交露出較低
+  const introOutMult = computeExhibitionSpawnMultiplier(outdoorLewdCard, [0, 1], [0, -1], [1, 0]);
+  const introSocMult = computeExhibitionSpawnMultiplier(socialLewdCard, [0, 1], [0, -1], [1, 0]);
+  assert.equal(introOutMult, 2.5);
+  assert.ok(introOutMult > introSocMult, `outdoor (${introOutMult}) should exceed social (${introSocMult}) for introverted character`);
+
+  const baseCard = { id: 'mild_touch', actionType: 'lewd', level: 1, keywords: ['lewd'] };
+  const shockMild = computeActionWitnessShockScale(baseCard);
+  const shockSocial = computeActionWitnessShockScale(socialLewdCard);
+  assert.ok(shockSocial > shockMild, `shockSocial (${shockSocial}) should exceed shockMild (${shockMild})`);
+
+  // 淫亂但掩飾的旁觀者：同時提升察覺度與熟練度/lewd動量
+  const lewdHideWitness = { personality: [0, -1], libido: [1, 1] };
+  const pureActor = { personality: [0, -1], lifestyle: [0, -1], libido: [-1, 0] };
+  const out = computeWitnessReactionOutcome({
+    actorStats: pureActor,
+    witnessStats: lewdHideWitness,
+    card: socialLewdCard,
+    isClimax: false,
+    isOutdoorScene: false
+  });
+  assert.ok(out.witnessAwarenessDelta > 0 && out.witnessExpDelta > 0 && out.witnessLewdBias > 0);
+  assert.ok(out.actorAwarenessDelta > 0 && out.actorOutingBias === 0);
+});
+
+test('PartFocus: 10-entry sliding window switches focus at >=5 & >=+2 lead and matches action cards', () => {
+  let recent = [];
+  let focus = '';
+  // 先觀察 3 次 thigh、5 次 chest -> chest 5 vs thigh 3 (+2) 觸發更在意 chest
+  for (const p of ['thigh', 'thigh', 'thigh', 'chest', 'chest', 'chest', 'chest']) {
+    const r = updateRecentPartFocusWindow(recent, p, focus);
+    recent = r.recentParts;
+    focus = r.focusPart;
+    assert.equal(r.newlyFocusedPart, '');
+  }
+  const hitChest = updateRecentPartFocusWindow(recent, 'chest', focus);
+  assert.equal(hitChest.focusPart, 'chest');
+  assert.equal(hitChest.newlyFocusedPart, 'chest');
+
+  // 再多點 1 次 chest，已經是焦點不重複發通知
+  const repeatChest = updateRecentPartFocusWindow(hitChest.recentParts, 'chest', hitChest.focusPart);
+  assert.equal(repeatChest.newlyFocusedPart, '');
+  assert.equal(repeatChest.focusPart, 'chest');
+
+  assert.equal(doesActionCardMatchFocusPart({ keywords: ['chest', 'lewd'] }, 'chest'), true);
+  assert.equal(doesActionCardMatchFocusPart({ bodyParts: { chest: [2, 1] } }, 'chest'), true);
+  assert.equal(doesActionCardMatchFocusPart({ keywords: ['vagina'] }, 'chest'), false);
 });
 
 

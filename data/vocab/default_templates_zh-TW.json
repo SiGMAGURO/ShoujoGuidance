@@ -939,7 +939,7 @@
     {
       "id": "tpl_act_mystic_deep_oral_1",
       "type": "behavior",
-      "text": "{noun:mystic_force}將{adj:penis}的{noun:penis}推進{data:age}歲的{data:charName}{adj:mouth}的{noun:mouth}深處，{data:charName}{adv:intervene_attitude}地{verb:intervene_response}柱身{adv:oral_action}地{verb:oral_action}"
+      "text": "{data:age}歲的{data:charName}{adv:intervene_attitude}地{verb:intervene_response}{noun:mystic_force}將{adj:penis}的{noun:penis}頂入{adj:mouth}的{noun:mouth}深處，並{adv:oral_action}地{verb:oral_action}著"
     },
     {
       "id": "tpl_act_mystic_deep_oral_2",
@@ -1079,7 +1079,7 @@
     {
       "id": "tpl_act_mystic_break_hymen_1",
       "type": "behavior",
-      "text": "{noun:mystic_force}{adj:penis}的{noun:penis}抵在{data:age}歲的{data:charName}深處{adj:hymen}的{noun:hymen}上，一舉頂破貫穿並整根沒入{adj:vagina}的{noun:vagina}最深處"
+      "text": "{noun:mystic_force}將{adj:penis}的{noun:penis}抵在{data:charName}這{adj:hymen}的{data:age}歲{noun:hymen}上，一舉頂破貫穿並整根沒入{adj:vagina}的{noun:vagina}最深處"
     },
     {
       "id": "tpl_act_mystic_break_hymen_2",

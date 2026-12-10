@@ -362,7 +362,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 1,
-    "durationPhases": 3,
+    "durationPhases": 6,
     "traitDelta": {
       "personality": [
         0,
@@ -412,7 +412,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 1,
-    "durationPhases": 3,
+    "durationPhases": 8,
     "traitDelta": {
       "personality": [
         0,
@@ -462,7 +462,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 1,
-    "durationPhases": 2,
+    "durationPhases": 12,
     "traitDelta": {
       "personality": [
         0,
@@ -512,7 +512,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 1,
-    "durationPhases": 2,
+    "durationPhases": 12,
     "traitDelta": {
       "personality": [
         -0.1,
@@ -562,7 +562,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 2,
-    "durationPhases": 2,
+    "durationPhases": 9,
     "traitDelta": {
       "personality": [
         0,
@@ -612,7 +612,7 @@
     ],
     "scope": "scene",
     "triggerCount": 2,
-    "durationPhases": 2,
+    "durationPhases": 10,
     "traitDelta": {
       "personality": [
         0,
@@ -662,7 +662,7 @@
     ],
     "scope": "scene",
     "triggerCount": 2,
-    "durationPhases": 2,
+    "durationPhases": 7,
     "traitDelta": {
       "personality": [
         0,
@@ -713,7 +713,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 2,
-    "durationPhases": 3,
+    "durationPhases": 9,
     "traitDelta": {
       "personality": [
         0.22,
@@ -763,7 +763,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 2,
-    "durationPhases": 3,
+    "durationPhases": 9,
     "traitDelta": {
       "personality": [
         -0.22,
@@ -812,7 +812,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 2,
-    "durationPhases": 3,
+    "durationPhases": 9,
     "traitDelta": {
       "personality": [
         0,
@@ -862,7 +862,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 2,
-    "durationPhases": 3,
+    "durationPhases": 9,
     "traitDelta": {
       "personality": [
         0,
@@ -912,7 +912,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 1,
-    "durationPhases": 2,
+    "durationPhases": 8,
     "traitDelta": {
       "personality": [
         0,
@@ -966,7 +966,7 @@
     ],
     "scope": "scene",
     "triggerCount": 1,
-    "durationPhases": 2,
+    "durationPhases": 15,
     "traitDelta": {
       "personality": [
         0,
@@ -1024,7 +1024,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 2,
-    "durationPhases": 2,
+    "durationPhases": 9,
     "traitDelta": {
       "personality": [
         0,
@@ -1086,7 +1086,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 2,
-    "durationPhases": 2,
+    "durationPhases": 6,
     "traitDelta": {
       "personality": [
         0,
@@ -1144,7 +1144,7 @@
     ],
     "scope": "scene",
     "triggerCount": 2,
-    "durationPhases": 2,
+    "durationPhases": 5,
     "traitDelta": {
       "personality": [
         0,
@@ -1202,7 +1202,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 1,
-    "durationPhases": 2,
+    "durationPhases": 12,
     "traitDelta": {
       "personality": [
         0,
@@ -1260,7 +1260,7 @@
     ],
     "scope": "hotspot",
     "triggerCount": 1,
-    "durationPhases": 2,
+    "durationPhases": 18,
     "traitDelta": {
       "personality": [
         0,

@@ -1058,6 +1058,16 @@ body {
   pointer-events: none;
 }
 
+.sandbox-main-stack.is-tutorial-block-locator .map-char-locator,
+.sandbox-main-stack.is-tutorial-block-locator .map-char-locator * {
+  pointer-events: none !important;
+}
+
+.sandbox-main-stack.is-tutorial-block-locator .map-char-locator {
+  opacity: 0.25;
+  transition: opacity 0.2s ease;
+}
+
 /* ==========================================================================
    神秘力量頁面 (Mystic Power Overlay Panel — 對齊資料編輯器復古積木排版)
    ========================================================================== */
@@ -1081,6 +1091,69 @@ body {
 .mystic-power-panel.is-visible {
   opacity: 1;
   pointer-events: auto;
+}
+
+.mystic-floating-log {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 62px;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  z-index: 46;
+  pointer-events: none;
+  background: rgba(34, 20, 11, 0.78);
+  backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(214, 174, 108, 0.72);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  padding: 8px 14px;
+  color: #f8ecd4;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  word-break: break-word;
+  overflow: visible;
+  animation: mysticBubbleIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mystic-floating-log::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 7px solid rgba(34, 20, 11, 0.82);
+  filter: drop-shadow(0 1px 0 rgba(214, 174, 108, 0.72));
+}
+
+@keyframes mysticBubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mystic-floating-log .log-entry[class] {
+  color: #f8ecd4;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  max-height: 28dvh;
+  overflow: hidden;
 }
 
 .mystic-header-bar {
@@ -4116,6 +4189,10 @@ body {
     border-width: 3px;
     box-shadow: inset 0 0 0 2px var(--border-copper), inset 0 0 18px rgba(56, 32, 16, 0.08), var(--shadow-pixel);
     pointer-events: auto;
+  }
+
+  .mystic-floating-log {
+    display: none !important;
   }
 
   .modal-dialog {

@@ -464,6 +464,8 @@ export class StorageManager {
     run.toyCheckedCharsInPhase = [];
     run.decorTriggeredCharsInPhase = [];
     run.phaseActionsByChar = {};
+    run.witnessReactionsInPhase = [];
+    run.phaseExtraBiasByChar = {};
 
     if (typeof targetCommit.logCount === 'number') {
       run.logs = (run.logs || []).slice(0, targetCommit.logCount);

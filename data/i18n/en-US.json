@@ -229,8 +229,17 @@
     "empty_pool": "No intervention actions match the current state and level.",
     "exp_first_toast": "First \"{action}\"! +{gain}",
     "exp_toast": "\"{action}\" +{gain}",
+    "exp_immoral_suffix": " (+{pct}% Immoral Bonus)",
     "action_lv_up_toast": "{name} Action Lv.{prev} -> {next}",
     "dom_lv_up_toast": "{name} Dom. Difficulty: {prev} -> {next}"
+  },
+  "witness": {
+    "toast_body": "Witness: {witness}\n{parts}",
+    "part_awareness": "{name} Awareness +{val}",
+    "part_exp": "{name} Action EXP +{val}"
+  },
+  "part_focus": {
+    "toast": "{name} is more conscious of her {part}\nAction EXP +25% · Intervene Rate +10%"
   },
   "hotspot_panel": {
     "title_placed": "Placed Items",
@@ -593,6 +602,8 @@
     "cond_costume_panties_none": "Panties - None",
     "cond_scene_char_count": "Scene Characters (1~20)",
     "cond_hotspot_lv": "Hotspot-{event} Lv (0~4)",
+    "cond_prev_phase_keyword": "Prev-Phase Keyword",
+    "cond_prev_phase_action_id": "Prev-Phase Action ID",
     "body_height_short": "Petite",
     "body_height_medium": "Average",
     "body_height_tall": "Tall",
@@ -775,6 +786,9 @@
     "whitelist_limited": "Limited ({count}): {val}",
     "whitelist_all": "All Allowed (Empty Whitelist)",
     "label_costume_changes": "Costume Changes",
+    "label_continue_prev": "Cross-Phase Continuation (allowContinueFromPrevPhase)",
+    "chk_continue_prev": "Allow starting directly in the next phase when this or its parent ran last phase",
+    "label_next_event_bias": "Next-Phase Event Weight Bias (nextPhaseEventBias)",
     "sec_templates": "Template List",
     "title_preview_combo": "Generate Sample Sentence",
     "modal_kw_title": "Select Action Keywords — {name}",

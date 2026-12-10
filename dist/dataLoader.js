@@ -141,8 +141,8 @@ export function normalizeActionCard(card) {
     : [];
   const nextConds = Array.isArray(card.conditions)
     ? card.conditions
-        .filter((c) => c && typeof c.field === 'string' && c.field.trim() && ['=', '<=', '>='].includes(c.op))
-        .map((c) => ({ field: c.field.trim(), op: c.op, value: c.value }))
+      .filter((c) => c && typeof c.field === 'string' && c.field.trim() && ['=', '<=', '>='].includes(c.op))
+      .map((c) => ({ field: c.field.trim(), op: c.op, value: c.value }))
     : [];
   card.keywords = rawKeywords.filter((k) => {
     if (k.startsWith('costume_')) {
@@ -256,8 +256,8 @@ export function normalizeItemCard(item) {
     item.awarenessDeltaPct = Math.round(numOr0(item.awarenessDeltaPct));
     item.actionList = Array.isArray(item.actionList)
       ? item.actionList
-          .filter((e) => Array.isArray(e) && e[0])
-          .map((e) => [String(e[0]), Number(Math.min(10, Math.max(0.1, Number(e[1] ?? 1))).toFixed(1))])
+        .filter((e) => Array.isArray(e) && e[0])
+        .map((e) => [String(e[0]), Number(Math.min(10, Math.max(0.1, Number(e[1] ?? 1))).toFixed(1))])
       : [];
   } else if (isToy) {
     item.scope = 'hotspot';
@@ -355,12 +355,12 @@ export function deriveAcceptanceAndRateFromQuadrants(st) {
   const awarenessRate = Number(
     clampVal(
       1.0 +
-        px * 0.25 -
-        py * 0.25 +
-        (sensitivity - 0.5) * 0.5 +
-        (age >= 18 ? 0.15 : -0.1) -
-        lewdness * 0.15 -
-        sleepy * 0.45,
+      px * 0.25 -
+      py * 0.25 +
+      (sensitivity - 0.5) * 0.5 +
+      (age >= 18 ? 0.15 : -0.1) -
+      lewdness * 0.15 -
+      sleepy * 0.45,
       0.25,
       2.5
     ).toFixed(2)
@@ -399,6 +399,40 @@ export function computeOutingWearMultiplier(equippedCostumes, personality, libid
   const exhibit = Math.max(0, (lewdness - 0.75) / 0.25);
   const bareness = (4 - wornCount) / 4;
   return normalMult + exhibit * bareness * 1.2;
+}
+
+/**
+ * 依角色目前缺衣狀況與性格象限，計算含有「穿衣 (wear)」效果行動的自主回復權重倍率
+ * @param {any} card
+ * @param {Record<string, any>} equippedCostumes
+ * @param {number[] | undefined} personality
+ * @param {number[] | undefined} libido
+ * @returns {number}
+ */
+export function computeDressRecoveryWeightMultiplier(card, equippedCostumes, personality, libido) {
+  const changes = card && typeof card.costumeChanges === 'object' ? card.costumeChanges : null;
+  if (!changes) return 1;
+  const wearSlots = Object.entries(changes)
+    .filter(([, act]) => act === 'wear')
+    .map(([slot]) => slot);
+  if (wearSlots.length === 0) return 1;
+
+  const eq = equippedCostumes && typeof equippedCostumes === 'object' ? equippedCostumes : {};
+  const needWear = wearSlots.some((slot) => !eq[slot]);
+  if (!needWear) return 1;
+
+  const allSlots = ['top', 'bottom', 'bra', 'panties'];
+  const wornCount = allSlots.filter((slot) => Boolean(eq[slot])).length;
+  const missingCount = Math.max(1, 4 - wornCount);
+
+  const clampVal = (v, min, max) => Math.max(min, Math.min(max, v));
+  const persY = Array.isArray(personality) ? Number(personality[1] ?? 0) : 0;
+  const lewdX = Array.isArray(libido) ? Number(libido[0] ?? 0) : 0;
+  const frankness = clampVal((persY + 1) / 2, 0, 1);
+  const lewdness = clampVal((lewdX + 1) / 2, 0, 1);
+  const modesty = 1 - clampVal(0.65 * lewdness + 0.35 * frankness, 0, 1);
+
+  return Number((1 + missingCount * (0.35 + 1.15 * modesty)).toFixed(2));
 }
 
 /**
@@ -693,6 +727,237 @@ export function computeActionExpGain(card, opts = {}) {
 }
 
 /**
+ * 當異常察覺度 > 50% 時，溢出的比率作為該次成功干涉的行動經驗加成（例：75% -> +25%）
+ * @param {number} awareness
+ * @param {number} baseGain
+ * @returns {{ totalGain: number, bonusPct: number }}
+ */
+export function computeImmoralAwarenessExpBonus(awareness, baseGain) {
+  const base = Math.max(0, Math.round(Number(baseGain ?? 0)));
+  const aw = Math.max(0, Math.min(100, Number(awareness ?? 0)));
+  if (base <= 0 || aw <= 50) {
+    return { totalGain: base, bonusPct: 0 };
+  }
+  const bonusRate = (aw - 50) / 100;
+  const bonusPct = Math.round(aw - 50);
+  return {
+    totalGain: Math.max(base, Math.round(base * (1 + bonusRate))),
+    bonusPct
+  };
+}
+
+/**
+ * 依角色性格強弱軸 (personality[0]: -1 弱氣 ~ +1 強氣) 計算干涉成功率的指數曲線補正
+ * 弱氣給正加成、強氣給負抗性；日常行動為 0。
+ * @param {number[] | undefined} personality
+ * @param {string} actionType
+ * @returns {number}
+ */
+export function computeIntervenePersonalityModifier(personality, actionType) {
+  if (actionType !== 'mystic' && actionType !== 'lewd') return 0;
+  const px = Math.max(-1, Math.min(1, Number(Array.isArray(personality) ? personality[0] : 0) || 0));
+  if (Math.abs(px) < 1e-6) return 0;
+  const k = 1.8;
+  const expRatio = (Math.exp(k * Math.abs(px)) - 1) / (Math.exp(k) - 1);
+  const maxSwing = actionType === 'mystic' ? 0.18 : 0.10;
+  return Number((-Math.sign(px) * maxSwing * expRatio).toFixed(4));
+}
+
+/**
+ * 依角色目前是否處於睡眠狀態與純潔/淫亂軸 (libido[0]: -1 純潔 ~ +1 淫亂) 計算成功率乘法縮放
+ * 清醒時極端純潔為 0.35x、極端淫亂為 1.35x；睡眠時移除純潔抗性並給予 1.25x~1.40x 偷襲加成。
+ * @param {number[] | undefined} libido
+ * @param {string} actionType
+ * @param {boolean} isSleeping
+ * @returns {number}
+ */
+export function computeInterveneLibidoSleepScale(libido, actionType, isSleeping) {
+  if (actionType !== 'mystic' && actionType !== 'lewd') return 1;
+  const bx = Math.max(-1, Math.min(1, Number(Array.isArray(libido) ? libido[0] : 0) || 0));
+  if (isSleeping) {
+    const extra = bx > 0 ? 0.15 * Math.pow(bx, 1.3) : 0;
+    return Number((1.25 + extra).toFixed(4));
+  }
+  if (bx < 0) {
+    return Number((1 - 0.65 * Math.pow(-bx, 1.4)).toFixed(4));
+  }
+  return Number((1 + 0.35 * Math.pow(bx, 1.3)).toFixed(4));
+}
+
+/**
+ * 不寫死 ID，依行動卡條件與關鍵字判斷是否屬於「在別人面前色色」或「野外露出」
+ * @param {any} card
+ * @returns {{ isSocialPublic: boolean, isOutdoor: boolean }}
+ */
+export function classifyExhibitionActionScope(card) {
+  if (!card) return { isSocialPublic: false, isOutdoor: false };
+  const actType = normalizeActionType(card.actionType || card.category);
+  const kws = Array.isArray(card.keywords) ? card.keywords : [];
+  const isLewd = actType === 'lewd' || actType === 'mystic' || kws.includes('lewd');
+  if (!isLewd) return { isSocialPublic: false, isOutdoor: false };
+  const conds = Array.isArray(card.conditions) ? card.conditions : [];
+  const isSocialPublic = conds.some((c) => c?.field === 'sceneCharCount' && c?.op === '>=' && Number(c?.value ?? 0) >= 2);
+  const isOutdoor =
+    conds.some((c) => c?.field === 'hotspotLv:outing' && c?.op === '>=' && Number(c?.value ?? 0) >= 2) ||
+    kws.includes('outing');
+  return { isSocialPublic, isOutdoor };
+}
+
+/**
+ * 計算公開色色（與社交外向正相關）與野外露出（與坦率淫亂正相關，無關社交）之自主倍率 (0.35x ~ 2.5x)
+ * @param {any} card
+ * @param {number[] | undefined} personality
+ * @param {number[] | undefined} lifestyle
+ * @param {number[] | undefined} libido
+ * @returns {number}
+ */
+export function computeExhibitionSpawnMultiplier(card, personality, lifestyle, libido) {
+  const { isSocialPublic, isOutdoor } = classifyExhibitionActionScope(card);
+  if (!isSocialPublic && !isOutdoor) return 1;
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const frank = clamp01(((Array.isArray(personality) ? Number(personality[1] ?? 0) : 0) + 1) / 2);
+  const extrovert = clamp01(((Array.isArray(lifestyle) ? Number(lifestyle[1] ?? 0) : 0) + 1) / 2);
+  const lewd = clamp01(((Array.isArray(libido) ? Number(libido[0] ?? 0) : 0) + 1) / 2);
+
+  let mult = 1;
+  if (isSocialPublic) {
+    const socialDrive = ((extrovert + frank) / 2) * lewd;
+    mult = 0.35 + 2.15 * socialDrive;
+  }
+  if (isOutdoor) {
+    const outdoorDrive = frank * lewd;
+    const outMult = 0.35 + 2.15 * outdoorDrive;
+    mult = isSocialPublic ? Math.max(mult, outMult) : outMult;
+  }
+  return Number(mult.toFixed(2));
+}
+
+/**
+ * 依行動等級與公開/深層性行為關鍵字計算目擊震撼度縮放 (1.0x ~ 1.8x)
+ * @param {any} card
+ * @returns {number}
+ */
+export function computeActionWitnessShockScale(card) {
+  if (!card) return 1;
+  const lv = Math.max(1, Number(card.level ?? 1));
+  const lvBonus = Math.min(0.35, (lv - 1) * 0.008);
+  const { isSocialPublic, isOutdoor } = classifyExhibitionActionScope(card);
+  const kws = Array.isArray(card.keywords) ? card.keywords : [];
+  const deepAct =
+    kws.includes('insert_action') ||
+    kws.includes('oral_action') ||
+    kws.includes('paizuri_action') ||
+    kws.includes('cum_liquid');
+  const scale = 1 + lvBonus + (isSocialPublic || isOutdoor ? 0.35 : 0) + (deepAct ? 0.25 : 0);
+  return Number(Math.min(1.8, scale).toFixed(2));
+}
+
+/**
+ * 依主角與旁觀者雙方的性格象限連續乘算目擊連鎖的察覺度、熟練度與下階段動量
+ * @param {{ actorStats: any, witnessStats: any, card: any, isClimax?: boolean, isOutdoorScene?: boolean }} params
+ */
+export function computeWitnessReactionOutcome({ actorStats, witnessStats, card, isClimax = false, isOutdoorScene = false }) {
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const axis01 = (arr, idx) => clamp01(((Array.isArray(arr) ? Number(arr[idx] ?? 0) : 0) + 1) / 2);
+
+  const wLewd = axis01(witnessStats?.libido, 0);
+  const wPurity = 1 - wLewd;
+  const wSens = axis01(witnessStats?.libido, 1);
+  const wFrank = axis01(witnessStats?.personality, 1);
+  const wHide = 1 - wFrank;
+
+  const aLewd = axis01(actorStats?.libido, 0);
+  const aPurity = 1 - aLewd;
+  const aFrank = axis01(actorStats?.personality, 1);
+  const aHide = 1 - aFrank;
+  const aExtrovert = axis01(actorStats?.lifestyle, 1);
+
+  const shockScale = computeActionWitnessShockScale(card);
+  const { isSocialPublic, isOutdoor } = classifyExhibitionActionScope(card);
+
+  const witnessAwarenessDelta = Math.round(
+    (isClimax ? 6 : 3) * (0.2 + 0.8 * wPurity) * (0.5 + 0.7 * wHide) * shockScale
+  );
+  const witnessExpDelta = Math.round((isClimax ? 5 : 3) * wLewd * (0.5 + 0.5 * wSens) * shockScale);
+  const witnessLewdBias = Number((2.5 * wLewd * (0.6 + 0.4 * wSens) * Math.min(1.4, shockScale)).toFixed(2));
+
+  const actorAwarenessDelta = Math.round(
+    (isClimax ? 7 : 4) * (0.15 + 0.85 * aPurity) * (0.4 + 0.6 * aHide) * (0.5 + 0.5 * wPurity) * shockScale
+  );
+  const actorSocialDrive = ((aExtrovert + aFrank) / 2) * aLewd;
+  const actorOutdoorDrive = aFrank * aLewd;
+  const actorLewdBias = Number((1.2 * aLewd * aFrank * Math.min(1.4, shockScale)).toFixed(2));
+  const actorSocialBias = isSocialPublic || actorSocialDrive > 0.25 ? Number((1.4 * actorSocialDrive).toFixed(2)) : 0;
+  const actorOutingBias = isOutdoor || isOutdoorScene ? Number((1.4 * actorOutdoorDrive).toFixed(2)) : 0;
+
+  return {
+    shockScale,
+    witnessAwarenessDelta,
+    witnessExpDelta,
+    witnessLewdBias,
+    actorAwarenessDelta,
+    actorLewdBias,
+    actorSocialBias,
+    actorOutingBias
+  };
+}
+
+/**
+ * 維護角色最近 10 次部位觀察/互動的滑動視窗，當某部位出現 >= 5 次且領先第 2 名 >= 2 次時切換焦點部位
+ * @param {string[] | undefined} recentParts
+ * @param {string} partId
+ * @param {string} [currentFocusPart]
+ */
+export function updateRecentPartFocusWindow(recentParts, partId, currentFocusPart = '') {
+  const validPart = typeof partId === 'string' && CHAR_BODY_PART_IDS.includes(partId) ? partId : '';
+  const list = Array.isArray(recentParts) ? recentParts.filter((p) => CHAR_BODY_PART_IDS.includes(p)) : [];
+  if (!validPart) {
+    return {
+      recentParts: list.slice(-10),
+      focusPart: currentFocusPart,
+      newlyFocusedPart: ''
+    };
+  }
+  const nextRecent = [...list, validPart].slice(-10);
+  /** @type {Map<string, number>} */
+  const counts = new Map();
+  for (const p of nextRecent) {
+    counts.set(p, (counts.get(p) || 0) + 1);
+  }
+  const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+  const top1 = sorted[0];
+  const top2 = sorted[1];
+
+  let nextFocus = '';
+  if (top1 && top1[1] >= 5 && top1[1] - (top2 ? top2[1] : 0) >= 2) {
+    nextFocus = top1[0];
+  } else if (currentFocusPart && (counts.get(currentFocusPart) || 0) >= 3) {
+    nextFocus = currentFocusPart;
+  }
+
+  return {
+    recentParts: nextRecent,
+    focusPart: nextFocus,
+    newlyFocusedPart: nextFocus && nextFocus !== currentFocusPart ? nextFocus : ''
+  };
+}
+
+/**
+ * 判斷行動卡是否命中角色當前的最關注部位
+ * @param {any} card
+ * @param {string} focusPart
+ * @returns {boolean}
+ */
+export function doesActionCardMatchFocusPart(card, focusPart) {
+  if (!card || !focusPart) return false;
+  const kws = Array.isArray(card.keywords) ? card.keywords : [];
+  if (kws.includes(focusPart)) return true;
+  const bp = card.bodyParts?.[focusPart];
+  if (Array.isArray(bp)) return Number(bp[0] ?? 0) > 0 || Number(bp[1] ?? 0) > 0;
+  return Number(bp ?? 0) > 0;
+}
+
+/**
  * 結算角色行動熟練度與行動等級提升
  * @param {number} actionLevel
  * @param {number} actionExp
@@ -872,6 +1137,24 @@ export class DataLoader {
     }
     if (!params) return fallback || key;
     return String(fallback || key).replace(/\{([^}]+)\}/g, (m, k) => (k in params ? String(params[k]) : m));
+  }
+
+  resolveText(val, fallback = '') {
+    if (val === null || val === undefined) return fallback;
+    if (typeof val === 'string') return val;
+    if (typeof val === 'object') {
+      const lang =
+        this.activeVocabLang ||
+        (typeof document !== 'undefined' ? document.documentElement.lang || 'zh-TW' : 'zh-TW');
+      const hit =
+        val[lang] ||
+        val['zh-TW'] ||
+        val['ja-JP'] ||
+        val['en-US'] ||
+        Object.values(val).find((v) => typeof v === 'string' && v.trim());
+      return typeof hit === 'string' ? hit : fallback;
+    }
+    return String(val);
   }
 
   getGarmentStyles() {
@@ -1149,7 +1432,40 @@ export class DataLoader {
         min: 0,
         max: 4,
         defaultValue: 1
-      }))
+      })),
+      {
+        field: 'prevPhaseKeyword',
+        label: this.t('data_enum.cond_prev_phase_keyword', 'prevPhaseKeyword'),
+        type: 'enum',
+        allowNotEqual: true,
+        options: (() => {
+          const seen = new Set();
+          const opts = [];
+          const pushOpt = (id, label) => {
+            if (!id || seen.has(id)) return;
+            seen.add(id);
+            opts.push({ value: id, label: label || id });
+          };
+          for (const ev of EVENT_IDS) pushOpt(ev, this.getVocabTerm('events', ev) || ev);
+          for (const bp of BODY_PART_IDS) pushOpt(bp, this.getVocabTerm('bodyparts', bp) || bp);
+          for (const cat of this.targets?.categories || []) {
+            for (const item of cat.items || []) {
+              pushOpt(item.id, this.resolveText(item.label) || item.id);
+            }
+          }
+          return opts;
+        })()
+      },
+      {
+        field: 'prevPhaseActionId',
+        label: this.t('data_enum.cond_prev_phase_action_id', 'prevPhaseActionId'),
+        type: 'enum',
+        allowNotEqual: true,
+        options: Array.from(this.actionCards.values()).map((a) => ({
+          value: a.id,
+          label: `${a.id} (${this.resolveText(a.name) || a.id})`
+        }))
+      }
     ];
   }
 
@@ -1312,10 +1628,10 @@ export class DataLoader {
       const loadedTpl = await templatesRes.json();
       const normalizedList = Array.isArray(loadedTpl.templates)
         ? loadedTpl.templates.map((t, idx) => ({
-            id: String(t?.id || `tpl_${idx + 1}`).trim(),
-            type: t?.type === 'behavior' ? 'behavior' : 'observe',
-            text: String(t?.text || '')
-          }))
+          id: String(t?.id || `tpl_${idx + 1}`).trim(),
+          type: t?.type === 'behavior' ? 'behavior' : 'observe',
+          text: String(t?.text || '')
+        }))
         : [];
       this.templates = {
         ...this.getEmptyTemplates(),
@@ -1463,9 +1779,9 @@ export class DataLoader {
     const clampVec = (vec) =>
       Array.isArray(vec) && vec.length >= 2
         ? [
-            Math.max(-1, Math.min(1, Number(vec[0] ?? 0))),
-            Math.max(-1, Math.min(1, Number(vec[1] ?? 0)))
-          ]
+          Math.max(-1, Math.min(1, Number(vec[0] ?? 0))),
+          Math.max(-1, Math.min(1, Number(vec[1] ?? 0)))
+        ]
         : [0, 0];
     st.personality = /** @type {[number, number]} */ (clampVec(st.personality));
     st.lifestyle = /** @type {[number, number]} */ (clampVec(st.lifestyle));

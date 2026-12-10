@@ -229,8 +229,17 @@
     "empty_pool": "現在の状態とレベルに合う干渉可能な行動がありません。",
     "exp_first_toast": "初回「{action}」！+{gain}",
     "exp_toast": "「{action}」+{gain}",
+    "exp_immoral_suffix": "（+{pct}% 背徳ボーナス）",
     "action_lv_up_toast": "{name} 行動Lv.{prev} -> {next}",
     "dom_lv_up_toast": "{name} 干渉難易度:{prev} -> {next}"
+  },
+  "witness": {
+    "toast_body": "目撃者：{witness}\n{parts}",
+    "part_awareness": "{name} 察知度 +{val}",
+    "part_exp": "{name} 熟練度 +{val}"
+  },
+  "part_focus": {
+    "toast": "{name}は自分の{part}をより意識するようになった\n行動熟練度 +25% · 干渉成功率 +10%"
   },
   "hotspot_panel": {
     "title_placed": "配置済みアイテム",
@@ -593,6 +602,8 @@
     "cond_costume_panties_none": "ショーツ-なし",
     "cond_scene_char_count": "シーン人数 (1~20)",
     "cond_hotspot_lv": "スポット-{event} Lv (0~4)",
+    "cond_prev_phase_keyword": "前時間帯行動キーワード",
+    "cond_prev_phase_action_id": "前時間帯行動 ID",
     "body_height_short": "小柄",
     "body_height_medium": "標準",
     "body_height_tall": "長身",
@@ -775,6 +786,9 @@
     "whitelist_limited": "限定 ({count})：{val}",
     "whitelist_all": "すべて使用可（空）",
     "label_costume_changes": "衣装変化",
+    "label_continue_prev": "時間帯またぎ継続 (allowContinueFromPrevPhase)",
+    "chk_continue_prev": "前の時間帯にこの行動（または親行動）を実行済みなら次時間帯の起点として直接開始する",
+    "label_next_event_bias": "次時間帯イベント重み加算 (nextPhaseEventBias)",
     "sec_templates": "定型文リスト",
     "title_preview_combo": "例文をランダム生成",
     "modal_kw_title": "行動キーワード選択（複数可）— {name}",

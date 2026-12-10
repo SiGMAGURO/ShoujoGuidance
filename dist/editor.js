@@ -832,7 +832,7 @@ export class CodexVisualEditor {
           : conds
             .map((c, idx) => {
               const meta = fieldMap.get(c.field) || fieldMeta[0];
-              const allowedOps = meta.type === 'enum' ? ['='] : ['=', '<=', '>='];
+              const allowedOps = meta.type === 'enum' ? (meta.allowNotEqual ? ['=', '!='] : ['=']) : ['=', '<=', '>='];
               if (!allowedOps.includes(c.op)) {
                 c.op = allowedOps[0];
               }
@@ -887,9 +887,10 @@ export class CodexVisualEditor {
         sel.addEventListener('change', () => {
           const idx = Number(sel.dataset.idx);
           const meta = fieldMap.get(sel.value) || fieldMeta[0];
+          const allowedOps = meta.type === 'enum' ? (meta.allowNotEqual ? ['=', '!='] : ['=']) : ['=', '<=', '>='];
           conds[idx].field = meta.field;
           conds[idx].value = meta.options?.[0]?.value ?? meta.defaultValue ?? 0;
-          if (meta.type === 'enum') conds[idx].op = '=';
+          if (!allowedOps.includes(conds[idx].op)) conds[idx].op = allowedOps[0];
           renderSub();
         });
       });
@@ -4479,6 +4480,26 @@ export class CodexVisualEditor {
               ${costumeChangesHtml}
             </div>
           </div>
+          <div class="editor-field">
+            <label>${i18n.t('editor_action.label_continue_prev')}</label>
+            <label class="editor-check-row" style="display:inline-flex; align-items:center; gap:6px; font-weight:normal; cursor:pointer;">
+              <input type="checkbox" id="ed-act-continue-prev" ${card.allowContinueFromPrevPhase ? 'checked' : ''} />
+              <span>${i18n.t('editor_action.chk_continue_prev')}</span>
+            </label>
+          </div>
+          <div class="editor-field">
+            <label>${i18n.t('editor_action.label_next_event_bias')}</label>
+            <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px;">
+              ${EVENT_IDS.map((ev) => {
+                const evLabel = gameData.getVocabTerm('events', ev) || ev;
+                const bVal = Number(card.nextPhaseEventBias?.[ev] ?? 0);
+                return `<label style="display:flex; align-items:center; justify-content:space-between; gap:4px; font-size:0.74rem; font-weight:normal;">
+                  <span>${escapeHtml(evLabel)}</span>
+                  <input type="number" step="0.5" min="-10" max="10" class="pixel-input act-next-bias-input" data-ev="${ev}" value="${bVal || ''}" placeholder="0" style="width:62px;" />
+                </label>`;
+              }).join('')}
+            </div>
+          </div>
         </div>
 
         <details class="vocab-accordion char-accordion" data-sec="act_templates" ${this.expandedCharSections.has('act_templates') ? 'open' : ''}>
@@ -4526,6 +4547,23 @@ export class CodexVisualEditor {
       if (swValLbl) swValLbl.textContent = sw.toFixed(2);
       if (Math.abs(sw - 1) < 0.001) delete card.spawnWeight;
       else card.spawnWeight = Number(sw.toFixed(2));
+
+      const contPrev = Boolean(/** @type {HTMLInputElement | null} */ (getEl('#ed-act-continue-prev'))?.checked);
+      if (contPrev) card.allowContinueFromPrevPhase = true;
+      else delete card.allowContinueFromPrevPhase;
+
+      /** @type {Record<string, number>} */
+      const nextBias = {};
+      container.querySelectorAll('.act-next-bias-input').forEach((inp) => {
+        const el = /** @type {HTMLInputElement} */ (inp);
+        const ev = el.dataset.ev;
+        const raw = parseFloat(el.value);
+        if (ev && Number.isFinite(raw) && Math.abs(raw) >= 0.01) {
+          nextBias[ev] = Number(clamp(raw, -10, 10).toFixed(2));
+        }
+      });
+      if (Object.keys(nextBias).length > 0) card.nextPhaseEventBias = nextBias;
+      else delete card.nextPhaseEventBias;
 
       const tplSels = Array.from(container.querySelectorAll('.act-tpl-select'));
       const tplWs = Array.from(container.querySelectorAll('.act-tpl-w'));

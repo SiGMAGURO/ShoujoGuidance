@@ -10,8 +10,16 @@ import {
   computeAwarenessDecay,
   getActionLevelMaxExp,
   computeActionExpGain,
+  computeImmoralAwarenessExpBonus,
+  computeIntervenePersonalityModifier,
+  computeInterveneLibidoSleepScale,
   applyActionExpProgress,
   computeOutingWearMultiplier,
+  computeDressRecoveryWeightMultiplier,
+  computeExhibitionSpawnMultiplier,
+  computeWitnessReactionOutcome,
+  updateRecentPartFocusWindow,
+  doesActionCardMatchFocusPart,
   getActionMinEventWeight,
   passesInheritedEventWeightGate,
   deriveEventWeightsFromQuadrants
@@ -612,10 +620,10 @@ class DioramaApp {
 
     const syncFromDom = () => {
       cfg.charId = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-char')).value;
-      cfg.phase = Number(/** @type {HTMLSelectElement} */ (panel.querySelector('#rd-phase')).value) || 3;
+      cfg.phase = Number(/** @type {HTMLSelectElement} */(panel.querySelector('#rd-phase')).value) || 3;
       cfg.sceneId = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-scene')).value;
       cfg.hotspotId = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-hotspot')).value;
-      cfg.sceneCharCount = Number(/** @type {HTMLSelectElement} */ (panel.querySelector('#rd-crowd')).value) || 1;
+      cfg.sceneCharCount = Number(/** @type {HTMLSelectElement} */(panel.querySelector('#rd-crowd')).value) || 1;
       cfg.costumePreset = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-costume')).value;
       cfg.virginMode = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-virgin')).value;
       cfg.tone = /** @type {HTMLSelectElement} */ (panel.querySelector('#rd-tone')).value;
@@ -824,7 +832,7 @@ class DioramaApp {
     ].join('\n\n');
     navigator.clipboard?.writeText(text).then(() => {
       this.showToast(i18n.t('reader.copied_toast'));
-    }).catch(() => {});
+    }).catch(() => { });
   }
 
   renderMainMenu() {
@@ -1625,9 +1633,9 @@ class DioramaApp {
             </div>
             <p class="codex-card-desc">${i18n.resolve(ach.description)}</p>
             ${ach.rewardText
-              ? `<div class="codex-card-meta"><span>${i18n.t('achievements_modal.reward_prefix')}${i18n.resolve(ach.rewardText)}</span></div>`
-              : ''
-            }
+            ? `<div class="codex-card-meta"><span>${i18n.t('achievements_modal.reward_prefix')}${i18n.resolve(ach.rewardText)}</span></div>`
+            : ''
+          }
           </div>
           <div class="codex-card-status-col">
             <span class="codex-badge ${isDone ? 'done' : ''}">
@@ -2032,6 +2040,7 @@ class DioramaApp {
       panel.classList.add('hidden');
       panel.setAttribute('aria-hidden', 'true');
     }
+    this.updateMysticFloatingLog(null);
   }
 
   /**
@@ -2050,6 +2059,7 @@ class DioramaApp {
     this.syncSandboxActionDeckButtons();
 
     if (open) {
+      this.updateMysticFloatingLog(null);
       this.renderMysticPowerPanel();
       panel.classList.remove('hidden');
       panel.setAttribute('aria-hidden', 'false');
@@ -2057,6 +2067,7 @@ class DioramaApp {
       stack.classList.add('is-mystic-mode');
       panel.classList.add('is-visible');
     } else {
+      this.updateMysticFloatingLog(null);
       stack.classList.remove('is-mystic-mode');
       panel.classList.remove('is-visible');
       panel.setAttribute('aria-hidden', 'true');
@@ -5745,6 +5756,7 @@ class DioramaApp {
           this.applyActionCostumeChanges(this.activeRun, charDef, pickedObsCard, this.activeRun.phase);
           this.grantCharacterActionExp(this.activeRun, charDef, pickedObsCard, { isFirstTime });
         }
+        this.recordCharacterRecentPartFocus(this.activeRun, charDef, partId);
       }
 
       const stepIdx = this.activeRun ? this.activeRun.logs.length : 0;
@@ -7587,11 +7599,14 @@ class DioramaApp {
     }
 
     const costumeTags = this.getCharacterCostumeStateTags(st);
+    const prevMem = this.getPrevPhaseActionMemory(this.activeRun, charDef?.id);
     const condCtx = {
       phase: opts.phase ?? this.activeRun?.phase ?? 1,
       costumeStateTags: costumeTags,
       sceneCharCount: opts.sceneCharCount ?? 1,
-      sourceForce: opts.sourceForce
+      sourceForce: opts.sourceForce,
+      prevPhaseKeywords: prevMem.keywords,
+      prevPhaseActionIds: prevMem.actionIds
     };
     if (!opts.ignoreSourceForce && Array.isArray(card.conditions) && card.conditions.length > 0 && !i18n.matchesVocabConditions(card.conditions, st, condCtx)) {
       return 0;
@@ -7645,8 +7660,15 @@ class DioramaApp {
           ? Math.min(2.5, 1 + (minEventW - 1) * 0.25)
           : Math.max(0.1, minEventW);
 
+    const mDress = !opts.allowMystic
+      ? computeDressRecoveryWeightMultiplier(card, this.getEffectiveEquippedCostumes(st), st.personality, st.libido)
+      : 1.0;
+    const mExhibit = !opts.allowMystic
+      ? computeExhibitionSpawnMultiplier(card, st.personality, st.lifestyle, st.libido)
+      : 1.0;
+
     const cardBaseWeight = Number(card.spawnWeight ?? 1.0) > 0 ? Number(card.spawnWeight ?? 1.0) : 1.0;
-    return Number((cardBaseWeight * mLevel * mUsed * mBody * mOrgasm * mTarget * mEventPref).toFixed(2));
+    return Number((cardBaseWeight * mLevel * mUsed * mBody * mOrgasm * mTarget * mEventPref * mDress * mExhibit).toFixed(2));
   }
 
   recordPhaseActionForCharacter(run, charId, actionId) {
@@ -7660,6 +7682,42 @@ class DioramaApp {
     if (!run.phaseActionsByChar[charId].includes(actionId)) {
       run.phaseActionsByChar[charId].push(actionId);
     }
+  }
+
+  getPrevPhaseActionMemory(run, charId) {
+    const empty = { actionIds: [], keywords: [], eventBias: {} };
+    if (!run || !charId) return empty;
+    const rawIds = run.prevPhaseActionsByChar?.[charId];
+    const actionIds = Array.isArray(rawIds) ? rawIds.filter((id) => typeof id === 'string' && id) : [];
+    const extraKws = Array.isArray(run.prevPhaseExtraKeywordsByChar?.[charId])
+      ? run.prevPhaseExtraKeywordsByChar[charId]
+      : [];
+    const extraBias = run.prevPhaseExtraBiasByChar?.[charId];
+    const hasExtraBias = Boolean(extraBias && typeof extraBias === 'object' && Object.keys(extraBias).length > 0);
+    if (actionIds.length === 0 && extraKws.length === 0 && !hasExtraBias) return empty;
+    const kwSet = new Set(extraKws.filter((k) => typeof k === 'string' && k));
+    /** @type {Record<string, number>} */
+    const eventBias = {};
+    if (hasExtraBias) {
+      for (const [ev, delta] of Object.entries(extraBias)) {
+        const num = Number(delta);
+        if (Number.isFinite(num) && num !== 0) eventBias[ev] = num;
+      }
+    }
+    for (const aid of actionIds) {
+      const card = gameData.actionCards.get(aid);
+      if (!card) continue;
+      for (const kw of card.keywords || []) kwSet.add(kw);
+      if (card.nextPhaseEventBias && typeof card.nextPhaseEventBias === 'object') {
+        for (const [ev, delta] of Object.entries(card.nextPhaseEventBias)) {
+          const num = Number(delta);
+          if (Number.isFinite(num) && num !== 0) {
+            eventBias[ev] = (eventBias[ev] || 0) + num;
+          }
+        }
+      }
+    }
+    return { actionIds, keywords: Array.from(kwSet), eventBias };
   }
 
   getPhasePerformedActionSet(run, charId) {
@@ -7689,15 +7747,29 @@ class DioramaApp {
   }) {
     const hsTargets = Array.isArray(hotspot?.targetTypes) ? hotspot.targetTypes : [];
     const costumeTags = this.getCharacterCostumeStateTags(st);
+    const prevMem = this.getPrevPhaseActionMemory(this.activeRun, charDef?.id);
+    const prevIdSet = new Set(prevMem.actionIds);
     const charActionLv = Math.max(1, Number(st?.actionLevel ?? 1));
-    const condCtx = { phase, costumeStateTags: costumeTags, sceneCharCount, hotspot, sourceForce };
+    const condCtx = {
+      phase,
+      costumeStateTags: costumeTags,
+      sceneCharCount,
+      hotspot,
+      sourceForce,
+      prevPhaseKeywords: prevMem.keywords,
+      prevPhaseActionIds: prevMem.actionIds
+    };
     const performedSet = this.getPhasePerformedActionSet(this.activeRun, charDef?.id);
     const rawPool = Array.from(gameData.actionCards.values()).filter((card) => {
       if (performedSet.has(card.id)) return false;
       const actType = normalizeActionCategory(card.actionType || card.category);
       if (!allowMystic && actType === 'mystic') return false;
       const parents = Array.isArray(card.parentActions) ? card.parentActions : ['root'];
-      if (!parents.includes(parentActionId)) return false;
+      const canContinuePrev =
+        parentActionId === 'root' &&
+        card.allowContinueFromPrevPhase === true &&
+        (prevIdSet.has(card.id) || parents.some((pid) => prevIdSet.has(pid)));
+      if (!parents.includes(parentActionId) && !canContinuePrev) return false;
       const effectiveConds = ignoreSourceForce && Array.isArray(card.conditions)
         ? card.conditions.filter((c) => c?.field !== 'sourceForce')
         : card.conditions;
@@ -7968,7 +8040,7 @@ class DioramaApp {
     };
     StorageManager.recordCharacterStatMutation(run, charDef, 'usedActions', clonedUsed);
     this.applyActionCostumeChanges(run, charDef, actionCard, run.phase);
-    this.grantCharacterActionExp(run, charDef, actionCard, { isFirstTime });
+    this.grantCharacterActionExp(run, charDef, actionCard, { isFirstTime, isIntervene });
 
     // 處女膜狀態變化結算（純依關鍵字判定：有插入關鍵字直接歸 0；其餘非觀察且含 hymen 關鍵字則漸進磨損 -0.25）
     const hasInsertKw = kws.includes('insert_action') || kws.includes('masturbation_insert');
@@ -8042,6 +8114,18 @@ class DioramaApp {
     }
 
     const isClimax = kws.includes('climax_state') || visualSomaticMode === 'orgasm';
+    if (isClimax && run) {
+      if (!Array.isArray(run.phaseClimaxChars)) run.phaseClimaxChars = [];
+      if (!run.phaseClimaxChars.includes(charDef.id)) run.phaseClimaxChars.push(charDef.id);
+    }
+    const primaryHitPart =
+      i18n.pickActionBodyPartByLevels(actionCard.bodyParts, 'max', null) ||
+      kws.find((k) => BODY_PART_IDS.includes(k) && k !== 'penis') ||
+      '';
+    if (primaryHitPart && primaryHitPart !== 'penis') {
+      this.recordCharacterRecentPartFocus(run, charDef, primaryHitPart);
+    }
+    this.triggerWitnessChainReaction(run, charDef, actionCard, sceneDef, { isClimax });
 
     // 依行動關鍵字與可見著裝決定是否自動切換球體圖示（含觀察行動）
     let autoOrbOrgan = '';
@@ -8854,13 +8938,16 @@ class DioramaApp {
       const ew = gameData.getDerivedEventWeights(st);
       const eq = this.getEffectiveEquippedCostumes(st);
       const outingMult = computeOutingWearMultiplier(eq, st.personality, st.libido);
+      const prevMem = !isInitial ? this.getPrevPhaseActionMemory(run, cid) : { eventBias: {} };
 
-      // 不再阻止重複抽選：依當前階段事件權重進行加權抽選，並支援前 2~3 高事件組合
+      // 不再阻止重複抽選：依當前階段事件權重（疊加上階段行動動量）進行加權抽選，並支援前 2~3 高事件組合
       const positiveEvents = EVENT_IDS.map((eid) => {
-        const rawW = Math.max(0, Math.min(10, Number(ew?.[eid]?.[phaseIdx] ?? 1)));
+        const rawW = Math.max(0, Number(ew?.[eid]?.[phaseIdx] ?? 1));
+        const bias = Number(prevMem.eventBias?.[eid] ?? 0);
+        const effW = Math.max(0, rawW + bias);
         return {
           item: eid,
-          weight: eid === 'outing' ? rawW * outingMult : rawW
+          weight: eid === 'outing' ? effW * outingMult : effW
         };
       })
         .filter((e) => e.weight > 0)
@@ -9148,11 +9235,144 @@ class DioramaApp {
     return { moveLogs, movePairs };
   }
 
-  grantCharacterActionExp(run, charDef, card, { isFirstTime = false } = {}) {
+  triggerWitnessChainReaction(run, actorDef, actionCard, sceneDef, { isClimax = false } = {}) {
+    if (!run || !actorDef || !actionCard || !sceneDef) return;
+    const actType = normalizeActionCategory(actionCard.actionType || actionCard.category);
+    const kws = Array.isArray(actionCard.keywords) ? actionCard.keywords : [];
+    if (actType !== 'lewd' && actType !== 'mystic' && !kws.includes('lewd') && !isClimax) return;
+
+    if (!Array.isArray(run.witnessReactionsInPhase)) run.witnessReactionsInPhase = [];
+    if (!run.phaseExtraBiasByChar || typeof run.phaseExtraBiasByChar !== 'object') {
+      run.phaseExtraBiasByChar = {};
+    }
+    const addExtraBias = (charId, ev, delta) => {
+      if (!charId || !ev || !delta) return;
+      if (!run.phaseExtraBiasByChar[charId]) run.phaseExtraBiasByChar[charId] = {};
+      run.phaseExtraBiasByChar[charId][ev] = Number(((run.phaseExtraBiasByChar[charId][ev] || 0) + delta).toFixed(2));
+    };
+
+    const actorSt = StorageManager.getEffectiveStats(actorDef, run);
+    const isOutdoorScene = (sceneDef.hotspots || []).some((hs) => Number(hs?.eventLevels?.outing ?? 0) >= 2);
+    const suffix = isClimax ? 'climax' : 'normal';
+    const outcomes = [];
+
+    for (const cid of run.enabledCharIds || []) {
+      if (cid === actorDef.id) continue;
+      const wDef = gameData.characters.get(cid);
+      if (!wDef) continue;
+      const wSt = StorageManager.getEffectiveStats(wDef, run);
+      if (this.getCharacterCurrentSceneId(wDef, wSt, run) !== sceneDef.id) continue;
+
+      const pairKey = `${actorDef.id}->${cid}::${suffix}`;
+      if (run.witnessReactionsInPhase.includes(pairKey)) continue;
+      run.witnessReactionsInPhase.push(pairKey);
+
+      const res = computeWitnessReactionOutcome({
+        actorStats: actorSt,
+        witnessStats: wSt,
+        card: actionCard,
+        isClimax,
+        isOutdoorScene
+      });
+
+      if (res.witnessAwarenessDelta > 0) {
+        const prevAw = Math.max(0, Number(wSt.awareness ?? 0));
+        const nextAw = Math.min(100, prevAw + res.witnessAwarenessDelta);
+        if (nextAw > prevAw) {
+          StorageManager.recordCharacterStatMutation(run, wDef, 'awareness', nextAw);
+        }
+      }
+      if (res.witnessExpDelta > 0) {
+        const prevLv = Math.max(1, Number(wSt.actionLevel ?? 1));
+        const prog = applyActionExpProgress(prevLv, wSt.actionExp, res.witnessExpDelta);
+        StorageManager.recordCharacterStatMutation(run, wDef, 'actionExp', prog.actionExp);
+        if (prog.actionLevel !== prevLv) {
+          StorageManager.recordCharacterStatMutation(run, wDef, 'actionLevel', prog.actionLevel);
+        }
+      }
+      if (res.witnessLewdBias > 0) {
+        addExtraBias(cid, 'lewd', res.witnessLewdBias);
+      }
+
+      outcomes.push({
+        wDef,
+        res,
+        score: res.witnessAwarenessDelta + res.witnessExpDelta + res.actorAwarenessDelta
+      });
+    }
+
+    if (outcomes.length === 0) return;
+    outcomes.sort((a, b) => b.score - a.score);
+    const top = outcomes[0];
+
+    if (top.res.actorAwarenessDelta > 0) {
+      const prevAw = Math.max(0, Number(actorSt.awareness ?? 0));
+      const nextAw = Math.min(100, prevAw + top.res.actorAwarenessDelta);
+      if (nextAw > prevAw) {
+        StorageManager.recordCharacterStatMutation(run, actorDef, 'awareness', nextAw);
+      }
+    }
+    if (top.res.actorLewdBias > 0) addExtraBias(actorDef.id, 'lewd', top.res.actorLewdBias);
+    if (top.res.actorSocialBias > 0) addExtraBias(actorDef.id, 'social', top.res.actorSocialBias);
+    if (top.res.actorOutingBias > 0) addExtraBias(actorDef.id, 'outing', top.res.actorOutingBias);
+
+    const actorName = i18n.resolve(actorDef.name);
+    const witnessName = i18n.resolve(top.wDef.name);
+    const parts = [];
+    if (top.res.actorAwarenessDelta > 0) {
+      parts.push(i18n.t('witness.part_awareness', { name: actorName, val: top.res.actorAwarenessDelta }));
+    }
+    if (top.res.witnessAwarenessDelta > 0) {
+      parts.push(i18n.t('witness.part_awareness', { name: witnessName, val: top.res.witnessAwarenessDelta }));
+    }
+    if (top.res.witnessExpDelta > 0) {
+      parts.push(i18n.t('witness.part_exp', { name: witnessName, val: top.res.witnessExpDelta }));
+    }
+    if (parts.length > 0) {
+      this.showToast(
+        i18n.t('witness.toast_body', {
+          witness: witnessName,
+          parts: parts.join(' · ')
+        })
+      );
+    }
+  }
+
+  recordCharacterRecentPartFocus(run, charDef, partId) {
+    if (!run || !charDef || !partId) return;
+    if (!run.recentPartsByChar || typeof run.recentPartsByChar !== 'object') {
+      run.recentPartsByChar = {};
+    }
+    if (!run.activeFocusPartByChar || typeof run.activeFocusPartByChar !== 'object') {
+      run.activeFocusPartByChar = {};
+    }
+    const curFocus = run.activeFocusPartByChar[charDef.id] || '';
+    const res = updateRecentPartFocusWindow(run.recentPartsByChar[charDef.id], partId, curFocus);
+    run.recentPartsByChar[charDef.id] = res.recentParts;
+    run.activeFocusPartByChar[charDef.id] = res.focusPart;
+    if (res.newlyFocusedPart) {
+      const partLabel = gameData.getVocabTerm('bodyparts', res.newlyFocusedPart) || res.newlyFocusedPart;
+      this.showToast(
+        i18n.t('part_focus.toast', {
+          name: i18n.resolve(charDef.name),
+          part: partLabel
+        })
+      );
+    }
+  }
+
+  grantCharacterActionExp(run, charDef, card, { isFirstTime = false, isIntervene = false } = {}) {
     if (!run || !charDef || !card) return { gained: 0, leveledUp: false };
-    const gained = computeActionExpGain(card, { isFirstTime });
-    if (gained <= 0) return { gained: 0, leveledUp: false };
+    const baseGain = computeActionExpGain(card, { isFirstTime });
+    if (baseGain <= 0) return { gained: 0, leveledUp: false };
     const st = StorageManager.getEffectiveStats(charDef, run);
+    const immoral = isIntervene
+      ? computeImmoralAwarenessExpBonus(st.awareness ?? 0, baseGain)
+      : { totalGain: baseGain, bonusPct: 0 };
+    const focusPart = run.activeFocusPartByChar?.[charDef.id] || '';
+    const focusMatched = doesActionCardMatchFocusPart(card, focusPart);
+    const gained = focusMatched ? Math.max(immoral.totalGain, Math.round(immoral.totalGain * 1.25)) : immoral.totalGain;
+    const bonusPct = immoral.bonusPct;
     const prevLv = Math.max(1, Number(st.actionLevel ?? 1));
     const res = applyActionExpProgress(prevLv, st.actionExp, gained);
     StorageManager.recordCharacterStatMutation(run, charDef, 'actionExp', res.actionExp);
@@ -9161,11 +9381,11 @@ class DioramaApp {
       StorageManager.recordCharacterStatMutation(run, charDef, 'actionLevel', res.actionLevel);
     }
     const actionName = i18n.resolve(card.name);
-    if (isFirstTime) {
-      this.showToast(i18n.t('intervene.exp_first_toast', { action: actionName, gain: gained }));
-    } else {
-      this.showToast(i18n.t('intervene.exp_toast', { action: actionName, gain: gained }));
-    }
+    const baseMsg = isFirstTime
+      ? i18n.t('intervene.exp_first_toast', { action: actionName, gain: gained })
+      : i18n.t('intervene.exp_toast', { action: actionName, gain: gained });
+    const suffix = bonusPct > 0 ? i18n.t('intervene.exp_immoral_suffix', { pct: bonusPct }) : '';
+    this.showToast(`${baseMsg}${suffix}`);
     if (leveledUp) {
       this.showToast(i18n.t('intervene.action_lv_up_toast', { name: i18n.resolve(charDef.name), prev: prevLv, next: res.actionLevel }));
     }
@@ -9199,7 +9419,13 @@ class DioramaApp {
     const ratios = [];
     const phaseIdx = Math.max(0, Math.min(5, Number(phase || 1) - 1));
     const eventWeightsMap = deriveEventWeightsFromQuadrants(st);
-    const eventPhaseWeights = EVENT_IDS.map((eid) => Math.max(0, Number(eventWeightsMap?.[eid]?.[phaseIdx] ?? 0)));
+    const eq = this.getEffectiveEquippedCostumes(st);
+    const outingMult = computeOutingWearMultiplier(eq, st.personality, st.libido);
+    const getAdjustedEventW = (eid) => {
+      const raw = Math.max(0, Number(eventWeightsMap?.[eid]?.[phaseIdx] ?? 0));
+      return eid === 'outing' ? raw * outingMult : raw;
+    };
+    const eventPhaseWeights = EVENT_IDS.map((eid) => getAdjustedEventW(eid));
     const avgEventWeight = eventPhaseWeights.reduce((sum, w) => sum + w, 0) / Math.max(1, EVENT_IDS.length);
 
     for (const eid of EVENT_IDS) {
@@ -9207,8 +9433,7 @@ class DioramaApp {
       if (avgEventWeight <= 0) {
         ratios.push(1);
       } else {
-        const w = Math.max(0, Number(eventWeightsMap?.[eid]?.[phaseIdx] ?? 0));
-        ratios.push(w / avgEventWeight);
+        ratios.push(getAdjustedEventW(eid) / avgEventWeight);
       }
     }
 
@@ -9231,6 +9456,22 @@ class DioramaApp {
     return Math.max(-1, Math.min(1, avgRatio - 1));
   }
 
+  isCharacterSleepingInPhase(run, charDef, st) {
+    if (!charDef) return false;
+    const done = Array.isArray(run?.phaseActionsByChar?.[charDef.id]) ? run.phaseActionsByChar[charDef.id] : [];
+    if (done.length > 0) {
+      const lastCard = gameData.actionCards.get(done[done.length - 1]);
+      return Boolean(Array.isArray(lastCard?.keywords) && lastCard.keywords.includes('sleep'));
+    }
+    const plannedId = st?.nextActionId;
+    if (plannedId) {
+      const plannedCard = gameData.actionCards.get(plannedId);
+      if (Array.isArray(plannedCard?.keywords) && plannedCard.keywords.includes('sleep')) return true;
+    }
+    const combo = Array.isArray(st?.currentEventCombo) ? st.currentEventCombo : [];
+    return combo[0] === 'sleep';
+  }
+
   computeInterveneSuccessRate(charDef, st, card, phase = 1) {
     if (this.devOptionsEnabled) return 1;
     const mysticLv = this.getMysticLevel();
@@ -9239,7 +9480,14 @@ class DioramaApp {
     const baseRate = Math.max(0, Math.min(1, 0.5 + (diff >= 0 ? diff * 0.1 : diff * 0.15)));
     const bias = this.computeInterveneKeywordBias(charDef, st, card, phase);
     const modifier = bias * 0.25;
-    return Math.max(0.05, Math.min(1, baseRate + modifier));
+    const actType = normalizeActionCategory(card?.actionType || card?.category);
+    const persMod = computeIntervenePersonalityModifier(st?.personality, actType);
+    const rawRate = Math.max(0, Math.min(1, baseRate + modifier + persMod));
+    const isSleeping = this.isCharacterSleepingInPhase(this.activeRun, charDef, st);
+    const libidoScale = computeInterveneLibidoSleepScale(st?.libido, actType, isSleeping);
+    const focusPart = this.activeRun?.activeFocusPartByChar?.[charDef?.id] || '';
+    const focusBonus = doesActionCardMatchFocusPart(card, focusPart) ? 0.1 : 0;
+    return Math.max(0.05, Math.min(1, rawRate * libidoScale + focusBonus));
   }
 
   computeInterveneAwarenessGain(charDef, st, card, phase = 1) {
@@ -9256,6 +9504,11 @@ class DioramaApp {
       adjusted += -bias * 14;
     } else if (bias > 0) {
       adjusted *= 1 - bias * 0.5;
+    }
+    const actType = normalizeActionCategory(card?.actionType || card?.category);
+    const isSleeping = this.isCharacterSleepingInPhase(this.activeRun, charDef, st);
+    if (isSleeping && (actType === 'mystic' || actType === 'lewd')) {
+      adjusted *= 0.65;
     }
     const { awarenessRate } = gameData.getDerivedAcceptanceAndRate(st);
     return Math.max(0, Math.round(adjusted * Math.max(0, Number(awarenessRate ?? 1))));
@@ -9592,6 +9845,32 @@ class DioramaApp {
     if (run.phaseTextCache && typeof run.phaseTextCache === 'object') {
       run.phaseTextCache = {};
     }
+    const nextPrevActions = {};
+    const nextPrevExtraKws = {};
+    const climaxSet = new Set(Array.isArray(run.phaseClimaxChars) ? run.phaseClimaxChars : []);
+    for (const cid of run.enabledCharIds || []) {
+      const done = Array.isArray(run.phaseActionsByChar?.[cid]) ? run.phaseActionsByChar[cid] : [];
+      if (done.length > 0) {
+        nextPrevActions[cid] = [...done];
+      } else {
+        const charDef = gameData.characters.get(cid);
+        const st = charDef ? StorageManager.getEffectiveStats(charDef, run) : null;
+        const planned = st?.nextActionId || (st?.currentActionId && st.currentActionId !== 'root' ? st.currentActionId : '');
+        if (typeof planned === 'string' && planned) {
+          nextPrevActions[cid] = [planned];
+        }
+      }
+      if (climaxSet.has(cid)) {
+        nextPrevExtraKws[cid] = ['climax_state'];
+      }
+    }
+    run.prevPhaseActionsByChar = nextPrevActions;
+    run.prevPhaseExtraKeywordsByChar = nextPrevExtraKws;
+    run.prevPhaseExtraBiasByChar = run.phaseExtraBiasByChar && typeof run.phaseExtraBiasByChar === 'object' ? { ...run.phaseExtraBiasByChar } : {};
+    run.phaseExtraBiasByChar = {};
+    run.witnessReactionsInPhase = [];
+    run.phaseClimaxChars = [];
+
     run.observedCharsInPhase = [];
     run.observedPartsByCharInPhase = {};
     run.mysticInterveneHandByChar = {};
@@ -9736,7 +10015,7 @@ class DioramaApp {
         feature: featureLabel
       }),
       tags: ['compact', 'locked', 'stacked'],
-      onConfirm: () => {}
+      onConfirm: () => { }
     });
   }
 
@@ -9887,6 +10166,10 @@ class DioramaApp {
           /** @type {HTMLElement} */ (latestEntry).style.setProperty('--log-char-color', charColor);
         }
         latestEntry.innerHTML = html;
+        const floatEl = document.getElementById('mystic-floating-log');
+        if (floatEl && !floatEl.classList.contains('hidden')) {
+          this.syncMysticFloatingLogText(fullLine, fullLine, false);
+        }
       }
       this.typingTargetIndex = -1;
       this.typingCharCount = 0;
@@ -10073,6 +10356,38 @@ class DioramaApp {
     return '';
   }
 
+  updateMysticFloatingLog(htmlOrNull, entryCls = 'log-entry is-latest', charColor = '') {
+    const floatEl = document.getElementById('mystic-floating-log');
+    if (!floatEl) return;
+    if (!htmlOrNull || !this.viewingMystic) {
+      if (!floatEl.classList.contains('hidden')) {
+        floatEl.classList.add('hidden');
+        floatEl.replaceChildren();
+      }
+      return;
+    }
+    const shell = document.getElementById('app-shell');
+    const panel = document.getElementById('mystic-power-panel');
+    if (shell && panel) {
+      const sRect = shell.getBoundingClientRect();
+      const pRect = panel.getBoundingClientRect();
+      const bottomPx = Math.max(12, Math.round(sRect.bottom - pRect.bottom + 12));
+      floatEl.style.bottom = `${bottomPx}px`;
+    }
+    const item = document.createElement('div');
+    item.className = entryCls || 'log-entry is-latest';
+    if (charColor) item.style.setProperty('--log-char-color', charColor);
+    item.innerHTML = htmlOrNull;
+    floatEl.replaceChildren(item);
+    floatEl.classList.remove('hidden');
+  }
+
+  syncMysticFloatingLogText(partialText, fullText, isTyping = true) {
+    if (!this.viewingMystic) return;
+    const { html, entryCls, charColor } = this.formatLogEntry(partialText, fullText, isTyping);
+    this.updateMysticFloatingLog(html, entryCls, charColor);
+  }
+
   appendLog(entry, preResolvedRawText = null) {
     if (!this.activeRun) return;
     this.finishActiveTyping();
@@ -10103,6 +10418,7 @@ class DioramaApp {
     const chars = Array.from(text);
     if (speedSec <= 0 || chars.length <= 1) {
       this.renderSandboxView();
+      this.syncMysticFloatingLogText(text, text, true);
       return;
     }
 
@@ -10113,6 +10429,7 @@ class DioramaApp {
     this.typingFullChars = chars;
     this.typingCharCount = initialCount;
     this.renderSandboxView();
+    this.syncMysticFloatingLogText(chars.slice(0, initialCount).join(''), text, true);
     soundFX.playTypeBlip(chars[initialCount - 1] || chars[0]);
 
     const intervalMs = Math.max(10, Math.round(speedSec * 1000));
@@ -10121,10 +10438,11 @@ class DioramaApp {
       this.typingCharCount += 1;
       const consoleEl = document.getElementById('sandbox-log-console');
       const latestEntry = consoleEl?.firstElementChild;
+      const partial = this.typingFullChars.slice(0, this.typingCharCount).join('');
       if (latestEntry) {
-        const partial = this.typingFullChars.slice(0, this.typingCharCount).join('');
         latestEntry.innerHTML = this.formatLogEntry(partial, text, true).html;
       }
+      this.syncMysticFloatingLogText(partial, text, true);
       if (consoleEl) {
         consoleEl.scrollTop = 0;
       }

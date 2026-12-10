@@ -347,8 +347,17 @@
     "empty_pool": "目前沒有符合當前狀態與等級的可干涉行動。",
     "exp_first_toast": "首次「{action}」！+{gain}",
     "exp_toast": "「{action}」+{gain}",
+    "exp_immoral_suffix": "（+{pct}% 背德加成）",
     "action_lv_up_toast": "{name} 行動Lv.{prev} -> {next}",
     "dom_lv_up_toast": "{name} 干涉難度:{prev} -> {next}"
+  },
+  "witness": {
+    "toast_body": "目擊者：{witness}\n{parts}",
+    "part_awareness": "{name} 察覺度 +{val}",
+    "part_exp": "{name} 熟練度 +{val}"
+  },
+  "part_focus": {
+    "toast": "{name} 更在意自己的{part}了\n行動熟練度 +25% · 干涉成功率 +10%"
   },
   "hotspot_panel": {
     "title_placed": "已放置道具",
@@ -593,6 +602,8 @@
     "cond_costume_panties_none": "內褲-無穿著",
     "cond_scene_char_count": "場景人數 (1~20)",
     "cond_hotspot_lv": "熱區-{event}lv (0~4)",
+    "cond_prev_phase_keyword": "上階段行動關鍵字",
+    "cond_prev_phase_action_id": "上階段行動 ID",
     "body_height_short": "嬌小",
     "body_height_medium": "適中",
     "body_height_tall": "高䠷",
@@ -775,6 +786,9 @@
     "whitelist_limited": "限定 ({count})：{val}",
     "whitelist_all": "全部可用（白名單為空）",
     "label_costume_changes": "服裝變化",
+    "label_continue_prev": "跨階段延續 (allowContinueFromPrevPhase)",
+    "chk_continue_prev": "允許上階段已執行過（或其父行動）時直接作為下階段起點",
+    "label_next_event_bias": "下階段事件權重加成 (nextPhaseEventBias)",
     "sec_templates": "定型文清單",
     "title_preview_combo": "隨機生成例句",
     "modal_kw_title": "選擇行動關鍵字（多選）— {name}",

@@ -83,6 +83,7 @@ export class TutorialController {
       btnWait.classList.remove('is-tutorial-continue');
       btnWait.disabled = false;
     }
+    document.getElementById('sandbox-main-stack')?.classList.remove('is-tutorial-block-locator');
   }
 
   _bindGlobalObservers() {
@@ -94,9 +95,11 @@ export class TutorialController {
       const shell = document.getElementById('app-shell');
       const charPanel = document.getElementById('sandbox-char-panel');
       const mysticBody = document.getElementById('mystic-tab-body');
+      const floatLog = document.getElementById('mystic-floating-log');
       if (shell) this._resizeObserver.observe(shell);
       if (charPanel) this._resizeObserver.observe(charPanel);
       if (mysticBody) this._resizeObserver.observe(mysticBody);
+      if (floatLog) this._resizeObserver.observe(floatLog);
     }
     const mysticBody = document.getElementById('mystic-tab-body');
     mysticBody?.addEventListener('scroll', () => this.scheduleRefresh(), { passive: true });
@@ -687,13 +690,16 @@ export class TutorialController {
     const btnWait = /** @type {HTMLButtonElement | null} */ (document.getElementById('btn-act-wait'));
     const btnIntervene = /** @type {HTMLButtonElement | null} */ (document.getElementById('btn-act-intervene'));
     if (!btnWait) return;
+    const stack = document.getElementById('sandbox-main-stack');
     if (this.sandboxFreeMode) {
+      stack?.classList.remove('is-tutorial-block-locator');
       btnWait.textContent = i18n.t('tutorial.btn_start_day1');
       btnWait.classList.add('is-tutorial-continue');
       btnWait.disabled = false;
       return;
     }
     if (!this.active) {
+      stack?.classList.remove('is-tutorial-block-locator');
       btnWait.classList.remove('is-tutorial-continue');
       return;
     }
@@ -746,6 +752,9 @@ export class TutorialController {
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
     const activeEls = step.targets().filter((el) => el && el.offsetParent !== null);
+    const stack = document.getElementById('sandbox-main-stack');
+    const targetInLocator = activeEls.some((el) => el.closest('#map-char-locator'));
+    stack?.classList.toggle('is-tutorial-block-locator', !targetInLocator);
     if (activeEls.length > 0 && activeEls[0].closest('#mystic-tab-body')) {
       activeEls[0].scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }
@@ -797,17 +806,26 @@ export class TutorialController {
 
     pathEl.setAttribute('d', d);
 
-    // 提示膠囊位置：盡量放在主焦點上方，空間不夠就放下方
+    // 提示膠囊位置：盡量放在主焦點上方，空間不夠就放下方，並避開浮動日誌氣泡
     const hintText = i18n.t(step.hintKey, step.hintParams ? step.hintParams() : {});
     if (hintText && hintText !== step.hintKey) {
       hintEl.textContent = hintText;
       hintEl.classList.remove('hidden');
+      let hintTop = 52;
       if (primaryHole) {
         const placeAbove = primaryHole.y > 60;
-        hintEl.style.top = placeAbove ? `${Math.max(8, primaryHole.y - 34)}px` : `${Math.min(h - 38, primaryHole.y + primaryHole.height + 8)}px`;
-      } else {
-        hintEl.style.top = '52px';
+        hintTop = placeAbove ? Math.max(8, primaryHole.y - 34) : Math.min(h - 38, primaryHole.y + primaryHole.height + 8);
       }
+      const floatEl = document.getElementById('mystic-floating-log');
+      if (floatEl && !floatEl.classList.contains('hidden')) {
+        const fRect = floatEl.getBoundingClientRect();
+        const fTop = fRect.top - originY;
+        const fBottom = fRect.bottom - originY;
+        if (hintTop + 34 > fTop && hintTop < fBottom + 4) {
+          hintTop = Math.max(8, fTop - 36);
+        }
+      }
+      hintEl.style.top = `${hintTop}px`;
     } else {
       hintEl.classList.add('hidden');
     }

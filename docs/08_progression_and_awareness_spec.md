@@ -194,3 +194,31 @@ $$\text{awGain} = \max\bigl(0,\ \text{round}(\text{adjusted} \times \text{awaren
      * 察覺度觸發難度提升：`{角色名稱} 干涉難度:x -> y`
 3. **詳細數據編輯面板**：
    * 開發者即時數據彈窗與圖鑑編輯器「等級與次數」區塊同步提供 `dominanceLevel`、`actionLevel`、`actionExp`、`awareness` 檢視與編輯。
+
+---
+
+## 6. 近期關注部位、背德加成、成功率修正與同場目擊連鎖
+
+1. **近期關注部位（10 筆滑動視窗）**（[dist/dataLoader.js](../dist/dataLoader.js)、[dist/main.js](../dist/main.js)）：
+   * **資料結構**：於 `run` 內依角色維護最近 10 筆部位紀錄 `recentPartsByChar[cid]` 與當前焦點 `activeFocusPartByChar[cid]`（初始為空 `''`，排除 `penis`）。
+   * **觸發與轉移**：每次觀察部位或執行含部位權重／關鍵字之行動時寫入視窗（保留最新 10 筆）。當最高頻部位達 **`>= 5` 次** 且領先第 2 名 **`>= 2` 次** 時，切換為該角色的當前關注部位並彈出兩行 Toast 通知：
+     * `{name} 更在意自己的{part}了`
+     * `行動熟練度 +25% · 干涉成功率 +10%`
+   * **保持與歸零**：平手時不移除既有焦點；若無新部位達標且原焦點在近 10 筆內跌破 `3` 次（`<= 2` 次）時歸零。
+   * **系統加成**：命中當前關注部位（`keywords` 或 `bodyParts` 包含該部位）時，`grantCharacterActionExp()` 熟練度 **`× 1.25`**，`computeInterveneSuccessRate()` 成功率 **`+10%`**。
+
+2. **高察覺背德經驗加成**：
+   * 主動干涉成功時，依干涉前 `awareness` 計算溢出 `50%` 之比率：當 `awareness > 50` 時，該次行動熟練度獲得 `+(awareness - 50)%`（如 `75%` 察覺度對應 `+25%` 經驗），即使該次干涉後觸發難度提升亦照常計算。
+
+3. **干涉成功率擴充修正（性格、睡眠與著衣外出）**：
+   * **強弱性格指數曲線**（`computeIntervenePersonalityModifier`）：套用於 `mystic`（`±18%`）與 `lewd`（`±10%`）干涉，依 `(exp(1.8 * |px|) - 1) / (exp(1.8) - 1)` 使弱氣獲正加成、強氣獲負抗性。
+   * **睡眠 × 純潔／淫亂縮放**（`computeInterveneLibidoSleepScale`）：套用於 `mystic` 與 `lewd` 干涉。清醒時純潔側採 `1 - 0.65 * |bx|^1.4` 縮放（極端純潔 `0.35x`）、淫亂側 `1 + 0.35 * bx^1.3`（`1.35x`）；睡眠中移除純潔抗性並改為 `1.25x ~ 1.40x` 偷襲加成，且察覺度增長套用 `0.65x`。
+   * **外出著衣連動**：`computeInterveneKeywordBias()` 計算 `outing` 權重時同步乘上 `computeOutingWearMultiplier()`。
+
+4. **跨階段記憶、缺衣回復與正交露出倍率**：
+   * **跨階段記憶**：推進階段時保留 `prevPhaseActionsByChar`（無觀察紀錄則取 `st.nextActionId`）與高潮注入的 `climax_state` 標籤，支援條件欄位 `prevPhaseKeyword` / `prevPhaseActionId`（含 `!=`）、行動卡 `allowContinueFromPrevPhase` 與 `nextPhaseEventBias`。
+   * **缺衣回復**：自主行動抽選含 `wear` 且對應槽位未穿時，依缺衣件數與角色端莊度動態放大權重（`computeDressRecoveryWeightMultiplier`）。
+   * **正交露出倍率**（`computeExhibitionSpawnMultiplier`）：依條件自動識別，在別人面前色色（`sceneCharCount >= 2`）僅與外向＋坦率 × 淫亂正相關；野外露出（`hotspotLv:outing >= 2` 或 `outing`）僅與坦率 × 淫亂正相關，互不干擾。
+
+5. **同場目擊連鎖反應**（`triggerWitnessChainReaction`）：
+   * 執行色色／神秘力量／高潮行動且同場景存在其他角色時，依雙方象限連續乘算與行動震撼縮放（`computeActionWitnessShockScale` `1.0x ~ 1.8x`）同步結算旁觀者察覺度、微量觀摩熟練度、雙方下階段 `lewd`／`social`／`outing` 動量與主角察覺度；每階段同對 `(actor -> witness)` 一般與高潮各限觸發 1 次，並以兩行客觀 Toast 顯示代表旁觀者變動結果。
