@@ -907,8 +907,9 @@ export function computeWitnessReactionOutcome({ actorStats, witnessStats, card, 
  * @param {string[] | undefined} recentParts
  * @param {string} partId
  * @param {string} [currentFocusPart]
+ * @param {number} [repeatCount]
  */
-export function updateRecentPartFocusWindow(recentParts, partId, currentFocusPart = '') {
+export function updateRecentPartFocusWindow(recentParts, partId, currentFocusPart = '', repeatCount = 1) {
   const validPart = typeof partId === 'string' && CHAR_BODY_PART_IDS.includes(partId) ? partId : '';
   const list = Array.isArray(recentParts) ? recentParts.filter((p) => CHAR_BODY_PART_IDS.includes(p)) : [];
   if (!validPart) {
@@ -918,7 +919,9 @@ export function updateRecentPartFocusWindow(recentParts, partId, currentFocusPar
       newlyFocusedPart: ''
     };
   }
-  const nextRecent = [...list, validPart].slice(-10);
+  const rep = Math.max(1, Math.min(5, Math.round(Number(repeatCount) || 1)));
+  const added = Array.from({ length: rep }, () => validPart);
+  const nextRecent = [...list, ...added].slice(-10);
   /** @type {Map<string, number>} */
   const counts = new Map();
   for (const p of nextRecent) {
@@ -929,9 +932,9 @@ export function updateRecentPartFocusWindow(recentParts, partId, currentFocusPar
   const top2 = sorted[1];
 
   let nextFocus = '';
-  if (top1 && top1[1] >= 5 && top1[1] - (top2 ? top2[1] : 0) >= 2) {
+  if (top1 && top1[1] >= 4 && top1[1] - (top2 ? top2[1] : 0) >= 2) {
     nextFocus = top1[0];
-  } else if (currentFocusPart && (counts.get(currentFocusPart) || 0) >= 3) {
+  } else if (currentFocusPart && (counts.get(currentFocusPart) || 0) >= 2) {
     nextFocus = currentFocusPart;
   }
 
@@ -1934,6 +1937,9 @@ export class DataLoader {
     const catMap = this.vocab?.[category];
     const arr = catMap?.[String(key)];
     if (!Array.isArray(arr) || arr.length === 0) {
+      if (category === 'bodyparts') {
+        return this.t(`editable_terms.bodyparts.${key}`, String(key));
+      }
       return String(key);
     }
     const valid = arr.filter((s) => typeof s === 'string' && s.trim().length > 0);

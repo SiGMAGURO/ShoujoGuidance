@@ -2089,34 +2089,42 @@ body {
 @keyframes toastInUp {
   from {
     opacity: 0;
-    transform: translate(-50%, calc(-50% + 10px));
+    transform: translateY(10px);
   }
 
   to {
-    opacity: 1;
-    transform: translate(-50%, -50%);
+    transform: translateY(0);
   }
 }
 
 @keyframes toastOutUp {
   from {
-    opacity: 1;
-    transform: translate(-50%, -50%);
+    transform: translateY(0);
   }
 
   to {
     opacity: 0;
-    transform: translate(-50%, calc(-50% - 10px));
+    transform: translateY(-10px);
   }
 }
 
 .pixel-toast {
   position: absolute;
-  top: clamp(58px, 11vh, 92px);
+  top: clamp(46px, 8.5vh, 76px);
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   z-index: 95;
+  width: max-content;
   max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.pixel-toast-item {
+  max-width: 100%;
   text-align: center;
   background: var(--border-ink);
   color: var(--bg-parchment);
@@ -2127,14 +2135,30 @@ body {
   font-weight: 700;
   line-height: 1.45;
   white-space: pre-line;
-  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
 }
 
-.pixel-toast.toast-entering {
-  animation: toastInUp 0.22s ease-out forwards;
+.pixel-toast-item:nth-child(1) {
+  opacity: 1;
 }
 
-.pixel-toast.toast-leaving {
+.pixel-toast-item:nth-child(2) {
+  opacity: 0.75;
+}
+
+.pixel-toast-item:nth-child(3) {
+  opacity: 0.5;
+}
+
+.pixel-toast-item:nth-child(n + 4) {
+  display: none;
+}
+
+.pixel-toast-item.toast-entering {
+  animation: toastInUp 0.22s ease-out;
+}
+
+.pixel-toast-item.toast-leaving {
   animation: toastOutUp 0.24s ease-in forwards;
 }
 

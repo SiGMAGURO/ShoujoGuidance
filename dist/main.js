@@ -3124,6 +3124,14 @@ class DioramaApp {
       (it) => Math.min(3, Math.max(0, Math.round(Number(it.rarity ?? 0)))) <= maxRarity
     );
     if (eligiblePlaceables.length === 0) return [];
+    const unlockPhases = run?.mysticItems?.rarityUnlockPhases && typeof run.mysticItems.rarityUnlockPhases === 'object'
+      ? run.mysticItems.rarityUnlockPhases
+      : {};
+    const getRarityUnlockAt = (r) => {
+      if (r <= 0 || this.devOptionsEnabled) return 0;
+      const raw = unlockPhases[String(r)];
+      return raw !== undefined && Number.isFinite(Number(raw)) ? Math.max(0, Number(raw)) : 0;
+    };
 
     const rarityWeights = { 0: 45, 1: 35, 2: 15, 3: 5 };
     const rarityDurations = { 0: 12, 1: 6, 2: 4, 3: 2 };
@@ -3148,12 +3156,17 @@ class DioramaApp {
             countById.set(other.item.id, (countById.get(other.item.id) || 0) + 1);
           }
         }
+        const tEligible = eligiblePlaceables.filter((it) => {
+          const r = Math.min(3, Math.max(0, Math.round(Number(it.rarity ?? 0))));
+          return t >= getRarityUnlockAt(r);
+        });
+        const activePool = tEligible.length > 0 ? tEligible : eligiblePlaceables;
         const byRarityCount = { 0: 0, 1: 0, 2: 0, 3: 0 };
-        for (const it of eligiblePlaceables) {
+        for (const it of activePool) {
           const r = Math.min(3, Math.max(0, Math.round(Number(it.rarity ?? 0))));
           byRarityCount[r] += 1;
         }
-        const candidates = eligiblePlaceables.map((it) => {
+        const candidates = activePool.map((it) => {
           const r = Math.min(3, Math.max(0, Math.round(Number(it.rarity ?? 0))));
           const dupCount = countById.get(it.id) || 0;
           const w = (rarityWeights[r] / Math.max(1, byRarityCount[r])) * Math.pow(0.5, dupCount);
@@ -4560,6 +4573,21 @@ class DioramaApp {
         if (!run.mysticUnlockedTalentIds.includes(talentId)) {
           run.mysticUnlockedTalentIds.push(talentId);
         }
+        const rarityMatch = /^talent_shop_rarity_([123])$/.exec(talentId);
+        if (rarityMatch) {
+          if (!run.mysticItems || typeof run.mysticItems !== 'object') {
+            run.mysticItems = { bag: [], shopPurchased: [], favorites: [] };
+          }
+          if (!run.mysticItems.rarityUnlockPhases || typeof run.mysticItems.rarityUnlockPhases !== 'object') {
+            run.mysticItems.rarityUnlockPhases = {};
+          }
+          const rLv = rarityMatch[1];
+          if (run.mysticItems.rarityUnlockPhases[rLv] === undefined) {
+            const d = Math.max(1, Number(run.day ?? 1));
+            const p = Math.min(6, Math.max(1, Number(run.phase ?? 1)));
+            run.mysticItems.rarityUnlockPhases[rLv] = (d - 1) * 6 + (p - 1);
+          }
+        }
       }
     }
 
@@ -5692,8 +5720,19 @@ class DioramaApp {
       const costumeTags = this.getCharacterCostumeStateTags(st);
       const targetContextSet = new Set([...hsTargets, ...curEvents, ...costumeTags, partId]);
 
+      const tplList = Array.isArray(gameData.templates?.templates) ? gameData.templates.templates : [];
+      const tplTypeMap = new Map(tplList.map((t) => [t.id, t.type || 'behavior']));
+      const isPureObserveCard = (card) => {
+        if (!card) return false;
+        if (normalizeActionCategory(card.actionType || card.category) === 'mystic') return false;
+        const tpls = Array.isArray(card.templates) ? card.templates : [];
+        if (tpls.length === 0) return false;
+        return tpls.every((pair) => tplTypeMap.get(Array.isArray(pair) ? pair[0] : pair) === 'observe');
+      };
+
       const rootObsCandidates = Array.from(gameData.actionCards.values())
         .filter((card) => {
+          if (!isPureObserveCard(card)) return false;
           const parents = Array.isArray(card.parentActions) ? card.parentActions : ['root'];
           if (!parents.includes('root')) return false;
           const kws = Array.isArray(card.keywords) ? card.keywords : [];
@@ -5743,6 +5782,7 @@ class DioramaApp {
         if (!Array.isArray(this.activeRun.observedPartsByCharInPhase[charDef.id])) {
           this.activeRun.observedPartsByCharInPhase[charDef.id] = [];
         }
+        const isFirstObserveInPhase = this.activeRun.observedPartsByCharInPhase[charDef.id].length === 0;
         if (!this.activeRun.observedPartsByCharInPhase[charDef.id].includes(partId)) {
           this.activeRun.observedPartsByCharInPhase[charDef.id].push(partId);
         }
@@ -5756,7 +5796,9 @@ class DioramaApp {
           this.applyActionCostumeChanges(this.activeRun, charDef, pickedObsCard, this.activeRun.phase);
           this.grantCharacterActionExp(this.activeRun, charDef, pickedObsCard, { isFirstTime });
         }
-        this.recordCharacterRecentPartFocus(this.activeRun, charDef, partId);
+        const canMultiObserve = 1 + this.getMysticExtraObserveCount() > 1;
+        const focusRepeat = canMultiObserve && isFirstObserveInPhase ? 2 : 1;
+        this.recordCharacterRecentPartFocus(this.activeRun, charDef, partId, focusRepeat);
       }
 
       const stepIdx = this.activeRun ? this.activeRun.logs.length : 0;
@@ -8022,6 +8064,7 @@ class DioramaApp {
 
     StorageManager.recordCharacterStatMutation(run, charDef, 'currentActionId', actionCard.id);
     this.recordPhaseActionForCharacter(run, charDef.id, actionCard.id);
+    delete run.nextPhasePlan;
     const clonedUsed = (st.usedActions || []).map((u) => normalizeUsedActionTuple(u, gameData.actionCards));
     const existingUsed = clonedUsed.find((u) => u[0] === actionCard.id);
     const isFirstTime = !existingUsed;
@@ -8125,7 +8168,7 @@ class DioramaApp {
     if (primaryHitPart && primaryHitPart !== 'penis') {
       this.recordCharacterRecentPartFocus(run, charDef, primaryHitPart);
     }
-    this.triggerWitnessChainReaction(run, charDef, actionCard, sceneDef, { isClimax });
+    this.triggerWitnessChainReaction(run, charDef, actionCard, curScene, { isClimax });
 
     // 依行動關鍵字與可見著裝決定是否自動切換球體圖示（含觀察行動）
     let autoOrbOrgan = '';
@@ -9338,7 +9381,7 @@ class DioramaApp {
     }
   }
 
-  recordCharacterRecentPartFocus(run, charDef, partId) {
+  recordCharacterRecentPartFocus(run, charDef, partId, repeatCount = 1) {
     if (!run || !charDef || !partId) return;
     if (!run.recentPartsByChar || typeof run.recentPartsByChar !== 'object') {
       run.recentPartsByChar = {};
@@ -9347,11 +9390,11 @@ class DioramaApp {
       run.activeFocusPartByChar = {};
     }
     const curFocus = run.activeFocusPartByChar[charDef.id] || '';
-    const res = updateRecentPartFocusWindow(run.recentPartsByChar[charDef.id], partId, curFocus);
+    const res = updateRecentPartFocusWindow(run.recentPartsByChar[charDef.id], partId, curFocus, repeatCount);
     run.recentPartsByChar[charDef.id] = res.recentParts;
     run.activeFocusPartByChar[charDef.id] = res.focusPart;
     if (res.newlyFocusedPart) {
-      const partLabel = gameData.getVocabTerm('bodyparts', res.newlyFocusedPart) || res.newlyFocusedPart;
+      const partLabel = i18n.t(`editable_terms.bodyparts.${res.newlyFocusedPart}`);
       this.showToast(
         i18n.t('part_focus.toast', {
           name: i18n.resolve(charDef.name),
@@ -9606,6 +9649,33 @@ class DioramaApp {
     return plan.length > 0 ? plan : null;
   }
 
+  buildUpcomingPhaseMemory(run) {
+    const nextPrevActions = {};
+    const nextPrevExtraKws = {};
+    const climaxSet = new Set(Array.isArray(run?.phaseClimaxChars) ? run.phaseClimaxChars : []);
+    for (const cid of run?.enabledCharIds || []) {
+      const done = Array.isArray(run.phaseActionsByChar?.[cid]) ? run.phaseActionsByChar[cid] : [];
+      if (done.length > 0) {
+        nextPrevActions[cid] = [...done];
+      } else {
+        const charDef = gameData.characters.get(cid);
+        const st = charDef ? StorageManager.getEffectiveStats(charDef, run) : null;
+        const planned = st?.nextActionId || (st?.currentActionId && st.currentActionId !== 'root' ? st.currentActionId : '');
+        if (typeof planned === 'string' && planned) {
+          nextPrevActions[cid] = [planned];
+        }
+      }
+      if (climaxSet.has(cid)) {
+        nextPrevExtraKws[cid] = ['climax_state'];
+      }
+    }
+    const nextPrevExtraBias =
+      run?.phaseExtraBiasByChar && typeof run.phaseExtraBiasByChar === 'object'
+        ? { ...run.phaseExtraBiasByChar }
+        : {};
+    return { nextPrevActions, nextPrevExtraKws, nextPrevExtraBias };
+  }
+
   ensureNextPhasePlan(run, { forceRecompute = false } = {}) {
     if (!run) return [];
     const targetPhase = run.phase < 6 ? run.phase + 1 : 1;
@@ -9613,7 +9683,22 @@ class DioramaApp {
       const existing = this.deserializeNextPhasePlan(run, targetPhase);
       if (existing) return existing;
     }
-    const plan = this.planCharactersForPhase(run, targetPhase, { isInitial: false });
+    // 預先規劃下階段時，暫時以本階段已執行／規劃的行動記憶作為 prevPhase 來源，避免快取吃到再上一階段的舊記憶
+    const savedActions = run.prevPhaseActionsByChar;
+    const savedExtraKws = run.prevPhaseExtraKeywordsByChar;
+    const savedExtraBias = run.prevPhaseExtraBiasByChar;
+    const snap = this.buildUpcomingPhaseMemory(run);
+    run.prevPhaseActionsByChar = snap.nextPrevActions;
+    run.prevPhaseExtraKeywordsByChar = snap.nextPrevExtraKws;
+    run.prevPhaseExtraBiasByChar = snap.nextPrevExtraBias;
+    let plan;
+    try {
+      plan = this.planCharactersForPhase(run, targetPhase, { isInitial: false });
+    } finally {
+      run.prevPhaseActionsByChar = savedActions;
+      run.prevPhaseExtraKeywordsByChar = savedExtraKws;
+      run.prevPhaseExtraBiasByChar = savedExtraBias;
+    }
     run.nextPhasePlan = this.serializeNextPhasePlan(targetPhase, plan);
     return plan;
   }
@@ -9845,28 +9930,10 @@ class DioramaApp {
     if (run.phaseTextCache && typeof run.phaseTextCache === 'object') {
       run.phaseTextCache = {};
     }
-    const nextPrevActions = {};
-    const nextPrevExtraKws = {};
-    const climaxSet = new Set(Array.isArray(run.phaseClimaxChars) ? run.phaseClimaxChars : []);
-    for (const cid of run.enabledCharIds || []) {
-      const done = Array.isArray(run.phaseActionsByChar?.[cid]) ? run.phaseActionsByChar[cid] : [];
-      if (done.length > 0) {
-        nextPrevActions[cid] = [...done];
-      } else {
-        const charDef = gameData.characters.get(cid);
-        const st = charDef ? StorageManager.getEffectiveStats(charDef, run) : null;
-        const planned = st?.nextActionId || (st?.currentActionId && st.currentActionId !== 'root' ? st.currentActionId : '');
-        if (typeof planned === 'string' && planned) {
-          nextPrevActions[cid] = [planned];
-        }
-      }
-      if (climaxSet.has(cid)) {
-        nextPrevExtraKws[cid] = ['climax_state'];
-      }
-    }
-    run.prevPhaseActionsByChar = nextPrevActions;
-    run.prevPhaseExtraKeywordsByChar = nextPrevExtraKws;
-    run.prevPhaseExtraBiasByChar = run.phaseExtraBiasByChar && typeof run.phaseExtraBiasByChar === 'object' ? { ...run.phaseExtraBiasByChar } : {};
+    const snap = this.buildUpcomingPhaseMemory(run);
+    run.prevPhaseActionsByChar = snap.nextPrevActions;
+    run.prevPhaseExtraKeywordsByChar = snap.nextPrevExtraKws;
+    run.prevPhaseExtraBiasByChar = snap.nextPrevExtraBias;
     run.phaseExtraBiasByChar = {};
     run.witnessReactionsInPhase = [];
     run.phaseClimaxChars = [];
@@ -10474,50 +10541,84 @@ class DioramaApp {
     input.click();
   }
 
-  toastTimer = null;
-  toastFadeTimer = null;
   toastQueue = [];
-  toastActive = false;
+  activeToasts = [];
+  toastDispatchTimer = null;
+  lastToastShownAt = 0;
 
   showToast(msg) {
     if (!msg) return;
     const text = String(msg);
-    const toastEl = document.getElementById('pixel-toast');
-    if (this.toastActive && toastEl?.textContent === text && this.toastQueue.length === 0) return;
+    const lastActive = this.activeToasts[this.activeToasts.length - 1];
+    if (lastActive && lastActive.text === text && this.toastQueue.length === 0) return;
     if (this.toastQueue[this.toastQueue.length - 1] === text) return;
     this.toastQueue.push(text);
-    if (!this.toastActive) {
-      this.flushToastQueue();
-    }
+    this.scheduleToastDispatch();
   }
 
-  flushToastQueue() {
-    const toast = document.getElementById('pixel-toast');
-    if (!toast || this.toastQueue.length === 0) {
-      this.toastActive = false;
+  scheduleToastDispatch() {
+    if (this.toastDispatchTimer !== null) return;
+    if (this.toastQueue.length === 0 || this.activeToasts.length >= 3) return;
+    const elapsed = Date.now() - this.lastToastShownAt;
+    const waitMs = this.activeToasts.length === 0 || elapsed >= 1000 ? 0 : 1000 - elapsed;
+    if (waitMs === 0) {
+      const nextMsg = this.toastQueue.shift();
+      if (nextMsg) this.mountToastItem(nextMsg);
+      if (this.toastQueue.length > 0 && this.activeToasts.length < 3) {
+        this.toastDispatchTimer = window.setTimeout(() => {
+          this.toastDispatchTimer = null;
+          this.scheduleToastDispatch();
+        }, 1000);
+      }
       return;
     }
-    this.toastActive = true;
-    const msg = this.toastQueue.shift();
-    if (this.toastTimer) clearTimeout(this.toastTimer);
-    if (this.toastFadeTimer) clearTimeout(this.toastFadeTimer);
-    toast.textContent = msg;
-    toast.classList.remove('hidden', 'toast-leaving', 'toast-entering');
-    void toast.offsetWidth;
-    toast.classList.add('toast-entering');
-    const stayMs = this.toastQueue.length > 0 ? 1300 : 2100;
-    this.toastTimer = setTimeout(() => {
-      this.toastTimer = null;
-      toast.classList.remove('toast-entering');
-      void toast.offsetWidth;
-      toast.classList.add('toast-leaving');
-      this.toastFadeTimer = setTimeout(() => {
-        this.toastFadeTimer = null;
-        toast.classList.add('hidden');
-        toast.classList.remove('toast-leaving');
-        this.flushToastQueue();
+    this.toastDispatchTimer = window.setTimeout(() => {
+      this.toastDispatchTimer = null;
+      this.scheduleToastDispatch();
+    }, waitMs);
+  }
+
+  mountToastItem(msg) {
+    const container = document.getElementById('pixel-toast');
+    if (!container) return;
+    this.lastToastShownAt = Date.now();
+    container.classList.remove('hidden');
+
+    const itemEl = document.createElement('div');
+    itemEl.className = 'pixel-toast-item toast-entering';
+    itemEl.textContent = msg;
+    container.appendChild(itemEl);
+
+    const record = { el: itemEl, text: msg };
+    this.activeToasts.push(record);
+
+    window.setTimeout(() => {
+      itemEl.classList.remove('toast-entering');
+    }, 220);
+
+    window.setTimeout(() => {
+      itemEl.classList.add('toast-leaving');
+      window.setTimeout(() => {
+        const remaining = this.activeToasts.filter((t) => t !== record);
+        const prevTops = remaining.map((t) => t.el.getBoundingClientRect().top);
+        itemEl.remove();
+        this.activeToasts = remaining;
+        remaining.forEach((t, idx) => {
+          const dy = prevTops[idx] - t.el.getBoundingClientRect().top;
+          if (Math.abs(dy) >= 0.5) {
+            t.el.style.transition = 'none';
+            t.el.style.transform = `translateY(${dy}px)`;
+            void t.el.offsetHeight;
+            t.el.style.transition = 'opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
+            t.el.style.transform = 'translateY(0)';
+          }
+        });
+        if (this.activeToasts.length === 0 && this.toastQueue.length === 0) {
+          container.classList.add('hidden');
+        }
+        this.scheduleToastDispatch();
       }, 240);
-    }, stayMs);
+    }, 4000);
   }
 
   setText(id, text) {

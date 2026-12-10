@@ -1304,22 +1304,30 @@ test('WitnessChain: orthogonal social/outdoor multipliers, shock scale, and cont
   assert.ok(out.actorAwarenessDelta > 0 && out.actorOutingBias === 0);
 });
 
-test('PartFocus: 10-entry sliding window switches focus at >=5 & >=+2 lead and matches action cards', () => {
+test('PartFocus: 10-entry sliding window with 2x first multi-observe weight switches focus at >=5 & >=+2 lead', () => {
   let recent = [];
   let focus = '';
-  // 先觀察 3 次 thigh、5 次 chest -> chest 5 vs thigh 3 (+2) 觸發更在意 chest
-  for (const p of ['thigh', 'thigh', 'thigh', 'chest', 'chest', 'chest', 'chest']) {
-    const r = updateRecentPartFocusWindow(recent, p, focus);
-    recent = r.recentParts;
-    focus = r.focusPart;
-    assert.equal(r.newlyFocusedPart, '');
+  // 模擬每階段 4 部位觀察（首次觀察主點 chest 計 2 筆，其餘 3 格計 1 筆）
+  const phases = [
+    ['chest', 'hair', 'neck', 'mouth'],
+    ['chest', 'waist', 'hips', 'thigh'],
+    ['chest', 'foot', 'hair', 'neck']
+  ];
+  let triggered = '';
+  for (const ph of phases) {
+    for (let i = 0; i < ph.length; i++) {
+      const r = updateRecentPartFocusWindow(recent, ph[i], focus, i === 0 ? 2 : 1);
+      recent = r.recentParts;
+      focus = r.focusPart;
+      if (r.newlyFocusedPart) triggered = r.newlyFocusedPart;
+    }
   }
-  const hitChest = updateRecentPartFocusWindow(recent, 'chest', focus);
-  assert.equal(hitChest.focusPart, 'chest');
-  assert.equal(hitChest.newlyFocusedPart, 'chest');
+  assert.equal(focus, 'chest');
+  assert.equal(triggered, 'chest');
+  assert.equal(recent.length, 10);
 
   // 再多點 1 次 chest，已經是焦點不重複發通知
-  const repeatChest = updateRecentPartFocusWindow(hitChest.recentParts, 'chest', hitChest.focusPart);
+  const repeatChest = updateRecentPartFocusWindow(recent, 'chest', focus, 1);
   assert.equal(repeatChest.newlyFocusedPart, '');
   assert.equal(repeatChest.focusPart, 'chest');
 
